@@ -189,7 +189,15 @@ function drawRoute(time: number, now: number) {
 
   // The route crosses every ridge once, from the viewer to the summit. It is
   // sampled densely and eased between ridges, so it reads as one line.
-  const origin = width < 640 ? 0.5 : 0.46
+  // On a narrow, tall screen a straight climb would be a vertical line, so the
+  // route there winds in switchbacks across the open ground at the bottom and
+  // then goes up the right-hand side, clear of the text.
+  const narrow = width < 640
+  const origin = 0.46
+  const ease = (t: number) => {
+    const x = Math.min(1, Math.max(0, t))
+    return x * x * (3 - 2 * x)
+  }
   const SAMPLES = 220
   const route: [number, number][] = []
   for (let index = 0; index <= SAMPLES; index++) {
@@ -199,7 +207,11 @@ function drawRoute(time: number, now: number) {
     const far = Math.max(0, near - 1)
     const between = near - layer
     const eased = between * between * (3 - 2 * between)
-    const x = width * (origin + (0.78 - origin) * Math.pow(along, 0.85) + 0.018 * Math.sin(along * 6))
+    const x = narrow
+      ? width * (0.14 + 0.7 * ease(along / 0.62) - 0.1 * ease((along - 0.74) / 0.26)
+        + 0.12 * Math.sin(along * Math.PI * 3.6) * ease(along / 0.14) * (1 - ease(along / 0.62))
+        + 0.022 * Math.sin(along * 17))
+      : width * (origin + (0.78 - origin) * Math.pow(along, 0.85) + 0.018 * Math.sin(along * 6))
     const y = ridge(near, x, time) + (ridge(far, x, time) - ridge(near, x, time)) * eased
     route.push([x, y - 1])
   }

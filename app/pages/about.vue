@@ -47,8 +47,6 @@ const milestones = [
         <figure class="max-w-72 lg:col-span-4">
           <img class="w-full" :src="portrait" width="366" height="550" alt="Portrait of Maickell Vilela.">
           <figcaption class="small mt-3">Maickell Vilela. Southern Brazil.</figcaption>
-          <AboutKnightMove class="mt-10 w-40 max-lg:hidden" />
-          <p class="small mt-3 max-lg:hidden">The knight’s move: over what is in the way.</p>
         </figure>
 
         <div class="lg:col-span-8">

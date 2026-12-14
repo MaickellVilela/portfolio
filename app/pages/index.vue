@@ -112,7 +112,7 @@ const dimensions = [
           I turn complex problems into <span class="voice text-lime">coherent</span> products.
         </h1>
 
-        <div class="mt-auto grid grid-cols-1 items-end gap-x-gutter gap-y-5 pt-[clamp(1.5rem,6svh,4rem)] md:grid-cols-12">
+        <div class="grid grid-cols-1 items-end gap-x-gutter gap-y-5 max-md:mt-6 md:mt-auto md:grid-cols-12 md:pt-[clamp(1.5rem,6svh,4rem)]">
           <p class="text-lead text-ink md:col-span-6 lg:col-span-5 [@media(max-height:28rem)]:text-body">
             Strategy, human experience, engineering and AI, decided together.
             Eighteen years in, with my hands still on the work.
