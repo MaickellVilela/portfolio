@@ -33,4 +33,15 @@ What Instrument does better: it is the more singular object, its hero follows th
 first glance. Its graphic language (engraved scales, readouts) could be folded into Terrain's
 charts if wanted.
 
+## Owner review, 14 December 2026
+
+The owner reviewed Terrain and endorsed its language (mountain, curves, map, climb), asking for it
+to be carried into the other sections. Two things were rejected and changed: the condensed display
+with an italic serif, and a hero animation that was not smooth enough. Terrain now uses one sans
+family and a GPU-drawn hero.
+
+Instrument was finished after that review and is kept as a reference only. Its display type is an
+extra-condensed Archivo, which is the kind of typography the owner turned down, so it would need a
+new type treatment before it could be considered.
+
 The final choice belongs to the owner of the portfolio.

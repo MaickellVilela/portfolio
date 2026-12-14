@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOW: building a connected sports ecosystem · Maickell Vilela</title>
+<meta name="description" content="Case study: founding and leading NOW, which carries a training session from its author to the watch that runs it, across seven surfaces, built with AI agents.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js')</script>
+</head>
+<body class="page-case">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="arrow" viewBox="0 0 22 14"><path d="M0 7h19M13 1.2l6 5.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="progress-line" aria-hidden="true"></div>
+
+<header class="masthead">
+  <a class="mark" href="index.html" aria-label="Maickell Vilela, home">
+    <span class="mark__plate" aria-hidden="true">MV</span>
+    <span class="mark__name" aria-hidden="true">Maickell Vilela</span>
+  </a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="case-study.html" aria-current="page">Work</a></li>
+      <li><a href="index.html#ai">AI</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<nav class="gauge gauge--case" aria-label="Chapters" data-gauge>
+  <ol>
+    <li><a href="#top"><span class="gauge__t">Opening and brief</span>00</a></li>
+    <li><a href="#opportunity"><span class="gauge__t">The opportunity</span>01</a></li>
+    <li><a href="#vision"><span class="gauge__t">Product vision</span>02</a></li>
+    <li><a href="#ecosystem"><span class="gauge__t">Ecosystem design</span>03</a></li>
+    <li><a href="#strategy"><span class="gauge__t">Product strategy</span>04</a></li>
+    <li><a href="#experience"><span class="gauge__t">Experience design</span>05</a></li>
+    <li><a href="#conversation"><span class="gauge__t">Conversational interfaces</span>06</a></li>
+    <li><a href="#engineering"><span class="gauge__t">Engineering and interoperability</span>07</a></li>
+    <li><a href="#agents"><span class="gauge__t">AI-enabled product development</span>08</a></li>
+    <li><a href="#quality"><span class="gauge__t">Quality and governance</span>09</a></li>
+    <li><a href="#operations"><span class="gauge__t">Operational maturity</span>10</a></li>
+    <li><a href="#growth"><span class="gauge__t">Growth and community</span>11</a></li>
+    <li><a href="#decisions"><span class="gauge__t">Decisions and trade-offs</span>12</a></li>
+    <li><a href="#state"><span class="gauge__t">Results and current state</span>13</a></li>
+    <li><a href="#lessons"><span class="gauge__t">Lessons learned</span>14</a></li>
+  </ol>
+  <span class="gauge__needle" aria-hidden="true"></span>
+</nav>
+
+<main id="main">
+<article>
+
+  <!-- OPENING: the product's own ground -->
+  <header class="c-open" id="top" data-section>
+    <p class="c-open__crumb mono mono--caps"><a href="index.html#now">Work</a><span aria-hidden="true">/</span><span>Case study · NOW · Founder and product lead · July 2026 to present</span></p>
+    <h1>Building a connected <span>sports ecosystem</span></h1>
+    <div class="c-open__row">
+      <p class="c-open__deck">How I founded and lead a product that carries a training session from whoever wrote it to the watch that runs it, designed across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.</p>
+      <dl class="c-open__plate mono mono--caps">
+        <div><dt>Chapters</dt><dd>14</dd></div>
+        <div><dt>In full here</dt><dd>6</dd></div>
+        <div><dt>Status as of</dt><dd>14 Dec 2026</dd></div>
+      </dl>
+    </div>
+    <figure class="c-open__img">
+      <img src="img/now-share.webp" width="1200" height="630" alt="The NOW mark beside a Garmin watch and an Apple Watch, each showing today’s workout in the NOW app.">
+    </figure>
+  </header>
+
+  <!-- BRIEF: a machined spec plate -->
+  <section class="c-brief tex" aria-labelledby="brief-title">
+    <div class="c-brief__grid">
+      <div class="spec plate" data-reveal>
+        <h2 class="label" id="brief-title">Brief</h2>
+        <dl>
+          <div><dt class="mono mono--caps">Role</dt><dd>Founder and product lead</dd></div>
+          <div><dt class="mono mono--caps">Period</dt><dd>July 2026 to present</dd></div>
+          <div><dt class="mono mono--caps">Team</dt><dd>One person, directing AI coding agents organised by platform</dd></div>
+          <div><dt class="mono mono--caps">Scope</dt><dd>Strategy, product, design, brand, architecture, quality, operations</dd></div>
+          <div><dt class="mono mono--caps">Surfaces</dt><dd>Web, iPhone, Android, Apple Watch, Garmin, a trainer workspace, AI assistants</dd></div>
+          <div><dt class="mono mono--caps">Product</dt><dd><a href="https://trainwith.now" rel="noopener">trainwith.now</a></dd></div>
+          <div><dt class="mono mono--caps">Statuses</dt><dd>As of 14 December 2026</dd></div>
+        </dl>
+      </div>
+      <div class="c-brief__statements">
+        <div class="stmt" data-reveal>
+          <span class="stmt__n" aria-hidden="true">A</span>
+          <h3 class="label">The situation</h3>
+          <p>Training plans already exist: in a trainer’s message, a PDF, a spreadsheet, an AI chat. What is missing is execution. Someone still has to rebuild each session by hand before a watch can run it, and watches from different makers do not share a format.</p>
+        </div>
+        <div class="stmt" data-reveal>
+          <span class="stmt__n" aria-hidden="true">B</span>
+          <h3 class="label">What I decided</h3>
+          <p>To treat the workout as an object that belongs to no vendor, and NOW as the road it travels: one contract, native apps, an adapter per watch, and AI assistants as a way in rather than a rival.</p>
+        </div>
+        <div class="stmt" data-reveal>
+          <span class="stmt__n" aria-hidden="true">C</span>
+          <h3 class="label">Where it stands</h3>
+          <p>The iPhone, Apple Watch and Garmin apps are published. The trainer workspace is live on the web behind manual approval. Android is in closed testing. A stabilisation programme is running before the product opens to the public.</p>
+          <p class="note">No adoption, retention or revenue figures appear in this case study, because none has been measured yet. <a href="#state">See what is published and what is not.</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER INDEX as an engraved scale -->
+  <nav class="c-index" aria-labelledby="index-title">
+    <div class="c-index__head">
+      <h2 id="index-title">Fourteen chapters</h2>
+      <p class="c-index__legend mono mono--caps"><span><i aria-hidden="true"></i>In full</span><span><i class="ab" aria-hidden="true"></i>Abridged in this prototype</span></p>
+    </div>
+    <ol>
+      <li><a href="#opportunity"><span class="n">01</span><span class="t">The opportunity</span></a></li>
+      <li><a href="#vision"><span class="n">02</span><span class="t">Product vision</span></a></li>
+      <li class="full"><a href="#ecosystem"><span class="n">03</span><span class="t">Ecosystem design</span></a></li>
+      <li><a href="#strategy"><span class="n">04</span><span class="t">Product strategy</span></a></li>
+      <li><a href="#experience"><span class="n">05</span><span class="t">Experience design</span></a></li>
+      <li class="full"><a href="#conversation"><span class="n">06</span><span class="t">Conversational interfaces</span></a></li>
+      <li><a href="#engineering"><span class="n">07</span><span class="t">Engineering and interoperability</span></a></li>
+      <li class="full"><a href="#agents"><span class="n">08</span><span class="t">AI-enabled product development</span></a></li>
+      <li class="full"><a href="#quality"><span class="n">09</span><span class="t">Quality and governance</span></a></li>
+      <li><a href="#operations"><span class="n">10</span><span class="t">Operational maturity</span></a></li>
+      <li><a href="#growth"><span class="n">11</span><span class="t">Growth and community</span></a></li>
+      <li class="full"><a href="#decisions"><span class="n">12</span><span class="t">Decisions and trade-offs</span></a></li>
+      <li class="full"><a href="#state"><span class="n">13</span><span class="t">Results and current state</span></a></li>
+      <li><a href="#lessons"><span class="n">14</span><span class="t">Lessons learned</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 01, 02 abridged -->
+  <div class="abridged">
+    <div class="abridged__list">
+      <section class="ab" id="opportunity" aria-labelledby="ch01" data-section>
+        <span class="ab__n" aria-hidden="true">01</span>
+        <div>
+          <h2 id="ch01"><span class="sr-only">Chapter 1: </span>The opportunity</h2>
+          <p>Recording a workout is a solved habit. Running the session someone else wrote for you is not.</p>
+          <p class="tag mono mono--caps">Abridged in this prototype</p>
+        </div>
+      </section>
+      <section class="ab" id="vision" aria-labelledby="ch02" data-section>
+        <span class="ab__n" aria-hidden="true">02</span>
+        <div>
+          <h2 id="ch02"><span class="sr-only">Chapter 2: </span>Product vision</h2>
+          <p>NOW is not the training plan. It is the common road training moves on.</p>
+          <p class="tag mono mono--caps">Abridged in this prototype</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 03 ECOSYSTEM DESIGN -->
+  <section class="ch ch--pine tex" id="ecosystem" aria-labelledby="ch03" data-section>
+    <div class="ch__head">
+      <p class="ch__num" aria-hidden="true">03</p>
+      <div class="ch__title">
+        <h2 id="ch03"><span class="sr-only">Chapter 3: </span>Ecosystem design</h2>
+        <p class="ch__claim">One product with several surfaces. A new app is a surface and a new watch is an adapter; neither gets its own model.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="prose" data-reveal>
+        <p>The ecosystem has four kinds of participant. Athletes create, keep and run workouts. Trainers plan for groups and personalise for individuals. Watches run the session with their own native player. AI assistants are one more place a workout can come from.</p>
+        <p>Two rules keep it coherent. The first is about ownership: an athlete’s account, calendar and history exist before, during and after any relationship with a trainer. The second is about structure: every surface speaks to one server through one contract, and the formats each watch needs are produced in one place.</p>
+      </div>
+    </div>
+
+    <figure class="fig" data-reveal>
+      <div class="eco plate" role="img" aria-label="Ecosystem diagram in three layers. People and sources at the top: athletes, trainers and AI assistants. In the middle, the NOW core: one workout object, one contract and one server, with adapters for each watch. At the bottom, where the workout runs: Apple Watch through Apple’s Workout app and Garmin watches through Garmin’s native player. Results return to the athlete, and to the trainer only with the athlete’s consent.">
+        <div class="eco__row eco__row--3" aria-hidden="true">
+          <div class="eco__node"><p class="label">Athletes</p><p>Web, iPhone, Android</p></div>
+          <div class="eco__node"><p class="label">Trainers</p><p>NOW Studio</p></div>
+          <div class="eco__node"><p class="label">AI assistants</p><p>One bridge for several assistants</p></div>
+        </div>
+        <div class="eco__seam mono mono--caps" aria-hidden="true"><span>Create · send · personalise ↓</span></div>
+        <div class="eco__core" aria-hidden="true">
+          <p class="mono mono--caps muted">NOW core</p>
+          <h3>One workout object · one contract · one server</h3>
+          <p>Validation, conversion, delivery, sharing links</p>
+          <div class="eco__adapters"><span>Apple adapter</span><span>Garmin adapter</span></div>
+        </div>
+        <div class="eco__seam mono mono--caps" aria-hidden="true"><span>Deliver ↓ · ↑ what was done</span></div>
+        <div class="eco__row eco__row--2" aria-hidden="true">
+          <div class="eco__node"><p class="label">Apple Watch</p><p>Runs in Apple’s Workout app</p></div>
+          <div class="eco__node"><p class="label">Garmin watches</p><p>Runs in Garmin’s native player</p></div>
+        </div>
+        <p class="eco__return mono mono--caps" aria-hidden="true">Results return to the athlete, and to the trainer only with the athlete’s consent</p>
+      </div>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 01</span><p>Everything passes through one workout object and one contract. That is what lets a session written anywhere run on any supported watch.</p></figcaption>
+    </figure>
+
+    <div class="rack" data-reveal>
+      <table>
+        <caption class="mono mono--caps">The surfaces of NOW, who uses each and what it is for</caption>
+        <thead><tr><th scope="col" class="label">Surface</th><th scope="col" class="label">For</th><th scope="col" class="label">What it is for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-n="S · 01">Web app and site</th><td>Anyone</td><td>Entry point. Create, keep and share workouts in a browser.</td></tr>
+          <tr><th scope="row" data-n="S · 02">iPhone app</th><td>Athletes</td><td>The reference surface for every interaction decision.</td></tr>
+          <tr><th scope="row" data-n="S · 03">Apple Watch companion</th><td>Athletes</td><td>Browses the library; Apple’s own Workout app runs the session.</td></tr>
+          <tr><th scope="row" data-n="S · 04">Android app</th><td>Athletes</td><td>Native client, held to the same feature set and version number.</td></tr>
+          <tr><th scope="row" data-n="S · 05">Garmin Connect IQ app</th><td>Athletes</td><td>Receives the workout; Garmin’s native player runs it.</td></tr>
+          <tr><th scope="row" data-n="S · 06">NOW Studio</th><td>Trainers</td><td>Plan a week for a group, personalise for one athlete, follow what was done.</td></tr>
+          <tr><th scope="row" data-n="S · 07">Assistant bridge</th><td>People using an AI assistant</td><td>The assistant writes the session; NOW checks it and returns a link.</td></tr>
+        </tbody>
+      </table>
+      <p class="mono mono--caps muted" style="margin-top:14px">Each surface is at a different stage. <a href="#state">Chapter 13</a> says which are published.</p>
+    </div>
+
+    <figure class="fig" data-reveal>
+      <div class="wrists">
+        <img class="watch" src="img/watch-workouts.webp" width="416" height="496" loading="lazy" decoding="async" alt="NOW on Apple Watch, listing today’s interval session and a strength session.">
+        <img class="garmin" src="img/garmin-list-today.webp" width="454" height="454" loading="lazy" decoding="async" alt="NOW on a round Garmin watch, showing today’s easy run as the first of six items.">
+      </div>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 02</span><p>On the wrist NOW shows what is next and hands over. The maker’s own player runs the session.</p><small>Apple Watch: App Store screenshot. Garmin: Connect IQ simulator capture from the store submission, with sample data in Portuguese.</small></figcaption>
+    </figure>
+  </section>
+
+  <!-- 04, 05 abridged -->
+  <div class="abridged">
+    <div class="abridged__list">
+      <section class="ab" id="strategy" aria-labelledby="ch04" data-section>
+        <span class="ab__n" aria-hidden="true">04</span>
+        <div>
+          <h2 id="ch04"><span class="sr-only">Chapter 4: </span>Product strategy</h2>
+          <p>Each step gets serious investment only when the step before it already happens without being pushed.</p>
+          <p class="tag mono mono--caps">Abridged in this prototype</p>
+        </div>
+      </section>
+      <section class="ab" id="experience" aria-labelledby="ch05" data-section>
+        <span class="ab__n" aria-hidden="true">05</span>
+        <div>
+          <h2 id="ch05"><span class="sr-only">Chapter 5: </span>Experience design</h2>
+          <p>Consistency across seven surfaces is not a styling problem. It is a set of rules about what a workout is and who may change it.</p>
+          <p class="tag mono mono--caps">Abridged in this prototype</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 06 CONVERSATIONAL INTERFACES -->
+  <section class="ch ch--forest tex" id="conversation" aria-labelledby="ch06" data-section>
+    <div class="ch__head">
+      <p class="ch__num" aria-hidden="true">06</p>
+      <div class="ch__title">
+        <h2 id="ch06"><span class="sr-only">Chapter 6: </span>Conversational interfaces</h2>
+        <p class="ch__claim">Language is the input. A validated structure is the only output that counts.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="prose" data-reveal>
+        <p>People describe training in sentences: “ten minutes easy, then six times 400 metres hard with 90 seconds jogging”. NOW accepts that sentence, and since November a PDF or a photo, and returns a structured workout. The interesting decisions are about what happens between the two.</p>
+      </div>
+    </div>
+
+    <figure class="fig" data-reveal>
+      <div class="shots">
+        <img src="img/iphone-01-home.webp" width="720" height="1566" loading="lazy" decoding="async" alt="NOW home screen on iPhone. Today’s session appears as a card with a step chart, above a field that reads ‘Describe a workout or a plan’.">
+        <div class="shots__arrow" aria-hidden="true">
+          <svg viewBox="0 0 90 40"><path d="M0 20h82M68 6l14 14-14 14" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+          <span class="mono mono--caps">Sentence<br>to structure</span>
+        </div>
+        <img src="img/iphone-03-workout.webp" width="720" height="1566" loading="lazy" decoding="async" alt="Workout page for ‘6 × 400 m Intervals’. A coloured bar shows warm-up, six fast and easy repeats, and cool-down, with the pace target for the fast part and a button to send it to the watch.">
+      </div>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 03</span><p>The field where a description goes in, and a structured workout as the app shows it.</p><small>iPhone app, App Store screenshots, sample data.</small></figcaption>
+    </figure>
+
+    <div class="cols" style="margin-top:clamp(40px,5vw,80px)">
+      <div class="prose" data-reveal>
+        <p><strong>The model’s answer is treated as untrusted input.</strong> It must fit a schema, pass the server’s parser, and then pass the same contract a hand-built workout passes. The person reviews it before anything is saved. A cancelled or failed generation costs them nothing from their daily allowance.</p>
+      </div>
+    </div>
+
+    <blockquote class="pull" data-reveal>
+      <p>Valid is not the same as faithful.</p>
+      <footer class="mono mono--caps">An answer can be well formed and still be a wrong reading of what the person wrote</footer>
+    </blockquote>
+
+    <div class="cols">
+      <div class="prose" data-reveal>
+        <p>So syntax and meaning are checked separately, and when something has to be adapted the product reports it. It never quietly swaps a range for a single value.</p>
+        <p><strong>Assistants are a way in.</strong> For people who already plan their training in an AI assistant, NOW exposes one bridge that several assistants can call. The assistant interprets the request on the person’s own subscription. NOW owns structure, validation, conversion and delivery, and returns a link that opens ready for the watch. NOW never pays for inference in that path, and there is deliberately no NOW chat interface.</p>
+      </div>
+    </div>
+
+    <figure class="fig" data-reveal>
+      <div class="flow" role="img" aria-label="Flow diagram with two paths. Path one, inside NOW: the person describes a session, a model answers in a fixed structure, the server parses and validates it against the workout contract, the person reviews it, and it is saved and sent to the watch. Path two, from an AI assistant: the person asks the assistant, the assistant interprets and calls NOW, NOW validates and converts, and returns a link that opens in the app or the site, ready for the watch.">
+        <div class="flow__path plate" aria-hidden="true">
+          <h3 class="label">Inside NOW</h3>
+          <ol>
+            <li><span class="mono">01</span><b>Describe</b><span>Text, a PDF or a photo</span></li>
+            <li><span class="mono">02</span><b>Generate</b><span>A model answers in a fixed structure</span></li>
+            <li class="gate"><span class="mono">03</span><b>Validate</b><span>Parser, then the workout contract</span></li>
+            <li><span class="mono">04</span><b>Review</b><span>The person confirms or changes it</span></li>
+            <li><span class="mono">05</span><b>Deliver</b><span>Saved and sent to the watch</span></li>
+          </ol>
+        </div>
+        <div class="flow__path plate" aria-hidden="true">
+          <h3 class="label">From an AI assistant</h3>
+          <ol>
+            <li><span class="mono">01</span><b>Ask</b><span>In the assistant the person already uses</span></li>
+            <li><span class="mono">02</span><b>Interpret</b><span>The assistant reads the intent</span></li>
+            <li class="gate"><span class="mono">03</span><b>Validate</b><span>NOW checks and converts</span></li>
+            <li><span class="mono">04</span><b>Link</b><span>A short link comes back</span></li>
+            <li><span class="mono">05</span><b>Deliver</b><span>Opens ready for the watch</span></li>
+          </ol>
+        </div>
+      </div>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 04</span><p>Two entrances, one door. Whether the sentence is read by NOW’s generator or by someone’s assistant, the result faces the same validation as a workout built by hand.</p></figcaption>
+    </figure>
+
+    <div class="cols" style="margin-top:clamp(40px,5vw,80px)">
+      <div class="prose" data-reveal>
+        <p>I did not want to judge the generator by impression, so in September I built an evaluation: a set of requests in Portuguese, English and a mix of both, covering the cases that tend to go wrong, such as run-walk totals, an invented warm-up, recovery by distance, decimal commas. The answers are judged by deterministic checks, not by a second model.</p>
+      </div>
+    </div>
+
+    <figure class="fig" data-reveal>
+      <dl class="eval plate" data-observe>
+        <div class="eval__row"><dt>Original prompt and model</dt><dd class="eval__track" aria-hidden="true"><span class="eval__fill" style="--v:38.9"></span></dd><dd class="eval__num">7<small> / 18</small></dd></div>
+        <div class="eval__row"><dt>Revised prompt</dt><dd class="eval__track" aria-hidden="true"><span class="eval__fill" style="--v:61.1"></span></dd><dd class="eval__num">11<small> / 18</small></dd></div>
+        <div class="eval__row"><dt>Final configuration</dt><dd class="eval__track" aria-hidden="true"><span class="eval__fill" style="--v:100"></span></dd><dd class="eval__num">18<small> / 18</small></dd></div>
+        <div class="eval__row"><dt>Final configuration, new cases</dt><dd class="eval__track" aria-hidden="true"><span class="eval__fill" style="--v:100"></span></dd><dd class="eval__num">10<small> / 10</small></dd></div>
+      </dl>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 05</span><p>Rewriting the prompt was not enough. The battery passed only after the model and its reasoning settings changed too.</p><small>Evaluation of 20 September 2026. Small samples; wording checks only; it did not cover documents, photos or whole plans. A change of prompt or model requires a new run.</small></figcaption>
+    </figure>
+  </section>
+
+  <!-- 07 abridged -->
+  <div class="abridged">
+    <div class="abridged__list">
+      <section class="ab" id="engineering" aria-labelledby="ch07" data-section>
+        <span class="ab__n" aria-hidden="true">07</span>
+        <div>
+          <h2 id="ch07"><span class="sr-only">Chapter 7: </span>Engineering and interoperability</h2>
+          <p>“Created, but does not open” is a defect. The architecture exists to make that sentence impossible.</p>
+          <p class="tag mono mono--caps">Abridged in this prototype</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 08 AI-ENABLED PRODUCT DEVELOPMENT -->
+  <section class="ch ch--racing tex" id="agents" aria-labelledby="ch08" data-section>
+    <div class="ch__head">
+      <p class="ch__num" aria-hidden="true">08</p>
+      <div class="ch__title">
+        <h2 id="ch08"><span class="sr-only">Chapter 8: </span>AI-enabled product development</h2>
+        <p class="ch__claim">I am the only person on the team. The agents do most of the implementation. The work that stayed mine is deciding, validating and publishing.</p>
+      </div>
+    </div>
+
+    <dl class="numerals" data-reveal>
+      <div><dt>2,069</dt><dd>commits between 23 July and 14 December 2026, almost all under one human identity</dd></div>
+      <div><dt><small>about</small>83%</dt><dd>of them carry an AI co-author line</dd></div>
+      <div><dt>5</dt><dd>working copies, one per platform: web, iPhone, Android, Apple Watch, Garmin</dd></div>
+    </dl>
+
+    <blockquote class="pull pull--acid" data-reveal>
+      <p>That number measures orchestration, not typing.</p>
+      <footer class="mono mono--caps">And I would not present it as personal output</footer>
+    </blockquote>
+
+    <div class="cols">
+      <div class="prose" data-reveal>
+        <p>NOW is built by one person directing AI coding agents. The useful question is how the work is organised so that it stays coherent.</p>
+        <ul>
+          <li><strong>One working copy per platform.</strong> Web, iPhone, Android, Apple Watch and Garmin each have their own, with one agent context at a time. The main branch means “decided” and is the single home of the documentation.</li>
+          <li><strong>Clear ownership.</strong> The server, the shared model and the contract number belong to the web copy. A native agent that needs a server change writes it in its hand-back.</li>
+          <li><strong>A hand-back at the end of every task.</strong> What was verified, what was not, and what the next person needs to know.</li>
+          <li><strong>Documentation as memory.</strong> Agents start each conversation with no memory, so the rules, decisions and status live in dated documents. Generated pages are marked “do not edit by hand”, and superseded pages say so.</li>
+        </ul>
+        <p>The limits of autonomy are written down. An agent does not submit to a store, spend money or accept a risk on its own authority. It never writes “tested” for something that was not run. Anything that depends on a device counts as verified only after I have run it on a physical device with the store build. Decisions reach me as numbered questions with the recommended option first, and my answers are recorded.</p>
+      </div>
+    </div>
+
+    <figure class="fig" data-reveal>
+      <div class="org plate" role="img" aria-label="Organisation diagram. At the top, the founder decides, validates on real devices, publishes and accepts risk. In the middle, the main branch holds what is decided, along with the documentation. Below it, five platform working copies: web, which also owns the server and the contract; iPhone; Android; Apple Watch; and Garmin. Each returns a hand-back stating what was verified and what was not.">
+        <div class="org__founder" aria-hidden="true"><b>Founder</b><span>Decides · validates on real devices · publishes · accepts risk</span></div>
+        <div class="org__link" aria-hidden="true"></div>
+        <div class="org__main" aria-hidden="true"><b>Main branch</b><span>What is decided · documentation as the source of truth</span></div>
+        <ul class="org__lanes" aria-hidden="true">
+          <li><b>Web</b><span>Server, shared model, contract</span></li>
+          <li><b>iPhone</b><span>Reference surface</span></li>
+          <li><b>Android</b><span>Parity with iPhone</span></li>
+          <li><b>Apple Watch</b><span>Companion</span></li>
+          <li><b>Garmin</b><span>Connect IQ app</span></li>
+        </ul>
+        <p class="org__hand mono mono--caps" aria-hidden="true">Every task ends with a hand-back: verified, not verified, needed from others</p>
+      </div>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 06</span><p>The agents work in parallel and stay in their lane. Everything that is irreversible or outward-facing goes through one person.</p></figcaption>
+    </figure>
+  </section>
+
+  <!-- 09 QUALITY AND GOVERNANCE -->
+  <section class="ch ch--graphite" id="quality" aria-labelledby="ch09" data-section>
+    <div class="ch__head">
+      <p class="ch__num" aria-hidden="true">09</p>
+      <div class="ch__title">
+        <h2 id="ch09"><span class="sr-only">Chapter 9: </span>Quality and governance</h2>
+        <p class="ch__claim">When code is cheap to produce, quality stops being a craft problem and becomes a management one.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="prose" data-reveal>
+        <p>Agents can produce a feature on five surfaces in a day. They can also produce five slightly different features. By December the product had grown faster than my ability to know whether it was coherent, so I stopped adding and set up a stabilisation programme: seven initiatives, each with a question to answer, a method and a measure.</p>
+      </div>
+    </div>
+
+    <figure class="fig" data-reveal>
+      <ol class="modules">
+        <li class="module"><span class="module__n" aria-hidden="true">01</span><h3>NOW Control</h3><q>Can the product be operated without a terminal?</q><p>Built on its own branch. Not merged, not enabled.</p></li>
+        <li class="module"><span class="module__n" aria-hidden="true">02</span><h3>Interaction Integrity</h3><q>Does every action a person starts reach an end they can see?</q><p>Audit complete. Its findings became issues; the fixes are planned.</p></li>
+        <li class="module"><span class="module__n" aria-hidden="true">03</span><h3>Platform Parity</h3><q>Is it the same product on every platform, and can a machine check that?</q><p>Merged. One command now checks parity, contract, fixtures and wording.</p></li>
+        <li class="module"><span class="module__n" aria-hidden="true">04</span><h3>Reliability and Resilience</h3><q>What happens with no network, a double tap, two editors, an old app?</q><p>Most of what runs on a laptop is done. Device-level checks are pending.</p></li>
+        <li class="module"><span class="module__n" aria-hidden="true">05</span><h3>Security and Privacy</h3><q>Who can reach what, and does the policy say what the product does?</q><p>Audit complete, with no critical findings. Some fixes are merged; none is released yet.</p></li>
+        <li class="module"><span class="module__n" aria-hidden="true">06</span><h3>Release Readiness</h3><q>What has to be true before a stranger is invited in?</q><p>Criteria and report written. The report recommends approving no milestone yet.</p></li>
+        <li class="module"><span class="module__n" aria-hidden="true">07</span><h3>Design Excellence</h3><q>Where does the visual system fall short of the product’s ambition?</q><p>Twenty proposals with prototypes. Nothing applied to the product.</p></li>
+      </ol>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 07</span><p>Seven initiatives, each owning one question. Most have delivered their investigation; fewer have delivered their fixes.</p><small>Status as of 14 December 2026. Nothing here is presented as finished unless it says so.</small></figcaption>
+    </figure>
+
+    <div class="cols" style="margin-top:clamp(40px,5vw,80px)">
+      <div class="prose" data-reveal>
+        <p>A few mechanisms matter more than the list.</p>
+        <ul>
+          <li><strong>An evidence standard.</strong> Every report separates what was observed, what was inferred and what was not verified, and names the command that reproduces it.</li>
+          <li><strong>Three states, no percentages.</strong> A readiness criterion is met, not met or not verified, and not verified is the default.</li>
+          <li><strong>A report that can say no.</strong> The readiness report recommended approving none of the four launch milestones. I count that as the system working.</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="fig" data-reveal>
+      <div class="meter plate">
+        <div class="meter__dial" aria-hidden="true">
+          <svg viewBox="0 0 400 232">
+            <path d="M20 210 A180 180 0 0 1 380 210" fill="none" stroke="rgba(237,240,230,.5)" stroke-width="1.5"/>
+            <path d="M20.0,210.0L34.0,210.0M20.4,198.7L28.3,199.2M21.4,187.4L29.4,188.4M23.2,176.3L31.0,177.8M25.7,165.2L33.4,167.2M28.8,154.4L42.1,158.7M32.6,143.7L40.1,146.7M37.1,133.4L44.4,136.8M42.3,123.3L49.3,127.1M48.0,113.6L54.8,117.8M54.4,104.2L65.7,112.4M61.3,95.3L67.5,100.4M68.8,86.8L74.6,92.3M76.8,78.8L82.3,84.6M85.3,71.3L90.4,77.5M94.2,64.4L102.4,75.7M103.6,58.0L107.8,64.8M113.3,52.3L117.1,59.3M123.4,47.1L126.8,54.4M133.7,42.6L136.7,50.1M144.4,38.8L148.7,52.1M155.2,35.7L157.2,43.4M166.3,33.2L167.8,41.0M177.4,31.4L178.4,39.4M188.7,30.4L189.2,38.3M200.0,30.0L200.0,44.0M211.3,30.4L210.8,38.3M222.6,31.4L221.6,39.4M233.7,33.2L232.2,41.0M244.8,35.7L242.8,43.4M255.6,38.8L251.3,52.1M266.3,42.6L263.3,50.1M276.6,47.1L273.2,54.4M286.7,52.3L282.9,59.3M296.4,58.0L292.2,64.8M305.8,64.4L297.6,75.7M314.7,71.3L309.6,77.5M323.2,78.8L317.7,84.6M331.2,86.8L325.4,92.3M338.7,95.3L332.5,100.4M345.6,104.2L334.3,112.4M352.0,113.6L345.2,117.8M357.7,123.3L350.7,127.1M362.9,133.4L355.6,136.8M367.4,143.7L359.9,146.7M371.2,154.4L357.9,158.7M374.3,165.2L366.6,167.2M376.8,176.3L369.0,177.8M378.6,187.4L370.6,188.4M379.6,198.7L371.7,199.2M380.0,210.0L366.0,210.0" stroke="rgba(237,240,230,.55)" stroke-width="1.2"/>
+            <path d="M200 210 L363.6 188.3" stroke="#edf0e6" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="200" cy="210" r="7" fill="#edf0e6"/>
+            <path d="M336.9 180.9 A140 140 0 0 0 321.2 140" fill="none" stroke="#ff6b1a" stroke-width="3.5"/>
+            <polygon points="321.2,140 332.4,147.4 322,153.4" fill="#ff6b1a"/>
+            <text x="300" y="118" text-anchor="end" font-family="Martian Mono, monospace" font-size="11" fill="#ff8a45" letter-spacing=".6">CORRECTED DOWNWARD</text>
+            <text x="20" y="228" font-family="Martian Mono, monospace" font-size="11" fill="#c3cfc6">0</text>
+            <text x="200" y="20" text-anchor="middle" font-family="Martian Mono, monospace" font-size="11" fill="#c3cfc6">50</text>
+            <text x="380" y="228" text-anchor="end" font-family="Martian Mono, monospace" font-size="11" fill="#c3cfc6">100</text>
+          </svg>
+        </div>
+        <div class="meter__text">
+          <p class="label">Metrics that are allowed to go down</p>
+          <b>95.8<small>%</small></b>
+          <p>The parity table said 95.8%. An audit sampled about a third of it and found that seven of the eight wrong cells flattered the product. The score was corrected downward, and intended differences now count as differences.</p>
+        </div>
+      </div>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 08</span><p>The figure the parity table first reported, and the direction it moved after the audit.</p></figcaption>
+    </figure>
+
+    <blockquote class="pull" data-reveal>
+      <p style="font-size:clamp(1.9rem,1rem + 3vw,4.2rem);max-width:26ch">A stranger, with nobody helping, goes from hearing about NOW to running a workout on their watch, and can leave, without meeting a dead end or a promise the product does not keep.</p>
+      <footer class="mono mono--caps">The definition of launch, in one sentence</footer>
+    </blockquote>
+  </section>
+
+  <!-- 10, 11 abridged -->
+  <div class="abridged">
+    <div class="abridged__list">
+      <section class="ab" id="operations" aria-labelledby="ch10" data-section>
+        <span class="ab__n" aria-hidden="true">10</span>
+        <div>
+          <h2 id="ch10"><span class="sr-only">Chapter 10: </span>Operational maturity</h2>
+          <p>A product that only its founder can operate, from a terminal, is not ready to grow.</p>
+          <p class="tag mono mono--caps">Abridged in this prototype</p>
+        </div>
+      </section>
+      <section class="ab" id="growth" aria-labelledby="ch11" data-section>
+        <span class="ab__n" aria-hidden="true">11</span>
+        <div>
+          <h2 id="ch11"><span class="sr-only">Chapter 11: </span>Growth and community</h2>
+          <p>Growth should come from loops that feed themselves, and from trainers who have their own reason for NOW to continue.</p>
+          <p class="tag mono mono--caps">Abridged in this prototype</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 12 DECISIONS AND TRADE-OFFS -->
+  <section class="ch ch--ground" id="decisions" aria-labelledby="ch12" data-section>
+    <div class="ch__head">
+      <p class="ch__num" aria-hidden="true">12</p>
+      <div class="ch__title">
+        <h2 id="ch12"><span class="sr-only">Chapter 12: </span>Decisions and trade-offs</h2>
+        <p class="ch__claim">Most of these are decisions not to build, to wait, or to change my mind in writing.</p>
+      </div>
+    </div>
+
+    <figure class="fig" style="margin-top:0" data-reveal>
+      <div class="dline plate" role="img" aria-label="Timeline from 14 September to 14 December 2026 with fifteen decisions. Four fall in September, none in October, and eleven between 22 November and 14 December. Two arcs mark reversals: a decision of 24 September reversed on 24 November, and one of 1 December reversed on 3 December.">
+        <div class="dline__scale" aria-hidden="true">
+          <span class="dline__month mono mono--caps" style="left:0">Sep</span>
+          <span class="dline__month mono mono--caps" style="left:calc(17 / 91 * 100%)">Oct</span>
+          <span class="dline__month mono mono--caps" style="left:calc(48 / 91 * 100%)">Nov</span>
+          <span class="dline__month mono mono--caps" style="left:calc(78 / 91 * 100%)">Dec</span>
+          <span class="dline__arc" style="--a:10;--b:71;--h:118px"><em>Reversed 24 Nov</em></span>
+          <span class="dline__arc" style="--a:78;--b:80;--h:126px"><em>Reversed 3 Dec</em></span>
+          <span class="dline__tick" style="--d:0;--s:0"><span>01</span></span>
+          <span class="dline__tick" style="--d:4;--s:1"><span>02</span></span>
+          <span class="dline__tick" style="--d:5;--s:2"><span>03</span></span>
+          <span class="dline__tick" style="--d:10;--s:0"><span>04</span></span>
+          <span class="dline__tick" style="--d:69;--s:0"><span>05</span></span>
+          <span class="dline__tick" style="--d:72;--s:1"><span>06</span></span>
+          <span class="dline__tick" style="--d:75;--s:0"><span>07</span></span>
+          <span class="dline__tick dline__tick--l" style="--d:78;--s:1"><span>08</span></span>
+          <span class="dline__tick" style="--d:79;--s:2"><span>09</span></span>
+          <span class="dline__tick" style="--d:82;--s:0"><span>10</span></span>
+          <span class="dline__tick" style="--d:83;--s:1"><span>11</span></span>
+          <span class="dline__tick" style="--d:85;--s:2"><span>12</span></span>
+          <span class="dline__tick" style="--d:87;--s:0"><span>13</span></span>
+          <span class="dline__tick dline__tick--l" style="--d:91;--s:1"><span>14</span></span>
+          <span class="dline__tick" style="--d:91;--s:2"><span>15</span></span>
+        </div>
+        <p class="dline__note mono mono--caps" aria-hidden="true"><span>14 Sep 2026</span><span>Fifteen decisions · two reversals</span><span>14 Dec 2026</span></p>
+      </div>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 09</span><p>Every decision in the log on one scale: fifteen between 14 September and 14 December 2026, two of them reversals.</p></figcaption>
+    </figure>
+
+    <table class="dlog" data-reveal>
+      <caption class="mono mono--caps">Decision log: what was decided, what was turned down, and why</caption>
+      <thead>
+        <tr><th scope="col" class="mono mono--caps">No.</th><th scope="col" class="mono mono--caps">Date</th><th scope="col" class="mono mono--caps">Decision</th><th scope="col" class="mono mono--caps">Instead of</th><th scope="col" class="mono mono--caps">Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="d-n">01</td><td class="d-date">14 Sep 2026</td><th scope="row">The workout is a vendor-independent object, with one adapter per watch platform.</th><td class="d-instead">Keeping Apple’s format as the model, or adding a third watch brand.</td><td class="d-why">It keeps everything any watch can do, and lets each adapter say plainly what it cannot run.</td></tr>
+        <tr><td class="d-n">02</td><td class="d-date">18 Sep 2026</td><th scope="row">An athlete’s calendar and history belong to the athlete. A trainer is an optional relationship.</th><td class="d-instead">Accounts that live inside a trainer’s workspace.</td><td class="d-why">Changing trainer should change the relationship, not erase the training history.</td></tr>
+        <tr><td class="d-n">03</td><td class="d-date">19 Sep 2026</td><th scope="row">The first store release promises one thing: a single workout that runs on the watch.</th><td class="d-instead">Plans, results and the trainer workspace in version one.</td><td class="d-why">One promise the product could keep on the day it shipped.</td></tr>
+        <tr class="rev"><td class="d-n">04</td><td class="d-date">24 Sep, reversed 24 Nov<br><span class="rev-tag">Reversed</span></td><th scope="row">The Apple Watch companion was left out of 1.0, then put back in.</th><td class="d-instead">Holding the first decision once the companion had matured.</td><td class="d-why">The companion had matured by then. The cost came later: it became a dependency of every iPhone release.</td></tr>
+        <tr><td class="d-n">05</td><td class="d-date">22 Nov 2026</td><th scope="row">In the assistant bridge, the assistant interprets and NOW validates. NOW pays for no inference there.</th><td class="d-instead">A NOW chat interface, or interpreting free text at NOW’s expense.</td><td class="d-why">It reaches people where they already write their training, at no marginal cost, and keeps the hard part on the server.</td></tr>
+        <tr><td class="d-n">06</td><td class="d-date">25 Nov 2026</td><th scope="row">Any sport, created on any surface, opens on every surface. A client never refuses or destroys what it does not understand.</th><td class="d-instead">Running-only plans, and clients that fail on unknown values.</td><td class="d-why">An older build could not open a plan that contained a swim. “Created, but does not open” is a defect.</td></tr>
+        <tr><td class="d-n">07</td><td class="d-date">28 Nov 2026</td><th scope="row">Do not move generation to the phone’s built-in model yet.</th><td class="d-instead">Switching now to save inference cost.</td><td class="d-why">The experience must not get worse to make it cheaper. It can be revisited after testing.</td></tr>
+        <tr class="rev"><td class="d-n">08</td><td class="d-date">1 Dec, reversed 3 Dec<br><span class="rev-tag">Reversed</span></td><th scope="row">“No trainer workspace yet” became a bounded Studio: groups, a week, a send, a follow-up.</th><td class="d-instead">Either no Studio at all, or one with billing, chat, load analysis and payments.</td><td class="d-why">One trainer brings a group of athletes. The scope stops where incumbents are already strong.</td></tr>
+        <tr><td class="d-n">09</td><td class="d-date">2 Dec 2026</td><th scope="row">Rule 1: anything that can cost money has a written limit, something that enforces it, and a number someone reads.</th><td class="d-instead">Trusting the usage dashboards.</td><td class="d-why">A small invoice exposed storage that grew with every deploy, not with use, so the dashboards looked fine.</td></tr>
+        <tr><td class="d-n">10</td><td class="d-date">5 Dec 2026</td><th scope="row">Trainer accounts are approved one by one.</th><td class="d-instead">Open self-service sign-up.</td><td class="d-why">Physical education is a regulated profession in Brazil. The door stays closed until someone has looked.</td></tr>
+        <tr><td class="d-n">11</td><td class="d-date">6 Dec 2026</td><th scope="row">NOW will not prescribe training, run its own races, or report on individuals to third parties.</th><td class="d-instead">An AI tier that prescribes training, owned events, per-person health reports.</td><td class="d-why">Translate, do not prescribe. Do not replace a system that already works for people.</td></tr>
+        <tr><td class="d-n">12</td><td class="d-date">8 Dec 2026</td><th scope="row">One working copy per platform. No branch per issue.</th><td class="d-instead">A branch and working copy for every issue, plus integration branches.</td><td class="d-why">Parallel agents collided and merging became the work. The main branch now means “decided”.</td></tr>
+        <tr><td class="d-n">13</td><td class="d-date">10 Dec 2026</td><th scope="row">Personalisation wins. A change on one athlete’s calendar is never refused and never travels back to the group.</th><td class="d-instead">Protecting the group programme from individual changes.</td><td class="d-why">The value of the trainer’s work is the session made for one person. The group plan is a convenience.</td></tr>
+        <tr><td class="d-n">14</td><td class="d-date">14 Dec 2026</td><th scope="row">One release, one contract. Release 1.4 is frozen at contract 19.</th><td class="d-instead">Raising the contract with every change.</td><td class="d-why">Eighteen changes in three weeks meant the apps were rebuilt constantly and the release never closed.</td></tr>
+        <tr><td class="d-n">15</td><td class="d-date">14 Dec 2026</td><th scope="row">Readiness has three states: met, not met, not verified. No percentages.</th><td class="d-instead">A maturity score.</td><td class="d-why">A claim that depends on a device counts only after it has run on a physical one.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cols" style="margin-top:clamp(40px,5vw,72px)">
+      <div class="prose" data-reveal>
+        <p>Two of these entries are reversals. I keep them in the log on purpose. A superseded page in the documentation carries a banner that says so; it is not quietly edited.</p>
+      </div>
+    </div>
+    <blockquote class="pull" data-reveal>
+      <p>A decision record that only shows the decisions that held is not a record.</p>
+    </blockquote>
+  </section>
+
+  <!-- 13 RESULTS AND CURRENT STATE -->
+  <section class="ch ch--racing tex" id="state" aria-labelledby="ch13" data-section>
+    <div class="ch__head">
+      <p class="ch__num" aria-hidden="true">13</p>
+      <div class="ch__title">
+        <h2 id="ch13"><span class="sr-only">Chapter 13: </span>Results and current state</h2>
+        <p class="ch__claim">What exists is a working ecosystem and the system that governs it. What does not exist yet is evidence of adoption.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="prose" data-reveal>
+        <p>I separate four things here: what is in people’s hands, what is built and waiting to be validated, what is planned, and what is only a target. The list is dated 14 December 2026 and will change.</p>
+      </div>
+    </div>
+
+    <div class="state fig" data-reveal>
+      <section class="state__row" aria-labelledby="st-pub">
+        <h3 class="label" id="st-pub"><span class="lamp lamp--published" aria-hidden="true"></span>Published</h3>
+        <ul>
+          <li>Web site and web app at trainwith.now.</li>
+          <li>iPhone app on the App Store since 25 November 2026, with the Apple Watch companion inside it.</li>
+          <li>Garmin Connect IQ app, approved on 25 November 2026.</li>
+          <li>NOW Studio on the web since 5 December 2026. Trainer sign-ups are approved one by one.</li>
+          <li>The server the AI assistants connect to.</li>
+        </ul>
+      </section>
+      <section class="state__row" aria-labelledby="st-val">
+        <h3 class="label" id="st-val"><span class="lamp lamp--validation" aria-hidden="true"></span>In validation</h3>
+        <ul>
+          <li>Android app, in closed testing. It is not on Google Play.</li>
+          <li>Release 1.4 of the athlete apps, waiting for tests on physical devices.</li>
+          <li>Listings in the assistant directories, under review by their owners.</li>
+          <li>NOW Control, the admin area. Built on a branch and switched off.</li>
+          <li>AI generation inside NOW Studio. Built and not enabled.</li>
+        </ul>
+      </section>
+      <section class="state__row" aria-labelledby="st-pro">
+        <h3 class="label" id="st-pro"><span class="lamp lamp--prototype" aria-hidden="true"></span>Prototype</h3>
+        <ul><li>Design Excellence: twenty visual proposals with working prototypes, none applied.</li></ul>
+      </section>
+      <section class="state__row" aria-labelledby="st-pla">
+        <h3 class="label" id="st-pla"><span class="lamp lamp--planned" aria-hidden="true"></span>Planned</h3>
+        <ul>
+          <li>NOW Studio apps for iPhone, iPad and Android in the stores.</li>
+          <li>A first pilot with a small group of trainers.</li>
+          <li>Opening to the public.</li>
+        </ul>
+      </section>
+      <section class="state__row" aria-labelledby="st-tar">
+        <h3 class="label" id="st-tar"><span class="lamp lamp--target" aria-hidden="true"></span>Target</h3>
+        <ul>
+          <li>Workouts that reach the watch of someone other than their author, repeated without being pushed.</li>
+          <li>Trainers who send to their group week after week.</li>
+        </ul>
+      </section>
+      <section class="state__row state__row--measured" aria-labelledby="st-mea">
+        <h3 class="label" id="st-mea"><span class="lamp lamp--measured" aria-hidden="true"></span>Measured</h3>
+        <ul>
+          <li>Delivery from the web to an Apple Watch, confirmed on a physical device on 15 September 2026.</li>
+          <li>The AI evaluation in chapter 6 and the engineering counts in chapter 7.</li>
+          <li>Users, retention, shared workouts, revenue: <strong>not measured, and not claimed.</strong></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="notclaimed" data-reveal>
+      <p aria-hidden="true">Users, retention, revenue: <span>not measured, and not claimed.</span></p>
+      <p>No adoption, retention or revenue figures appear in this case study, because none has been measured yet.</p>
+    </div>
+
+    <figure class="fig" data-reveal>
+      <div class="studio-img">
+        <img src="img/studio-share.webp" width="1200" height="630" loading="lazy" decoding="async" alt="NOW Studio share image. A headline in Portuguese above a weekly planning grid for a running group, with an Apple Watch, a Garmin watch and a phone showing the trainer’s dashboard.">
+      </div>
+      <figcaption class="fig__cap"><span class="mono mono--caps">Fig. 10</span><p>The trainer’s promise in one image: the workout you prescribe, on every athlete’s watch.</p><small>Public share image for NOW Studio, in Brazilian Portuguese, the product’s first market. Names and data are fictional samples. The phone view is a design: the Studio apps are not in the stores yet.</small></figcaption>
+    </figure>
+  </section>
+
+  <!-- 14 abridged -->
+  <div class="abridged">
+    <div class="abridged__list">
+      <section class="ab" id="lessons" aria-labelledby="ch14" data-section>
+        <span class="ab__n" aria-hidden="true">14</span>
+        <div>
+          <h2 id="ch14"><span class="sr-only">Chapter 14: </span>Lessons learned</h2>
+          <p>Five things this project taught me. Most of them started with something going wrong.</p>
+          <p class="tag mono mono--caps">Abridged in this prototype</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <nav class="c-next" aria-label="Continue">
+    <p class="c-next__line" aria-hidden="true">Tell me about <span>the problem.</span></p>
+    <div class="c-next__actions">
+      <a class="btn btn--signal" href="index.html#contact">Talk about this work <svg class="i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="btn btn--line" href="index.html">Back to the homepage</a>
+    </div>
+  </nav>
+</article>
+</main>
+
+<footer class="foot">
+  <p class="mono mono--caps">Maickell Vilela · Product Leadership, Design &amp; AI</p>
+  <p class="mono mono--caps">Direction D · Instrument · prototype</p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
