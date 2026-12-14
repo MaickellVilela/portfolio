@@ -66,7 +66,7 @@ usePageSeo({
           >
             <span class="pt-1 font-mono text-micro uppercase tracking-[0.06em] text-muted">{{ job.period }}</span>
             <div>
-              <h3 class="font-display text-serif-s">{{ job.organisation }}</h3>
+              <h3 class="font-display text-title-s">{{ job.organisation }}</h3>
               <p class="text-small text-ink-2">{{ job.title }}</p>
             </div>
           </li>

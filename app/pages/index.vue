@@ -105,7 +105,7 @@ const dimensions = [
       <div class="wrap flex flex-1 flex-col pt-[clamp(2rem,1rem+4vw,5rem)] pb-[clamp(1.5rem,1rem+2vw,3rem)]">
         <div class="flex items-start justify-between gap-6">
           <p class="label text-ink-2">{{ site.role }}</p>
-          <p class="label hidden text-right sm:block">Joinville, Brazil<br>26.30° S 48.85° W</p>
+          <p class="label hidden text-right sm:block">Southern Brazil<br>UTC−3</p>
         </div>
 
         <h1 id="hero-title" class="mega mt-[clamp(1.5rem,1rem+3vw,4rem)] max-w-[11ch]">
@@ -147,7 +147,7 @@ const dimensions = [
                 alt="Maickell Vilela, in a dark leather jacket over a white T-shirt."
               >
             </div>
-            <figcaption class="label mt-4 text-ink-2">Maickell Vilela · Joinville, Brazil</figcaption>
+            <figcaption class="label mt-4 text-ink-2">Maickell Vilela · Southern Brazil</figcaption>
           </figure>
 
           <div class="lg:col-span-8 lg:pl-[4%]">
@@ -175,15 +175,15 @@ const dimensions = [
           <dl class="mt-9 grid grid-cols-3 gap-x-4 border-t border-rule pt-5">
             <div>
               <dt class="order-2 font-mono text-micro tracking-label text-muted uppercase">Surfaces designed</dt>
-              <dd class="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-bold tracking-[-0.015em] [font-stretch:75%]">7</dd>
+              <dd class="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-semibold tracking-[-0.04em]">7</dd>
             </div>
             <div>
               <dt class="font-mono text-micro tracking-label text-muted uppercase">Decisions on record</dt>
-              <dd class="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-bold tracking-[-0.015em] [font-stretch:75%]">15</dd>
+              <dd class="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-semibold tracking-[-0.04em]">15</dd>
             </div>
             <div>
               <dt class="font-mono text-micro tracking-label text-muted uppercase">Person, directing AI agents</dt>
-              <dd class="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-bold tracking-[-0.015em] [font-stretch:75%]">1</dd>
+              <dd class="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-semibold tracking-[-0.04em]">1</dd>
             </div>
           </dl>
           <p class="mt-6 text-small text-muted">
@@ -229,7 +229,7 @@ const dimensions = [
       <h2 id="ai-title" class="sr-only">AI shows up in three places</h2>
       <div class="grid grid-cols-1 lg:grid-cols-3">
         <article class="theme-racing flex flex-col px-gutter py-section-tight lg:min-h-[38rem]">
-          <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] leading-[0.8] font-bold tracking-[-0.02em] text-lime [font-stretch:75%]">1</p>
+          <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] leading-[0.8] font-semibold tracking-[-0.04em] text-lime">1</p>
           <h3 class="h3 mt-5">AI as an interface</h3>
           <p class="mt-3 max-w-88 text-small text-ink-2">{{ dimensions[0]!.line }}</p>
           <!-- A sentence becomes structure -->
@@ -237,7 +237,7 @@ const dimensions = [
         </article>
 
         <article class="theme-night flex flex-col px-gutter py-section-tight lg:min-h-[38rem]">
-          <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] leading-[0.8] font-bold tracking-[-0.02em] text-signal [font-stretch:75%]">2</p>
+          <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] leading-[0.8] font-semibold tracking-[-0.04em] text-signal">2</p>
           <h3 class="h3 mt-5">AI as a product capability</h3>
           <p class="mt-3 max-w-88 text-small text-ink-2">{{ dimensions[1]!.line }}</p>
           <!-- A model's answer passes three gates before it is kept -->
@@ -245,7 +245,7 @@ const dimensions = [
         </article>
 
         <article class="theme-wine flex flex-col px-gutter py-section-tight lg:min-h-[38rem]">
-          <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] leading-[0.8] font-bold tracking-[-0.02em] text-signal [font-stretch:75%]">3</p>
+          <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] leading-[0.8] font-semibold tracking-[-0.04em] text-signal">3</p>
           <h3 class="h3 mt-5">AI as a workforce multiplier</h3>
           <p class="mt-3 max-w-88 text-small text-ink-2">{{ dimensions[2]!.line }}</p>
           <!-- One person, parallel lanes, one gate -->

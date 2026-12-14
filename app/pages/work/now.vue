@@ -9,7 +9,7 @@ const asset = (file: string) => `${useRuntimeConfig().app.baseURL}work/now/${fil
 const box = 'border border-ink bg-paper'
 const inverse = 'bg-ink text-paper'
 const onInverse = 'text-paper/75'
-const serifSmall = 'font-display text-serif-s'
+const titleSmall = 'font-display text-title-s'
 const monoNote = 'font-mono text-micro uppercase tracking-[0.06em] text-muted'
 
 const sources = ['A trainer’s message', 'A PDF or a spreadsheet', 'An AI assistant', 'Your own idea']
@@ -243,7 +243,7 @@ usePageSeo({
             >
               <div class="p-6" aria-hidden="true">
                 <p class="label">Where training comes from</p>
-                <ul :class="[serifSmall, 'mt-3.5 grid gap-2']">
+                <ul :class="[titleSmall, 'mt-3.5 grid gap-2']">
                   <li v-for="item in sources" :key="item">{{ item }}</li>
                 </ul>
               </div>
@@ -254,7 +254,7 @@ usePageSeo({
               </div>
               <div class="p-6" aria-hidden="true">
                 <p class="label">Where it runs</p>
-                <ul :class="[serifSmall, 'mt-3.5 grid gap-2']">
+                <ul :class="[titleSmall, 'mt-3.5 grid gap-2']">
                   <li v-for="item in watches" :key="item">{{ item }}</li>
                 </ul>
               </div>
@@ -427,7 +427,7 @@ usePageSeo({
                 :class="{ 'bg-paper-2 shadow-[inset_3px_0_0_var(--accent)]': step.rung === '1' || step.rung === '2' }"
               >
                 <span class="row-span-3 pt-0.5 font-mono text-micro text-muted md:row-span-1">{{ step.rung }}</span>
-                <span :class="serifSmall">{{ step.name }}</span>
+                <span :class="titleSmall">{{ step.name }}</span>
                 <span class="text-ink-2">{{ step.line }}</span>
                 <span :class="monoNote">{{ step.state }}</span>
               </li>
@@ -788,7 +788,7 @@ usePageSeo({
                 class="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 gap-y-1 border-b border-rule py-4 text-small lg:grid-cols-[2.25rem_13rem_minmax(0,1fr)_minmax(0,1fr)] lg:items-baseline lg:gap-x-5"
               >
                 <span class="row-span-3 pt-1 font-mono text-micro text-muted lg:row-span-1">{{ item.number }}</span>
-                <span :class="serifSmall">{{ item.name }}</span>
+                <span :class="titleSmall">{{ item.name }}</span>
                 <span class="text-ink-2 italic">{{ item.question }}</span>
                 <span>{{ item.state }}</span>
               </li>

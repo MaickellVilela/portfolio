@@ -33,7 +33,7 @@ watch(() => route.fullPath, () => { open.value = false })
   >
     <div class="wrap flex min-h-15 flex-wrap items-center justify-between gap-x-6">
       <NuxtLink
-        class="py-2 font-display text-[1.375rem] font-bold tracking-[-0.01em] no-underline [font-stretch:80%]"
+        class="py-2 font-display text-[1.375rem] font-semibold tracking-[-0.03em] no-underline"
         to="/"
         :aria-current="path === '/' ? 'page' : undefined"
       >

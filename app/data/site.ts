@@ -2,7 +2,7 @@
 export const site = {
   name: 'Maickell Vilela',
   role: 'Product Leadership, Design & AI',
-  location: 'Joinville, Brazil (UTC−3)',
+  location: 'Southern Brazil (UTC−3)',
   email: 'maickell@me.com',
   linkedin: 'https://www.linkedin.com/in/mvilela/',
   github: 'https://github.com/MaickellVilela',

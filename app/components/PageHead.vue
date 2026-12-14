@@ -7,7 +7,12 @@ withDefaults(defineProps<{ label: string; title: string; deck?: string; theme?: 
 </script>
 
 <template>
-  <header :class="theme" class="relative overflow-hidden">
+  <header :class="theme" class="relative isolate overflow-hidden">
+    <TerrainContours
+      class="pointer-events-none absolute top-1/2 right-[-18%] -z-10 h-[190%] -translate-y-1/2 text-accent/25 max-md:right-[-70%] max-md:text-accent/15"
+      :seed="title.length"
+      :rings="13"
+    />
     <div class="wrap pt-[clamp(3rem,2rem+5vw,7rem)] pb-[clamp(2.5rem,2rem+3vw,5rem)]">
       <p class="label text-ink-2">{{ label }}</p>
       <h1 class="display mt-5 max-w-[15ch]">{{ title }}</h1>

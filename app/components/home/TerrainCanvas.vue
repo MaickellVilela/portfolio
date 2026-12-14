@@ -2,26 +2,17 @@
 // The hero landscape: stacked ridges drawn as dark masses, lit along their
 // crests by a light that follows the pointer, and one orange route that finds
 // a way across. Complex terrain, one coherent line.
+//
+// The ridges are computed per pixel in a fragment shader, so the picture is
+// redrawn on the GPU at the display's own rate with anti-aliased edges. The
+// route is one path on a 2D canvas above it, using the same ridge function.
 // Decorative: the page says the same thing in words.
-const canvas = ref<HTMLCanvasElement | null>(null)
+const terrain = ref<HTMLCanvasElement | null>(null)
+const overlay = ref<HTMLCanvasElement | null>(null)
+// Without WebGL the ridges are drawn once, flat, under the route.
+const flat = ref(false)
 
 const LAYERS = 17
-const FAR = [36, 112, 78] // hazy emerald, far away
-const NEAR = [4, 12, 9] // almost black, close
-
-let frame = 0
-let running = false
-let visible = true
-let width = 0
-let height = 0
-let ratio = 1
-let light = 0.7
-let lightTarget = 0.7
-let drawn = 0 // how much of the route has been drawn, 0 to 1
-let started = 0
-let reduced = false
-let observer: IntersectionObserver | undefined
-let resizer: ResizeObserver | undefined
 
 // Deterministic per-layer phases, so the landscape is the same on every visit.
 const seed = (n: number) => {
@@ -30,8 +21,97 @@ const seed = (n: number) => {
 }
 const phases = Array.from({ length: LAYERS }, (_, i) => [seed(i) * 9, seed(i + 50) * 9, seed(i + 99) * 9])
 
+const VERTEX = `
+attribute vec2 position;
+void main() { gl_Position = vec4(position, 0.0, 1.0); }
+`
+
+// Keep in step with ridge() below: the route is placed with the same maths.
+const FRAGMENT = `
+precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform float u_light;
+uniform float u_dpr;
+uniform vec3 u_phase[${LAYERS}];
+
+const vec3 SKY = vec3(0.043, 0.122, 0.094);
+const vec3 FAR = vec3(0.141, 0.439, 0.306);
+const vec3 NEAR = vec3(0.016, 0.047, 0.035);
+const vec3 LIME = vec3(0.769, 0.929, 0.263);
+
+float ridge(vec3 p, float depth, float x) {
+  float u = x / u_res.x;
+  float base = u_res.y * (0.34 + 0.66 * pow(depth, 1.18));
+  float amplitude = u_res.y * (0.045 + 0.085 * depth);
+  float drift = u_time * (0.018 + 0.03 * depth);
+  float wave = sin(u * (2.2 + depth * 1.6) + p.x + drift) * 0.55
+             + sin(u * (5.1 + depth * 3.2) + p.y - drift * 1.4) * 0.3
+             + sin(u * (11.0 + depth * 6.0) + p.z + drift * 0.6) * 0.15;
+  float peak = exp(-pow((u - 0.72) / 0.26, 2.0)) * u_res.y * 0.2 * (1.0 - depth);
+  return base - wave * amplitude - peak;
+}
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y);
+
+  // The light source, low in the sky behind the massif.
+  vec2 source = vec2(u_res.x * u_light, u_res.y * 0.3);
+  float away = clamp(distance(px, source) / (max(u_res.x, u_res.y) * 0.55), 0.0, 1.0);
+  float halo = (1.0 - away) * (1.0 - away);
+  vec3 colour = mix(SKY, vec3(0.0, 0.52, 0.33), 0.55 * halo);
+
+  float across = px.x / u_res.x - u_light;
+
+  for (int i = 0; i < ${LAYERS}; i++) {
+    float depth = float(i) / ${(LAYERS - 1).toFixed(1)};
+    float below = px.y - ridge(u_phase[i], depth, px.x);
+    float reach = 0.2 + 0.16 * (1.0 - depth);
+    float strength = 0.2 + 0.7 * (1.0 - abs(depth - 0.42));
+    float lit = strength * exp(-pow(across / (reach * 0.6), 2.0));
+
+    // Light spills up from the seam onto whatever lies behind this mass.
+    colour += LIME * lit * 0.34 * exp(-max(-below, 0.0) / (15.0 * u_dpr)) * step(below, 0.0);
+
+    // The mass itself: a bright crest, and a little light grazing into it.
+    float inside = max(below, 0.0);
+    vec3 tone = mix(FAR, NEAR, pow(depth, 0.7));
+    tone += LIME * lit * (0.9 * exp(-inside / (1.4 * u_dpr)) + 0.09 * exp(-inside / (30.0 * u_dpr)));
+    colour = mix(colour, tone, smoothstep(-0.75, 0.75, below));
+  }
+
+  // The headline sits on the left (or over everything on a narrow screen):
+  // hold the ground there back so the words stay the brightest thing.
+  float narrow = step(u_res.x, u_res.y);
+  float open = smoothstep(0.12, 0.62, px.x / u_res.x);
+  colour *= mix(mix(0.42, 1.0, open), 0.55, narrow);
+
+  // A little noise keeps the dark gradients from banding.
+  colour += (hash(px) - 0.5) / 255.0;
+  gl_FragColor = vec4(colour, 1.0);
+}
+`
+
+let gl: WebGLRenderingContext | null = null
+let uniforms: Record<string, WebGLUniformLocation | null> = {}
+let frame = 0
+let running = false
+let visible = true
+let reduced = false
+let width = 0
+let height = 0
+let ratio = 1
+let light = 0.7
+let lightTarget = 0.7
+let started = 0
+let previous = 0
+let observer: IntersectionObserver | undefined
+let resizer: ResizeObserver | undefined
+
 function ridge(layer: number, x: number, time: number) {
-  const depth = layer / (LAYERS - 1) // 0 far, 1 near
+  const depth = layer / (LAYERS - 1)
   const [a = 0, b = 0, c = 0] = phases[layer] ?? []
   const u = x / width
   const base = height * (0.34 + 0.66 * Math.pow(depth, 1.18))
@@ -41,77 +121,88 @@ function ridge(layer: number, x: number, time: number) {
     Math.sin(u * (2.2 + depth * 1.6) + a + drift) * 0.55 +
     Math.sin(u * (5.1 + depth * 3.2) + b - drift * 1.4) * 0.3 +
     Math.sin(u * (11 + depth * 6) + c + drift * 0.6) * 0.15
-  // A massif on the right in the distance, flattening toward the viewer.
   const peak = Math.exp(-Math.pow((u - 0.72) / 0.26, 2)) * height * 0.2 * (1 - depth)
   return base - wave * amplitude - peak
 }
 
-function draw(now: number) {
-  const context = canvas.value?.getContext('2d')
-  if (!context) return
-  const time = reduced ? 40 : now / 1000
-  light += (lightTarget - light) * 0.06
-
-  context.setTransform(ratio, 0, 0, ratio, 0, 0)
-  context.clearRect(0, 0, width, height)
-
-  // The light source, low in the sky behind the massif.
-  const glow = context.createRadialGradient(width * light, height * 0.3, 0, width * light, height * 0.3, Math.max(width, height) * 0.55)
-  glow.addColorStop(0, 'rgba(0, 143, 89, 0.5)')
-  glow.addColorStop(0.45, 'rgba(0, 66, 37, 0.3)')
-  glow.addColorStop(1, 'rgba(11, 31, 24, 0)')
-  context.fillStyle = glow
-  context.fillRect(0, 0, width, height)
-
-  const step = Math.max(6, width / 220)
-  const route: [number, number][] = []
-
-  for (let layer = 0; layer < LAYERS; layer++) {
-    const depth = layer / (LAYERS - 1)
-    const tone = FAR.map((value, index) => Math.round(value + (NEAR[index]! - value) * Math.pow(depth, 0.7)))
-
-    context.beginPath()
-    context.moveTo(0, height)
-    for (let x = 0; x <= width + step; x += step) context.lineTo(x, ridge(layer, x, time))
-    context.lineTo(width, height)
-    context.closePath()
-    context.fillStyle = `rgb(${tone.join(',')})`
-    context.fill()
-
-    // Light catches each crest where it faces the source.
-    const crest = context.createLinearGradient(0, 0, width, 0)
-    const reach = 0.2 + 0.16 * (1 - depth)
-    const strength = 0.2 + 0.7 * (1 - Math.abs(depth - 0.42))
-    crest.addColorStop(Math.max(0, light - reach), 'rgba(196, 237, 67, 0)')
-    crest.addColorStop(Math.min(1, Math.max(0, light)), `rgba(196, 237, 67, ${strength.toFixed(2)})`)
-    crest.addColorStop(Math.min(1, light + reach), 'rgba(196, 237, 67, 0)')
-    context.beginPath()
-    for (let x = 0; x <= width + step; x += step) {
-      const y = ridge(layer, x, time)
-      if (x === 0) context.moveTo(x, y)
-      else context.lineTo(x, y)
-    }
-    // Drawn before the next mass, so its glow spills up from the seam behind it.
-    context.strokeStyle = crest
-    context.lineWidth = 1.5 + depth * 1.5
-    context.shadowColor = `rgba(196, 237, 67, ${(0.55 * strength).toFixed(2)})`
-    context.shadowBlur = 22
-    context.stroke()
-    context.shadowBlur = 0
-
-    // The route crosses every ridge once, from the near left to the far right.
-    const along = 1 - depth
-    const origin = width < 640 ? 0.7 : 0.46
-    const x = width * (origin + (0.78 - origin) * Math.pow(along, 0.85) + 0.018 * Math.sin(along * 6))
-    route.unshift([x, ridge(layer, x, time) - 1])
+function setup() {
+  const element = terrain.value
+  if (!element) return
+  gl = element.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' })
+  if (!gl) {
+    flat.value = true
+    return
   }
 
-  // Route: starts at the viewer and climbs away.
+  const program = gl.createProgram()!
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
+    const shader = gl.createShader(type)!
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    gl = null
+    flat.value = true
+    return
+  }
+  gl.useProgram(program)
+
+  // One triangle that covers the whole canvas.
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  const position = gl.getAttribLocation(program, 'position')
+  gl.enableVertexAttribArray(position)
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
+
+  uniforms = Object.fromEntries(
+    ['u_res', 'u_time', 'u_light', 'u_dpr', 'u_phase'].map((name) => [name, gl!.getUniformLocation(program, name)]),
+  )
+  gl.uniform3fv(uniforms.u_phase!, new Float32Array(phases.flat()))
+}
+
+function drawFlat(context: CanvasRenderingContext2D, time: number) {
+  context.fillStyle = '#0b1f18'
+  context.fillRect(0, 0, width, height)
+  for (let layer = 0; layer < LAYERS; layer++) {
+    const depth = Math.pow(layer / (LAYERS - 1), 0.7)
+    const tone = [36 - 32 * depth, 112 - 100 * depth, 78 - 69 * depth].map(Math.round)
+    context.beginPath()
+    context.moveTo(0, height)
+    for (let x = 0; x <= width + 6; x += 6) context.lineTo(x, ridge(layer, x, time))
+    context.lineTo(width, height)
+    context.fillStyle = `rgb(${tone.join(',')})`
+    context.fill()
+    context.strokeStyle = 'rgba(196, 237, 67, 0.28)'
+    context.lineWidth = 1
+    context.stroke()
+  }
+}
+
+function drawRoute(time: number, now: number) {
+  const context = overlay.value?.getContext('2d')
+  if (!context) return
+  context.setTransform(ratio, 0, 0, ratio, 0, 0)
+  context.clearRect(0, 0, width, height)
+  if (flat.value) drawFlat(context, time)
+
+  // The route crosses every ridge once, from the viewer to the summit.
+  const origin = width < 640 ? 0.5 : 0.46
+  const route: [number, number][] = []
+  for (let layer = LAYERS - 1; layer >= 0; layer--) {
+    const along = 1 - layer / (LAYERS - 1)
+    const x = width * (origin + (0.78 - origin) * Math.pow(along, 0.85) + 0.018 * Math.sin(along * 6))
+    route.push([x, ridge(layer, x, time) - 1])
+  }
+
   if (!started) started = now
-  drawn = reduced ? 1 : Math.min(1, (now - started) / 2600)
-  const shown = Math.max(2, Math.round(route.length * drawn))
+  const progress = reduced ? 1 : Math.min(1, (now - started) / 2600)
+  const eased = 1 - Math.pow(1 - progress, 3)
+  const reach = eased * (route.length - 1)
+
   context.beginPath()
-  for (let index = 0; index < shown; index++) {
+  for (let index = 0; index <= Math.floor(reach); index++) {
     const [x, y] = route[index]!
     if (index === 0) context.moveTo(x, y)
     else {
@@ -128,13 +219,12 @@ function draw(now: number) {
   context.stroke()
   context.shadowBlur = 0
 
-  // Waypoints: where it started and where it is heading.
   const [startX, startY] = route[0]!
   context.fillStyle = '#ff7a2f'
   context.beginPath()
   context.arc(startX, startY, 5, 0, Math.PI * 2)
   context.fill()
-  if (drawn === 1) {
+  if (progress === 1) {
     const [endX, endY] = route[route.length - 1]!
     context.beginPath()
     context.arc(endX, endY, 3.5, 0, Math.PI * 2)
@@ -147,20 +237,34 @@ function draw(now: number) {
   }
 }
 
-// Thirty frames a second is plenty for a landscape that drifts.
-let last = 0
+function draw(now: number) {
+  const time = reduced || flat.value ? 40 : now / 1000
+  // Ease the light toward the pointer at the same speed whatever the frame rate.
+  const elapsed = previous ? Math.min(0.1, (now - previous) / 1000) : 0.016
+  previous = now
+  light += (lightTarget - light) * (1 - Math.exp(-elapsed * 5))
+
+  if (gl) {
+    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
+    gl.uniform2f(uniforms.u_res!, gl.drawingBufferWidth, gl.drawingBufferHeight)
+    gl.uniform1f(uniforms.u_time!, time)
+    gl.uniform1f(uniforms.u_light!, light)
+    gl.uniform1f(uniforms.u_dpr!, ratio)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  drawRoute(time, now)
+}
+
 function loop(now: number) {
   if (!running) return
-  if (now - last >= 33) {
-    last = now
-    draw(now)
-  }
+  draw(now)
   frame = requestAnimationFrame(loop)
 }
 
 function start() {
   if (running || reduced || !visible || document.hidden) return
   running = true
+  previous = 0
   frame = requestAnimationFrame(loop)
 }
 
@@ -170,14 +274,17 @@ function stop() {
 }
 
 function resize() {
-  const element = canvas.value
+  const element = terrain.value
   if (!element) return
-  const box = element.getBoundingClientRect()
+  const box = (overlay.value ?? element).getBoundingClientRect()
   ratio = Math.min(window.devicePixelRatio || 1, 2)
   width = box.width
   height = box.height
-  element.width = Math.round(width * ratio)
-  element.height = Math.round(height * ratio)
+  for (const canvas of [element, overlay.value]) {
+    if (!canvas) continue
+    canvas.width = Math.round(width * ratio)
+    canvas.height = Math.round(height * ratio)
+  }
   if (!running) draw(performance.now())
 }
 
@@ -191,18 +298,19 @@ function onVisibility() {
 }
 
 onMounted(() => {
-  const element = canvas.value
+  const element = terrain.value
   if (!element) return
   reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  setup()
   resizer = new ResizeObserver(resize)
-  resizer.observe(element)
+  resizer.observe(overlay.value ?? element)
   observer = new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? true
     if (visible) start()
     else stop()
   })
-  observer.observe(element)
-  window.addEventListener('pointermove', onPointer, { passive: true })
+  observer.observe(overlay.value ?? element)
+  if (!reduced) window.addEventListener('pointermove', onPointer, { passive: true })
   document.addEventListener('visibilitychange', onVisibility)
   resize()
   start()
@@ -214,9 +322,13 @@ onBeforeUnmount(() => {
   resizer?.disconnect()
   window.removeEventListener('pointermove', onPointer)
   document.removeEventListener('visibilitychange', onVisibility)
+  gl?.getExtension('WEBGL_lose_context')?.loseContext()
 })
 </script>
 
 <template>
-  <canvas ref="canvas" class="block h-full w-full" aria-hidden="true" />
+  <div class="relative h-full w-full" aria-hidden="true">
+    <canvas v-show="!flat" ref="terrain" class="absolute inset-0 block h-full w-full" />
+    <canvas ref="overlay" class="absolute inset-0 block h-full w-full" />
+  </div>
 </template>

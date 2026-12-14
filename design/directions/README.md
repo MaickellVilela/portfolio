@@ -10,7 +10,7 @@ Two new directions were built against that brief.
 |---|---|---|
 | Idea | Complex terrain, one coherent route across it. Every section is a plate with its own ground | The portfolio as a precision instrument: one continuous dark world, built like a well-made object |
 | Signature | A generated landscape of ridges, lit along their crests by a light that follows the pointer, with an orange route to the summit | Dense repeated dark masses with green and orange light leaking from the seams |
-| Type | Bricolage Grotesque condensed, Instrument Serif italic as counterpoint, Geist Mono labels | Archivo across its width axis, a monospace for readouts |
+| Type | Instrument Sans throughout, Geist Mono labels (round two used Bricolage Grotesque condensed and Instrument Serif italic; dropped after owner review) | Archivo across its width axis, a monospace for readouts |
 | Colour | Many grounds: pine, racing green, forest, navy, aged leather, wine, bone, orange | One deep green-black world, green as light, orange as signal |
 | Reference world | Endurance sport, cartography, editorial design, data visualisation | Industrial design, anodised metal, measuring equipment |
 | Where to see it | The site itself (`npm run dev`); notes in `c-terrain/` | Open `d-instrument/index.html` and `d-instrument/case-study.html` from disk |
@@ -19,7 +19,7 @@ Two new directions were built against that brief.
 
 1. **It shows both sides of the person.** The brief describes a tension between order and
    exploration. Terrain holds it: a strict grid, scales and charts on one side; a landscape, a
-   hand-drawn route and an italic serif on the other. Instrument is stronger on precision and
+   hand-drawn route on the other. Instrument is stronger on precision and
    weaker on warmth.
 2. **Colour as composition.** The second brief asks for large chromatic surfaces and different
    combinations per section. Terrain is built from them. Instrument is deliberately one world.

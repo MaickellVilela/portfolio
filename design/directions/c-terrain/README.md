@@ -13,10 +13,9 @@ Every section is a plate with its own ground and its own composition. Colour is 
 light, not trim.
 
 ## Typography
-- **Bricolage Grotesque** (variable: weight, width, optical size), condensed and heavy for display.
+- **Instrument Sans** (variable), one family for display and reading, at regular width. Emphasis is colour only.
   A grotesk with visible character, set very large (the hero reaches 14.5rem).
-- **Instrument Serif italic**, one phrase at a time, as the human counterpoint ("coherent",
-  "In that order.", "One system.").
+- No serif and no condensed display: both were tried and read as unrefined against the terrain (owner review, round three).
 - **Geist** for text, **Geist Mono** for labels, scales and readouts.
 
 ## Colour
@@ -62,4 +61,13 @@ crosses text.
 - Only one photograph of Maickell exists (366 × 550 px), so the human presence is one portrait.
 - Inner pages (AI & Product, About, Work) carry the new colour and type but are still
   text-led; the home page and the case study received the full redesign.
-- The landscape is 2D canvas, not 3D.
+- The landscape is a WebGL fragment shader (2D ridges computed per pixel), with a still 2D fallback.
+
+
+## Round three: the terrain beyond the hero
+
+- Hero: ridges moved to a fragment shader, 60 fps at display rate, route on a 2D overlay.
+- Trajectory: each discipline is a ridge that rises in the years it was practised.
+- Capabilities: a contour map, six dotted routes to one summit.
+- Page heads and the closing plate: contour fields (`TerrainContours`).
+- Case study: a climb profile with a point per chapter; each chapter marks its own position.

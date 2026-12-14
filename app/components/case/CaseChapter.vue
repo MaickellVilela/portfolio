@@ -7,20 +7,24 @@ withDefaults(defineProps<{
   title: string
   claim: string
   theme?: string
-}>(), { theme: 'theme-pine' })
+  total?: number
+}>(), { theme: 'theme-pine', total: 14 })
 </script>
 
 <template>
   <section :id="id" :class="theme" class="overflow-hidden" :aria-labelledby="`${id}-title`">
     <div class="wrap grid grid-cols-1 gap-x-gutter py-[clamp(4rem,3rem+5vw,8rem)] lg:grid-cols-12">
       <p
-        class="font-display text-[clamp(5rem,3rem+9vw,12rem)] leading-[0.78] font-bold tracking-[-0.02em] text-accent [font-stretch:75%] lg:col-span-3"
+        class="font-display text-[clamp(5rem,3rem+9vw,12rem)] leading-[0.78] font-semibold tracking-[-0.04em] text-accent lg:col-span-3"
         aria-hidden="true"
       >
         {{ number }}
       </p>
       <header class="mt-6 lg:col-span-9 lg:mt-0">
-        <p class="label">Chapter {{ number }}</p>
+        <div class="flex items-end justify-between gap-6">
+          <p class="label">Chapter {{ number }} of {{ total }}</p>
+          <CaseClimbProfile class="h-9 w-[min(46%,17rem)] text-ink" :total="total" :current="Number(number)" />
+        </div>
         <h2 :id="`${id}-title`" class="h2 mt-3">{{ title }}</h2>
         <p class="mt-6 max-w-184 text-[clamp(1.375rem,1.1rem+1.2vw,2rem)] leading-[1.22] text-ink">{{ claim }}</p>
       </header>

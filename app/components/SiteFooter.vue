@@ -5,7 +5,12 @@ import { navigation, site } from '~/data/site'
 <template>
   <footer>
     <!-- The close: one surface, one action -->
-    <div class="theme-signal overflow-hidden print:hidden">
+    <div class="theme-signal relative isolate overflow-hidden print:hidden">
+      <TerrainContours
+        class="pointer-events-none absolute top-[42%] right-[-12%] -z-10 h-[230%] -translate-y-1/2 text-ink/25 max-md:right-[-80%]"
+        :seed="4"
+        :rings="14"
+      />
       <div class="wrap pt-section-tight pb-[clamp(2rem,1.5rem+2vw,3.5rem)]">
         <p class="label text-ink-2">Contact</p>
         <p class="mega mt-4" aria-hidden="true">Let’s talk.</p>
@@ -14,7 +19,7 @@ import { navigation, site } from '~/data/site'
             Product leadership, design leadership and AI product work.
           </p>
           <a
-            class="font-display text-[clamp(1.5rem,1rem+2.4vw,3rem)] leading-none font-bold tracking-[-0.01em] text-ink [font-stretch:80%] md:col-span-6 md:text-right"
+            class="font-display text-[clamp(1.5rem,1rem+2.4vw,3rem)] leading-none font-semibold tracking-[-0.03em] text-ink md:col-span-6 md:text-right"
             :href="`mailto:${site.email}`"
           >{{ site.email }}</a>
         </div>

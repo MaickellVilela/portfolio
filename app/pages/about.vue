@@ -46,7 +46,7 @@ const milestones = [
       <div class="grid grid-cols-1 gap-x-gutter gap-y-10 border-t border-ink pt-8 lg:grid-cols-12">
         <figure class="max-w-72 lg:col-span-4">
           <img class="w-full grayscale" :src="portrait" width="366" height="550" alt="Portrait of Maickell Vilela.">
-          <figcaption class="small mt-3">Maickell Vilela. Joinville, Brazil.</figcaption>
+          <figcaption class="small mt-3">Maickell Vilela. Southern Brazil.</figcaption>
         </figure>
 
         <div class="lg:col-span-8">

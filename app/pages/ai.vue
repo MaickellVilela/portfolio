@@ -98,7 +98,7 @@ const kept = [
         <li v-for="item in dimensions" :key="item.id" class="border-b border-rule md:border-b-0 md:not-last:border-r">
           <a :href="`#${item.id}`" class="grid gap-1 py-4 no-underline md:px-5 md:first:pl-0">
             <span class="font-mono text-micro text-muted">{{ item.number }}</span>
-            <span class="font-display text-serif-s">{{ item.name }}</span>
+            <span class="font-display text-title-s">{{ item.name }}</span>
           </a>
         </li>
       </ol>
@@ -113,7 +113,7 @@ const kept = [
     >
       <div class="wrap grid grid-cols-1 gap-x-gutter gap-y-10 py-section lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <p class="font-display text-[clamp(5rem,3rem+8vw,10rem)] leading-[0.78] font-bold text-accent [font-stretch:75%]" aria-hidden="true">{{ Number(item.number) }}</p>
+          <p class="font-display text-[clamp(5rem,3rem+8vw,10rem)] leading-[0.78] font-semibold tracking-[-0.04em] text-accent" aria-hidden="true">{{ Number(item.number) }}</p>
           <h2 :id="`${item.id}-title`" class="h2 mt-6">{{ item.name }}</h2>
           <p class="lead mt-5 text-ink">{{ item.claim }}</p>
           <AiDiagram class="mt-10 max-w-104" :kind="item.kind" />
@@ -130,7 +130,7 @@ const kept = [
               :key="principle.name"
               class="grid gap-x-6 gap-y-1 border-b border-rule py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
             >
-              <dt class="font-display text-serif-s">{{ principle.name }}</dt>
+              <dt class="font-display text-title-s">{{ principle.name }}</dt>
               <dd class="text-small text-ink-2">{{ principle.text }}</dd>
             </div>
           </dl>
@@ -160,7 +160,7 @@ const kept = [
             class="grid grid-cols-[2.5rem_minmax(0,1fr)] border-b border-rule py-4"
           >
             <span class="pt-1.5 font-mono text-micro text-muted">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="font-display text-serif-s">{{ line }}</span>
+            <span class="font-display text-title-s">{{ line }}</span>
           </li>
         </ol>
       </div>

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-// Eighteen years on one scale. Each bar is a discipline practised in those
-// years, taken from the roles listed on the resume.
+// Eighteen years on one scale. Each discipline is a ridge that rises in the
+// years it was practised, taken from the roles listed on the resume. The
+// height only says "practised then"; it measures nothing else.
 const FROM = 2008
 const TO = 2027 // right edge: the end of 2026
 
 const tracks = [
-  { name: 'Graphic and web design, photography', colour: '#b08a5e', spans: [{ from: 2008, to: 2017, label: '2008 to 2016' }] },
+  { name: 'Graphic and web design, photography', colour: '#c79a68', spans: [{ from: 2008, to: 2017, label: '2008 to 2016' }] },
   { name: 'Product design and research', colour: 'var(--color-emerald)', spans: [{ from: 2016, to: 2027, label: '2016 to today' }] },
   {
     name: 'Design leadership',
@@ -30,7 +31,34 @@ const tracks = [
 
 const ticks = [2008, 2012, 2016, 2020, 2024]
 const position = (year: number) => `${((year - FROM) / (TO - FROM)) * 100}%`
-const span = (from: number, to: number) => ({ left: position(from), width: `${((to - from) / (TO - FROM)) * 100}%` })
+
+const smooth = (t: number) => {
+  const x = Math.min(1, Math.max(0, t))
+  return x * x * (3 - 2 * x)
+}
+const SLOPE = 1.1 // years a ridge takes to rise or fall
+
+// The ridge line of one track across the whole scale, in a 0–1000 by 0–100 box.
+function ridge(spans: { from: number; to: number }[]) {
+  const line: string[] = []
+  for (let step = 0; step <= 380; step++) {
+    const year = FROM + (step / 380) * (TO - FROM)
+    let level = 0
+    for (const span of spans) {
+      const rise = smooth((year - span.from + SLOPE / 2) / SLOPE)
+      // A span that reaches the right edge is still going: it does not fall.
+      const fall = span.to >= TO ? 1 : 1 - smooth((year - span.to + SLOPE / 2) / SLOPE)
+      level = Math.max(level, rise * fall)
+    }
+    line.push(`${((step / 380) * 1000).toFixed(1)} ${(96 - level * 84).toFixed(1)}`)
+  }
+  return line.join(' L ')
+}
+
+const ridges = tracks.map((track) => {
+  const line = ridge(track.spans)
+  return { ...track, crest: `M ${line}`, mass: `M 0 100 L ${line} L 1000 100 Z` }
+})
 </script>
 
 <template>
@@ -48,19 +76,20 @@ const span = (from: number, to: number) => ({ left: position(from), width: `${((
         <span class="absolute right-0 bottom-1 font-mono text-micro font-semibold text-accent">2026</span>
       </div>
 
-      <ol class="mt-4 grid gap-3.5">
-        <li v-for="track in tracks" :key="track.name">
-          <p class="mb-1.5 font-mono text-micro tracking-label text-ink-2 uppercase">{{ track.name }}</p>
-          <div class="relative h-3.5 bg-ink/8 md:h-4.5">
-            <span
-              v-for="item in track.spans"
-              :key="item.from"
-              class="absolute inset-y-0"
-              :style="{ ...span(item.from, item.to), background: track.colour }"
-            >
-              <span class="sr-only">{{ item.label }}</span>
-            </span>
-          </div>
+      <ol class="mt-3 grid">
+        <li v-for="track in ridges" :key="track.name" class="relative border-b border-ink/15">
+          <p class="relative z-10 pt-3 font-mono text-micro tracking-label text-ink-2 uppercase">{{ track.name }}</p>
+          <svg
+            class="-mt-1 block h-10 w-full md:h-12"
+            viewBox="0 0 1000 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path :d="track.mass" :fill="track.colour" fill-opacity="0.2" />
+            <path :d="track.crest" fill="none" :stroke="track.colour" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+          </svg>
+          <span v-for="item in track.spans" :key="item.from" class="sr-only">{{ item.label }}</span>
         </li>
       </ol>
     </div>
