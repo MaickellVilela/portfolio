@@ -1,6 +1,6 @@
 # Direction B · Systems
 
-Static prototype, plain HTML and CSS, no JavaScript beyond one line that collapses the index on small screens. Open `index.html` or `case-study.html` from disk. Product images are read from `../../../public/work/now/`.
+Static prototype, plain HTML and CSS, no JavaScript beyond one line that collapses the index on small screens. Open `index.html` or `case-study.html` from disk. Product images are read from `../../../../public/work/now/`.
 
 ## Concept
 The portfolio as a specification sheet. Every section carries a coordinate (`01 / POSITION`), facts sit in tables and key/value blocks, diagrams are flat line art with direct labels, and the page shows its 12-column grid. The argument is: this person designs systems, so the page is a system you can read.

@@ -1,39 +1,36 @@
 # Visual directions
 
-Two directions were explored for the same content before the site was built.
-Direction A was implemented. Direction B is kept here as a working reference.
-The final choice belongs to the owner of the portfolio.
+The first round (A · Editorial, B · Systems) was rejected by the owner: too white, too textual,
+generic. Both are kept in `archive/` for the record. A second brief asked for a personal identity:
+green as the lead colour, deep surfaces, materials, generative work, far less text, a real person.
 
-| | A · Editorial (implemented) | B · Systems (alternative) |
+Two new directions were built against that brief.
+
+| | C · Terrain (implemented) | D · Instrument (alternative) |
 |---|---|---|
-| Idea | The portfolio as a long-form publication: an argument, read in order | The portfolio as a specification sheet: facts, placed on a visible grid |
-| Type | Newsreader (serif display and decks), Geist (text), Geist Mono (labels) | Schibsted Grotesk (everything), JetBrains Mono (labels) |
-| Palette | Warm paper `#f4f1ea`, ink `#17160f`, oxide red `#a8321a` as the single accent | Cool off-white `#f2f3f1`, ink `#0d0f0e`, signal blue `#1f3fd6` |
-| Grid | 12 columns, unseen; a narrow reading measure with figures breaking out | 12 columns, drawn, with a numbered ruler and a sticky index column |
-| Structure | Numbered chapters, hairline rules, pull quotes, a chapter rail | Coordinates (`01 / POSITION`), tables, key/value blocks |
-| Where to see it | The site itself (`npm run dev`); notes in `a-editorial/` | Open `b-systems/index.html` and `b-systems/case-study.html` from disk |
+| Idea | Complex terrain, one coherent route across it. Every section is a plate with its own ground | The portfolio as a precision instrument: one continuous dark world, built like a well-made object |
+| Signature | A generated landscape of ridges, lit along their crests by a light that follows the pointer, with an orange route to the summit | Dense repeated dark masses with green and orange light leaking from the seams |
+| Type | Bricolage Grotesque condensed, Instrument Serif italic as counterpoint, Geist Mono labels | Archivo across its width axis, a monospace for readouts |
+| Colour | Many grounds: pine, racing green, forest, navy, aged leather, wine, bone, orange | One deep green-black world, green as light, orange as signal |
+| Reference world | Endurance sport, cartography, editorial design, data visualisation | Industrial design, anodised metal, measuring equipment |
+| Where to see it | The site itself (`npm run dev`); notes in `c-terrain/` | Open `d-instrument/index.html` and `d-instrument/case-study.html` from disk |
 
-## Why A
+## Provisional choice: C · Terrain
 
-1. **The case study is an argument, not a data sheet.** Fourteen chapters of reasoning about
-   decisions need a reading typeface and a measure built for long text. A is comfortable at that
-   length; B starts to read like documentation.
-2. **The repositioning is toward judgement.** The site has to move the reader from "designer who
-   codes" to "person who decides". An editorial voice carries opinion and trade-offs; a
-   specification look pulls attention back toward technical execution, which is the association the
-   portfolio is leaving behind.
-3. **Distance from the product.** NOW is black, lime and geometric. Warm paper and a serif make the
-   personal identity clearly separate, so the case study reads as a product inside a publication.
-4. **It is rarer.** Grotesk-and-mono spec sheets are a familiar genre among technical portfolios.
+1. **It shows both sides of the person.** The brief describes a tension between order and
+   exploration. Terrain holds it: a strict grid, scales and charts on one side; a landscape, a
+   hand-drawn route and an italic serif on the other. Instrument is stronger on precision and
+   weaker on warmth.
+2. **Colour as composition.** The second brief asks for large chromatic surfaces and different
+   combinations per section. Terrain is built from them. Instrument is deliberately one world.
+3. **The metaphor is the thesis.** "Complex problems into coherent products" is drawn as a route
+   across ridges, and it connects to endurance sport, which is also where NOW comes from.
+4. **Distance from NOW.** NOW is black and lime. A green, brown, navy and orange identity cannot be
+   mistaken for the product; a single dark world with lime light sits closer to it.
 
-## What B does better, and what was taken from it
+What Instrument does better: it is the more singular object, its hero follows the owner's stated
+3D taste (dense dark masses, light from the seams) more literally, and it reads as engineering at
+first glance. Its graphic language (engraved scales, readouts) could be folded into Terrain's
+charts if wanted.
 
-B scans faster and presents evidence natively: tables, status labels and the decision log need no
-adaptation. Those forms were carried into A: the decision log, the status vocabulary
-(published / in validation / prototype / planned / target), the surfaces table and the mono labels.
-
-## When to reconsider
-
-If the main audience turns out to be CTOs and technical founders evaluating a technical product
-role, B's register may serve better. Because the site's colours, type and spacing are tokens in
-`app/assets/css/main.css`, moving toward B is mostly a change of tokens and type roles, not a rebuild.
+The final choice belongs to the owner of the portfolio.

@@ -9,6 +9,8 @@ usePageSeo({
 const dimensions = [
   {
     id: 'interface',
+    kind: 'interface' as const,
+    theme: 'theme-racing',
     number: '01',
     name: 'AI as an interface',
     claim: 'When language, context and intent become part of the interaction, the design problem is what happens between the sentence and the result.',
@@ -29,6 +31,8 @@ const dimensions = [
   },
   {
     id: 'capability',
+    kind: 'capability' as const,
+    theme: 'theme-night',
     number: '02',
     name: 'AI as a product capability',
     claim: 'A model inside a product is a component like any other. It needs a contract, a test, a budget and an off switch.',
@@ -49,6 +53,8 @@ const dimensions = [
   },
   {
     id: 'workforce',
+    kind: 'workforce' as const,
+    theme: 'theme-wine',
     number: '03',
     name: 'AI as a workforce multiplier',
     claim: 'Agents can do a team’s volume of work. They need what a team needs: ownership, a way to hand work back, and a line they do not cross.',
@@ -87,8 +93,8 @@ const kept = [
       deck="In what a person can say to a product, in what the product can do, and in how the work of building it gets done. Each asks for different judgement."
     />
 
-    <nav class="wrap print:hidden" aria-label="On this page">
-      <ol class="grid border-t border-ink md:grid-cols-3">
+    <nav class="theme-navy print:hidden" aria-label="On this page">
+      <ol class="wrap grid border-t border-rule md:grid-cols-3">
         <li v-for="item in dimensions" :key="item.id" class="border-b border-rule md:border-b-0 md:not-last:border-r">
           <a :href="`#${item.id}`" class="grid gap-1 py-4 no-underline md:px-5 md:first:pl-0">
             <span class="font-mono text-micro text-muted">{{ item.number }}</span>
@@ -102,14 +108,15 @@ const kept = [
       v-for="item in dimensions"
       :id="item.id"
       :key="item.id"
-      class="wrap pt-section"
+      :class="item.theme"
       :aria-labelledby="`${item.id}-title`"
     >
-      <div class="grid grid-cols-1 gap-x-gutter gap-y-8 border-t border-ink pt-6 lg:grid-cols-12">
+      <div class="wrap grid grid-cols-1 gap-x-gutter gap-y-10 py-section lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <p class="label">{{ item.number }}</p>
-          <h2 :id="`${item.id}-title`" class="h2 mt-3.5">{{ item.name }}</h2>
+          <p class="font-display text-[clamp(5rem,3rem+8vw,10rem)] leading-[0.78] font-bold text-accent [font-stretch:75%]" aria-hidden="true">{{ Number(item.number) }}</p>
+          <h2 :id="`${item.id}-title`" class="h2 mt-6">{{ item.name }}</h2>
           <p class="lead mt-5 text-ink">{{ item.claim }}</p>
+          <AiDiagram class="mt-10 max-w-104" :kind="item.kind" />
         </div>
         <div class="lg:col-span-7">
           <div class="prose">
@@ -140,8 +147,8 @@ const kept = [
       </div>
     </section>
 
-    <section class="wrap pt-section" aria-labelledby="kept-title">
-      <div class="theme-dark grid grid-cols-1 gap-x-gutter gap-y-8 p-[clamp(1.5rem,1rem+3vw,4rem)] lg:grid-cols-12">
+    <section class="theme-signal" aria-labelledby="kept-title">
+      <div class="wrap grid grid-cols-1 gap-x-gutter gap-y-8 py-section lg:grid-cols-12">
         <div class="lg:col-span-5">
           <p class="label">The human part</p>
           <h2 id="kept-title" class="h2 mt-4">What I do not hand over.</h2>
@@ -159,7 +166,7 @@ const kept = [
       </div>
     </section>
 
-    <section class="wrap pt-section-tight" aria-labelledby="tools-title">
+    <section class="wrap py-section-tight" aria-labelledby="tools-title">
       <div class="grid grid-cols-1 gap-x-gutter gap-y-6 lg:grid-cols-12">
         <h2 id="tools-title" class="label lg:col-span-5">A note on tools</h2>
         <div class="prose lg:col-span-7">

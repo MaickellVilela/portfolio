@@ -36,7 +36,7 @@ app/
   data/                 site.ts (identity, navigation), work.ts (cases, history), now.ts (NOW case data)
   pages/                one file per page
 content/thinking/       articles (Markdown)
-design/directions/      the two visual directions explored, and why one was chosen
+design/directions/      the visual directions explored, and why one was chosen
 public/                 images, icons, Open Graph images, robots.txt, sitemap.xml
 ```
 

@@ -32,7 +32,7 @@ const phases = Array.from({ length: LAYERS }, (_, i) => [seed(i) * 9, seed(i + 5
 
 function ridge(layer: number, x: number, time: number) {
   const depth = layer / (LAYERS - 1) // 0 far, 1 near
-  const [a, b, c] = phases[layer]!
+  const [a = 0, b = 0, c = 0] = phases[layer] ?? []
   const u = x / width
   const base = height * (0.34 + 0.66 * Math.pow(depth, 1.18))
   const amplitude = height * (0.045 + 0.085 * depth)
@@ -147,9 +147,14 @@ function draw(now: number) {
   }
 }
 
+// Thirty frames a second is plenty for a landscape that drifts.
+let last = 0
 function loop(now: number) {
   if (!running) return
-  draw(now)
+  if (now - last >= 33) {
+    last = now
+    draw(now)
+  }
   frame = requestAnimationFrame(loop)
 }
 
