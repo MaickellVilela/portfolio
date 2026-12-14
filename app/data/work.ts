@@ -23,7 +23,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'now',
     title: 'NOW',
     subtitle: 'Building a connected sports ecosystem',
-    deck: 'How I founded and lead a product that carries a training session from whoever wrote it to the watch that runs it, designed across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.',
+    deck: 'How I started and lead a product that carries a training session from whoever wrote it to the watch that runs it, designed across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.',
     role: 'Founder and product lead',
     period: '2024 to present',
     themes: ['Product strategy', 'Ecosystem design', 'AI-native product', 'AI-enabled operations'],
@@ -169,8 +169,9 @@ export const experience: Experience[] = [
   },
 ]
 
+// Studies, not a degree: the course was attended but not completed. Never
+// write "degree", "graduated" or "bachelor" about it anywhere on the site.
 export const education = {
-  degree: 'Bachelor of Software Engineering',
+  course: 'Undergraduate studies in software engineering',
   school: 'Unicesumar University, Brazil',
-  year: '2017',
 }

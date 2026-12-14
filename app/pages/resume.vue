@@ -91,7 +91,7 @@ function print() {
 
     <section class="mt-10 grid grid-cols-1 gap-x-gutter gap-y-4 border-t border-ink pt-6 lg:grid-cols-12 print:mt-6" aria-labelledby="education-title">
       <h2 id="education-title" class="label lg:col-span-3">Education</h2>
-      <p class="lg:col-span-9">{{ education.degree }}, {{ education.school }}, {{ education.year }}.</p>
+      <p class="lg:col-span-9">{{ education.course }}, {{ education.school }}.</p>
     </section>
   </div></div>
 </template>

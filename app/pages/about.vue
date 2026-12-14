@@ -1,18 +1,19 @@
 <script setup lang="ts">
-import { education, experience } from '~/data/work'
+import { experience } from '~/data/work'
 
 const portrait = `${useRuntimeConfig().app.baseURL}images/maickell-vilela-colour.webp`
 
 usePageSeo({
   title: 'About',
   description:
-    'Maickell Vilela started in design in 2008, took a degree in software engineering, led a design team and founded NOW. The path, and how he works.',
+    'Maickell Vilela started in design in 2008, learned to build, led a design team and now leads NOW as a product. The path, and how he thinks about strategy.',
   path: '/about',
   type: 'profile',
 })
 
 // How the work is done. Each line is a rule in use on NOW, not an aspiration.
 const practice = [
+  { name: 'The position before the move.', text: 'Where the product stands, what each option gives up, and what it opens three moves later.' },
   { name: 'Goal, method, measure.', text: 'Every piece of work states all three before it starts.' },
   { name: 'Decisions in writing.', text: 'What was decided, what was turned down, why, and when it was reversed.' },
   { name: 'Status with a label.', text: 'Built, tested, released and measured are four different things.' },
@@ -23,13 +24,12 @@ const practice = [
 const milestones = [
   { year: '2008', text: 'Starts working in graphic and web design.' },
   { year: '2016', text: 'UX designer at Before IT, coordinating the design team and building design systems for telecom operators.' },
-  { year: '2017', text: 'Graduates in software engineering.' },
   { year: '2018', text: 'UX research at SoftExpert. Product design and frontend at Beiramar Real Estate.' },
   { year: '2019', text: 'Head of Design at Magrathea Labs. Builds the design team from nothing.' },
   { year: '2020', text: 'Senior product designer at Wing Solutions.' },
   { year: '2021', text: 'Senior UX designer for Kitchen United, through Zaga Labs.' },
   { year: '2023', text: 'Product design and frontend for clients in finance, law and government.' },
-  { year: '2024', text: 'Founds NOW and leads it as a product. Conversational AI products at Zaga Labs. Design system and operational software at Halliburton.' },
+  { year: '2024', text: 'Starts building NOW. Conversational AI products at Zaga Labs. Design system and operational software at Halliburton.' },
   { year: '2026', text: 'NOW reaches the App Store, Garmin Connect IQ and the web.' },
 ]
 </script>
@@ -47,27 +47,36 @@ const milestones = [
         <figure class="max-w-72 lg:col-span-4">
           <img class="w-full" :src="portrait" width="366" height="550" alt="Portrait of Maickell Vilela.">
           <figcaption class="small mt-3">Maickell Vilela. Southern Brazil.</figcaption>
+          <AboutKnightMove class="mt-10 w-40 max-lg:hidden" />
+          <p class="small mt-3 max-lg:hidden">The knight’s move: over what is in the way.</p>
         </figure>
 
         <div class="lg:col-span-8">
           <p class="lead max-w-measure text-ink">
             I have worked on digital products since 2008. I began in graphic and web design and
-            moved, one job at a time, toward the decisions that come before the interface.
+            moved, one job at a time, toward the decisions that come before the interface: what
+            to build, in what order, and what to leave out.
           </p>
           <div class="prose mt-7">
             <p>
               Along the way I have been a UX researcher, a product designer, a frontend and iOS
-              developer, and a head of design who built a team from nothing. I took a degree in
-              software engineering along the way. I have designed and shipped products in telecom, health, real estate, food
+              developer, and a head of design who built a team from nothing, and I studied software
+              engineering while doing it. I have designed and shipped products in telecom, health, real estate, food
               delivery, energy and enterprise analytics, and built more design systems than I
               planned to.
             </p>
             <p>
-              In 2024 I founded NOW, a product that carries a training session from whoever wrote
+              In 2024 I started building NOW, a product that carries a training session from whoever wrote
               it to the watch that runs it. There, strategy, design, engineering,
               brand, quality and operations are all my responsibility at once, and it is
               built with a team made of AI agents. That experience is why this site talks about
               product leadership and not only about design.
+            </p>
+            <p>
+              I play chess, and it follows me to work. The piece I think with is the knight: the
+              only one that does not move in a straight line, and the only one that can pass over
+              what stands in its way. Strategy, to me, is that kind of move. Read the whole
+              position, look a few moves ahead, and take the route nobody is blocking.
             </p>
             <p>
               The work I am best suited to is where that range is useful: leading a product, a design
@@ -112,7 +121,6 @@ const milestones = [
           <p class="label">Trajectory</p>
           <h2 id="trajectory-title" class="h2 mt-4 max-w-[12ch]">Eighteen years, briefly.</h2>
           <p class="small mt-5 max-w-88">
-            {{ education.degree }}, {{ education.school }}, {{ education.year }}.
             {{ experience.length - 1 }} organisations are listed in full on the
             <NuxtLink to="/resume">resume</NuxtLink>.
           </p>

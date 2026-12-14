@@ -61,7 +61,7 @@ const capabilities = [
   {
     name: 'Engineering fluency',
     line: 'Knowing what is feasible because I have built it: web, native, tests and contracts.',
-    evidence: 'A degree in software engineering and a decade of shipping frontend and native code.',
+    evidence: 'A decade of shipping frontend and native code, before and alongside the design work.',
     to: '/work/now#engineering',
   },
   {
@@ -152,7 +152,7 @@ const dimensions = [
 
           <div class="lg:col-span-8 lg:pl-[4%]">
             <p class="lead max-w-136 text-ink">
-              I started in graphic design and photography, took a degree in software engineering,
+              I started in graphic design and photography, studied software engineering,
               led a design team, and now lead a product.
             </p>
             <HomeTrajectoryChart class="mt-[clamp(2rem,1.5rem+2vw,3.5rem)]" />
@@ -168,7 +168,7 @@ const dimensions = [
       <div class="wrap pt-[clamp(2.5rem,2rem+3vw,5rem)]">
         <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-b border-rule pb-4">
           <p class="label">Case study 01</p>
-          <p class="label">Founder and product lead · 2024 to present</p>
+          <p class="label">Founder and product lead · building since 2024</p>
         </div>
 
         <div class="grid grid-cols-1 gap-x-gutter lg:grid-cols-12">
