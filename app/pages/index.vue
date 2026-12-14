@@ -126,7 +126,7 @@ const dimensions = [
     </section>
 
     <!-- 02 · The person: portrait and eighteen years on one scale -->
-    <section id="about" data-ruler="About" class="theme-leather overflow-hidden" aria-labelledby="person-title">
+    <section id="about" data-ruler="About" class="theme-racing overflow-hidden" aria-labelledby="person-title">
       <div class="wrap py-section">
         <h2 id="person-title" class="display max-w-[14ch]">
           Designer, engineer, founder. <span class="voice">In that order.</span>
@@ -135,7 +135,7 @@ const dimensions = [
         <div class="mt-[clamp(3rem,2rem+4vw,6rem)] grid grid-cols-1 items-end gap-x-gutter gap-y-14 lg:grid-cols-12">
           <figure class="mx-auto w-[min(74vw,20rem)] lg:col-span-4 lg:mx-0 lg:w-full lg:max-w-88 lg:pl-5">
             <div class="relative">
-              <div class="absolute -top-5 -left-5 h-3/5 w-3/5 bg-racing" aria-hidden="true" />
+              <div class="absolute -top-5 -left-5 h-3/5 w-3/5 bg-pine" aria-hidden="true" />
               <div class="absolute -right-3 bottom-8 h-28 w-1.5 bg-lime" aria-hidden="true" />
               <img
                 class="relative w-full"
