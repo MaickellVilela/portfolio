@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt generate && cp .output/public/404/index.html .output/public/404.html",
-    "preview": "npx serve .output/public",
+    "preview": "node scripts/preview.mjs",
     "typecheck": "nuxt typecheck",
     "postinstall": "nuxt prepare"
   },

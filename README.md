@@ -19,7 +19,7 @@ Node 22 or later (developed on Node 24, which the Content module's native SQLite
 npm install
 npm run dev         # http://localhost:3000/portfolio/
 npm run build       # static site in .output/public (also checks every internal link)
-npm run preview     # serves the built site
+npm run preview     # serves the built site at http://127.0.0.1:4173/portfolio/
 npm run typecheck
 ```
 
