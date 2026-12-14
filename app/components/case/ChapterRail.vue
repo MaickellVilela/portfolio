@@ -5,7 +5,7 @@ const props = defineProps<{
   chapters: { id: string; number: string; title: string }[]
 }>()
 
-const current = ref(props.chapters[0]?.id ?? '')
+const current = ref('')
 let observer: IntersectionObserver | undefined
 
 onMounted(() => {

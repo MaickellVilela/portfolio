@@ -38,16 +38,21 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: {
-    public: { siteUrl: SITE_URL },
+    public: { siteUrl: SITE_URL, thinkingPublished: hasPublishedArticles },
   },
   content: {
     experimental: { sqliteConnector: 'native' },
+    // Headings are not links: the pages are short and the anchors add noise.
+    build: { markdown: { toc: { depth: 2 } } },
+    renderer: { anchorLinks: false },
   },
+  // Links match the published addresses (GitHub Pages serves directories), avoiding a redirect per click.
+  experimental: { defaults: { nuxtLink: { trailingSlash: 'append' } } },
   nitro: {
     prerender: {
       crawlLinks: true,
       failOnError: true,
-      routes: ['/'],
+      routes: ['/', '/404'],
       ignore: hasPublishedArticles ? [] : ['/thinking'],
     },
   },

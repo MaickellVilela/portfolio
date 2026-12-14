@@ -6,7 +6,7 @@ const portrait = `${useRuntimeConfig().app.baseURL}images/maickell-vilela.webp`
 usePageSeo({
   title: 'About',
   description:
-    'Maickell Vilela started in design in 2008, took a degree in software engineering, led a design team and founded NOW. A short account of the path and of how he works.',
+    'Maickell Vilela started in design in 2008, took a degree in software engineering, led a design team and founded NOW. The path, and how he works.',
   path: '/about',
   type: 'profile',
 })
@@ -24,9 +24,10 @@ const milestones = [
   { year: '2008', text: 'Starts working in graphic and web design.' },
   { year: '2016', text: 'UX designer at Before IT, coordinating the design team and building design systems for telecom operators.' },
   { year: '2017', text: 'Graduates in software engineering.' },
-  { year: '2018', text: 'UX research at SoftExpert, then product design and frontend at Beiramar Real Estate.' },
+  { year: '2018', text: 'UX research at SoftExpert. Product design and frontend at Beiramar Real Estate.' },
   { year: '2019', text: 'Head of Design at Magrathea Labs. Builds the design team from nothing.' },
-  { year: '2020', text: 'Senior product designer at Wing Solutions, then senior UX designer for Kitchen United.' },
+  { year: '2020', text: 'Senior product designer at Wing Solutions.' },
+  { year: '2021', text: 'Senior UX designer for Kitchen United, through Zaga Labs.' },
   { year: '2023', text: 'Product design and frontend for clients in finance, law and government.' },
   { year: '2024', text: 'Conversational AI products at Zaga Labs. Design system and operational software at Halliburton.' },
   { year: '2026', text: 'Founds NOW and leads it as a product.' },
@@ -37,7 +38,7 @@ const milestones = [
   <div>
     <PageHead
       label="About"
-      title="A designer who became an engineer, and then had to lead a product."
+      title="A designer who learned to build, and then had to lead a product."
     />
 
     <section class="wrap" aria-label="Biography">
@@ -56,20 +57,19 @@ const milestones = [
             <p>
               Along the way I have been a UX researcher, a product designer, a frontend and iOS
               developer, and a head of design who built a team from nothing. I took a degree in
-              software engineering because I wanted to understand what I was asking engineers to
-              build. I have designed and shipped products in telecom, health, real estate, food
+              software engineering along the way. I have designed and shipped products in telecom, health, real estate, food
               delivery, energy and enterprise analytics, and built more design systems than I
               planned to.
             </p>
             <p>
               In 2026 I founded NOW, a product that carries a training session from whoever wrote
-              it to the watch that runs it. It is the first time strategy, design, engineering,
-              brand, quality and operations have all been my responsibility at once, and it is
+              it to the watch that runs it. There, strategy, design, engineering,
+              brand, quality and operations are all my responsibility at once, and it is
               built with a team made of AI agents. That experience is why this site talks about
               product leadership and not only about design.
             </p>
             <p>
-              I am looking for work where that range is useful: leading a product, a design
+              The work I am best suited to is where that range is useful: leading a product, a design
               function, or an AI product effort, in a company that wants the person setting the
               direction to understand how the thing is made.
             </p>

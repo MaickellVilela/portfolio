@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOW: building a connected sports ecosystem · Maickell Vilela</title>
+  <meta name="description" content="How I founded and lead a product that carries a training session from whoever wrote it to the watch that runs it, designed across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="proto">
+    <div class="proto__in">
+      <p>Direction B · Systems · prototype for comparison</p>
+      <ul aria-label="Prototype pages">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="case-study.html" aria-current="page">NOW case study</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="site-head">
+    <div class="site-head__in">
+      <a class="brand" href="index.html"><strong>Maickell Vilela</strong><span>Product Leadership, Design &amp; AI</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="case-study.html" aria-current="page">Work</a>
+        <a href="#" aria-disabled="true" title="Not part of this prototype">AI &amp; Product</a>
+        <a href="#" aria-disabled="true" title="Not part of this prototype">About</a>
+        <a href="#" aria-disabled="true" title="Not part of this prototype">Resume</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+    <details class="index" open id="index">
+      <summary>Index</summary>
+      <div class="index__body">
+        <span class="label">Index</span>
+        <nav aria-label="Sections on this page">
+          <ol>
+            <li><a href="#brief"><i>A</i>Brief</a></li>
+            <li><a href="#chapters"><i>B</i>All 14 chapters</a></li>
+            <li><a href="#ecosystem"><i>03</i>Ecosystem design</a></li>
+            <li><a href="#conversation"><i>06</i>Conversational interfaces</a></li>
+            <li><a href="#decisions"><i>12</i>Decisions and trade-offs</a></li>
+            <li><a href="#state"><i>13</i>Results and current state</a></li>
+          </ol>
+        </nav>
+        <div class="index__meta">
+          <p>Sheet 2 / Case study</p>
+          <p>Statuses as of 14 Dec 2026</p>
+          <p><a href="index.html">Back to home</a></p>
+        </div>
+      </div>
+    </details>
+
+    <div class="main">
+      <div class="cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ruler" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span></div>
+
+      <main id="main" class="content">
+        <article>
+        <header class="sec sec--hero case-hero" aria-labelledby="case-title">
+          <div class="g12">
+            <p class="crumb"><a href="case-study.html">Work</a> <span aria-hidden="true">/</span> Case study</p>
+            <h1 id="case-title" class="display" style="grid-column:1/-1;max-width:16ch">Building a connected sports ecosystem</h1>
+            <p class="lead prose">How I founded and lead a product that carries a training session from whoever wrote it to the watch that runs it, designed across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.</p>
+            <div class="panel hero-panel" style="grid-column:1/-1">
+              <div class="hero-panel__id">
+                <img class="logo" src="../../../public/work/now/now-logo-two-tone-dark.svg" width="873" height="207" alt="NOW">
+                <dl class="panel-kv">
+                  <div><dt>Role</dt><dd>Founder and product lead</dd></div>
+                  <div><dt>Period</dt><dd>July 2026 to present</dd></div>
+                  <div><dt>Surfaces</dt><dd>Seven</dd></div>
+                </dl>
+              </div>
+              <div class="shots shots--two">
+                <figure><img src="../../../public/work/now/iphone-01-home.webp" width="720" height="1566" alt="The NOW iPhone home screen: today’s workout, 6 × 400 m Intervals at 6:30 PM, a field to describe a workout or a plan, and recent workouts."><figcaption>iPhone · Home</figcaption></figure>
+                <figure><img src="../../../public/work/now/iphone-03-workout.webp" width="720" height="1566" alt="The NOW iPhone workout screen for 6 × 400 m Intervals, showing warm-up, six repeats of fast and jog, and cool-down, with Add to calendar."><figcaption>iPhone · Workout</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="sec" id="brief" aria-labelledby="brief-t">
+          <div class="g12">
+            <p class="coord"><b>01</b> / Brief</p>
+            <div class="brief-meta">
+              <h2 id="brief-t" class="label">Executive brief</h2>
+              <dl class="kv" style="margin-top:0.75rem">
+                <div><dt>Role</dt><dd>Founder and product lead</dd></div>
+                <div><dt>Period</dt><dd>July 2026 to present</dd></div>
+                <div><dt>Team</dt><dd>One person, directing AI coding agents organised by platform</dd></div>
+                <div><dt>Scope</dt><dd>Strategy, product, design, brand, architecture, quality, operations</dd></div>
+                <div><dt>Surfaces</dt><dd>Web, iPhone, Android, Apple Watch, Garmin, a trainer workspace, AI assistants</dd></div>
+                <div><dt>Product</dt><dd><a href="https://trainwith.now" rel="noopener">trainwith.now</a></dd></div>
+                <div><dt>Reading</dt><dd>About 20 minutes. Statuses as of 14 December 2026.</dd></div>
+              </dl>
+            </div>
+            <div class="brief-main stack">
+              <div>
+                <h3 class="label">The situation</h3>
+                <p class="h3" style="font-weight:450;margin-top:0.5rem;max-width:44ch">Training plans already exist: in a trainer’s message, a PDF, a spreadsheet, an AI chat. What is missing is execution. Someone still has to rebuild each session by hand before a watch can run it, and watches from different makers do not share a format.</p>
+              </div>
+              <div>
+                <h3 class="label">What I decided</h3>
+                <p class="h3" style="font-weight:450;margin-top:0.5rem;max-width:44ch">To treat the workout as an object that belongs to no vendor, and NOW as the road it travels: one contract, native apps, an adapter per watch, and AI assistants as a way in rather than a rival.</p>
+              </div>
+              <div>
+                <h3 class="label">Where it stands</h3>
+                <p class="h3" style="font-weight:450;margin-top:0.5rem;max-width:44ch">The iPhone, Apple Watch and Garmin apps are published. The trainer workspace is live on the web behind manual approval. Android is in closed testing. A stabilisation programme is running before the product opens to the public.</p>
+                <p class="small muted" style="margin-top:0.75rem;max-width:60ch">No adoption, retention or revenue figures appear in this case study, because none has been measured yet. <a href="#state">See what is published and what is not.</a></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="chapters" aria-labelledby="chapters-t">
+          <div class="g12">
+            <p class="coord"><b>02</b> / Chapters</p>
+            <h2 id="chapters-t" class="h2 split-l">Fourteen chapters.</h2>
+            <div class="split-r">
+              <p class="small muted" style="margin-bottom:1rem;max-width:60ch">In this prototype four chapters are shown in full (03, 06, 12, 13). The others show the number, title and the one-line claim.</p>
+              <ol class="chapters">
+            <li><a href="#opportunity" class="abridged"><i>01</i><span>The opportunity</span><em>Abridged</em></a></li>
+            <li><a href="#vision" class="abridged"><i>02</i><span>Product vision</span><em>Abridged</em></a></li>
+            <li><a href="#ecosystem" class=""><i>03</i><span>Ecosystem design</span><em>Full</em></a></li>
+            <li><a href="#strategy" class="abridged"><i>04</i><span>Product strategy</span><em>Abridged</em></a></li>
+            <li><a href="#experience" class="abridged"><i>05</i><span>Experience design</span><em>Abridged</em></a></li>
+            <li><a href="#conversation" class=""><i>06</i><span>Conversational interfaces</span><em>Full</em></a></li>
+            <li><a href="#engineering" class="abridged"><i>07</i><span>Engineering and interoperability</span><em>Abridged</em></a></li>
+            <li><a href="#agents" class="abridged"><i>08</i><span>AI-enabled product development</span><em>Abridged</em></a></li>
+            <li><a href="#quality" class="abridged"><i>09</i><span>Quality and governance</span><em>Abridged</em></a></li>
+            <li><a href="#operations" class="abridged"><i>10</i><span>Operational maturity</span><em>Abridged</em></a></li>
+            <li><a href="#growth" class="abridged"><i>11</i><span>Growth and community</span><em>Abridged</em></a></li>
+            <li><a href="#decisions" class=""><i>12</i><span>Decisions and trade-offs</span><em>Full</em></a></li>
+            <li><a href="#state" class=""><i>13</i><span>Results and current state</span><em>Full</em></a></li>
+            <li><a href="#lessons" class="abridged"><i>14</i><span>Lessons learned</span><em>Abridged</em></a></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="chap chap--abridged" id="opportunity" aria-labelledby="opportunity-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 01</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="opportunity-t" class="h3"><span class="mono muted">01</span> The opportunity</h2>
+              <p class="chap__claim">Recording a workout is a solved habit. Running the session someone else wrote for you is not.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap chap--abridged" id="vision" aria-labelledby="vision-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 02</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="vision-t" class="h3"><span class="mono muted">02</span> Product vision</h2>
+              <p class="chap__claim">NOW is not the training plan. It is the common road training moves on.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap" id="ecosystem" aria-labelledby="ecosystem-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 03</b> / Full</p><p class="bignum" aria-hidden="true">03</p></div>
+            <div class="ch-r">
+              <div class="chap__head" style="margin:0">
+                <h2 id="ecosystem-t" class="h2">Ecosystem design</h2>
+                <p class="chap__claim">One product with several surfaces. A new app is a surface and a new watch is an adapter; neither gets its own model.</p>
+              </div>
+              <div class="prose">
+                <p>The ecosystem has four kinds of participant. Athletes create, keep and run workouts. Trainers plan for groups and personalise for individuals. Watches run the session with their own native player. AI assistants are one more place a workout can come from.</p>
+                <p>Two rules keep it coherent. The first is about ownership: an athlete’s account, calendar and history exist before, during and after any relationship with a trainer. The second is about structure: every surface speaks to one server through one contract, and the formats each watch needs are produced in one place.</p>
+              </div>
+
+              <figure class="fig" aria-labelledby="fig-eco">
+                <div class="diagram" role="img" aria-label="Ecosystem diagram in three layers. People and sources at the top: athletes, trainers and AI assistants. In the middle, the NOW core: one workout object, one contract and one server, with an Apple adapter and a Garmin adapter. At the bottom, where the workout runs: Apple Watch through Apple’s Workout app and Garmin watches through Garmin’s native player. Results return to the athlete, and to the trainer only with the athlete’s consent.">
+                  <div class="dlayer" aria-hidden="true">
+                    <p class="dlayer__tag"><span><b>L1</b> People and sources</span><span>Three kinds of participant</span></p>
+                    <div class="dnodes dnodes--3">
+                      <div class="dnode"><strong>Athletes</strong><span>Web, iPhone, Android</span></div>
+                      <div class="dnode"><strong>Trainers</strong><span>NOW Studio</span></div>
+                      <div class="dnode"><strong>AI assistants</strong><span>One bridge for several assistants</span></div>
+                    </div>
+                  </div>
+                  <p class="dwire" aria-hidden="true"><span><b>↓</b> create, send, personalise</span></p>
+                  <div class="dlayer dlayer--core" aria-hidden="true">
+                    <p class="dlayer__tag"><span><b>L2</b> NOW core</span><span>One contract</span></p>
+                    <p class="core-title">One workout object · one contract · one server</p>
+                    <p class="core-sub">Validation, conversion, delivery, sharing links</p>
+                    <div class="dnodes dnodes--2" style="border-top:1px solid #3a3d3b">
+                      <div class="dnode"><strong>Apple adapter</strong><span>Produces Apple’s format</span></div>
+                      <div class="dnode"><strong>Garmin adapter</strong><span>Produces Garmin’s format</span></div>
+                    </div>
+                  </div>
+                  <p class="dwire" aria-hidden="true"><span><b>↓</b> deliver</span><span><b>↑</b> what was done</span></p>
+                  <div class="dlayer" aria-hidden="true">
+                    <p class="dlayer__tag"><span><b>L3</b> Where it runs</span><span>Native players</span></p>
+                    <div class="dnodes dnodes--2">
+                      <div class="dnode"><strong>Apple Watch</strong><span>Runs in Apple’s Workout app</span></div>
+                      <div class="dnode"><strong>Garmin watches</strong><span>Runs in Garmin’s native player</span></div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption><span class="label" id="fig-eco">Fig. 03.1</span>Everything passes through one workout object and one contract. That is what lets a session written anywhere run on any supported watch. Results return to the athlete, and to the trainer only with the athlete’s consent.</figcaption>
+              </figure>
+
+              <figure class="fig" aria-labelledby="fig-watch">
+                <div class="shots shots--two">
+                  <figure><img src="../../../public/work/now/watch-workouts.webp" width="416" height="496" alt="Apple Watch screen listing today’s workouts: 6 × 400 m Intervals at 18:30, then Full Body Strength." loading="lazy"><figcaption>Apple Watch companion</figcaption></figure>
+                  <figure><img src="../../../public/work/now/garmin-list-today.webp" width="454" height="454" alt="Garmin watch screen showing the NOW app with today’s list: a light run at 06:30 for 40 minutes, then a strength session of 45 minutes." loading="lazy"><figcaption>Garmin Connect IQ app</figcaption></figure>
+                </div>
+                <figcaption><span class="label" id="fig-watch">Fig. 03.2</span>The same workout object, delivered through two adapters.</figcaption>
+              </figure>
+
+              <table class="spec reflow">
+                <caption class="label">Table 03.1 · The surfaces of NOW, who uses each and what it is for</caption>
+                <thead><tr><th scope="col">Ref.</th><th scope="col">Surface</th><th scope="col">For</th><th scope="col">What it is for</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">S1</td><th scope="row">Web app and site</th><td data-label="For">Anyone</td><td data-label="What it is for">Entry point. Create, keep and share workouts in a browser.</td></tr>
+                  <tr><td class="num">S2</td><th scope="row">iPhone app</th><td data-label="For">Athletes</td><td data-label="What it is for">The reference surface for every interaction decision.</td></tr>
+                  <tr><td class="num">S3</td><th scope="row">Apple Watch companion</th><td data-label="For">Athletes</td><td data-label="What it is for">Browses the library; Apple’s own Workout app runs the session.</td></tr>
+                  <tr><td class="num">S4</td><th scope="row">Android app</th><td data-label="For">Athletes</td><td data-label="What it is for">Native client, held to the same feature set and version number.</td></tr>
+                  <tr><td class="num">S5</td><th scope="row">Garmin Connect IQ app</th><td data-label="For">Athletes</td><td data-label="What it is for">Receives the workout; Garmin’s native player runs it.</td></tr>
+                  <tr><td class="num">S6</td><th scope="row">NOW Studio</th><td data-label="For">Trainers</td><td data-label="What it is for">Plan a week for a group, personalise for one athlete, follow what was done.</td></tr>
+                  <tr><td class="num">S7</td><th scope="row">Assistant bridge</th><td data-label="For">People using an AI assistant</td><td data-label="What it is for">The assistant writes the session; NOW checks it and returns a link.</td></tr>
+                </tbody>
+              </table>
+              <p class="small muted">Each surface is at a different stage. <a href="#state">Chapter 13</a> says which are published.</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap chap--abridged" id="strategy" aria-labelledby="strategy-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 04</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="strategy-t" class="h3"><span class="mono muted">04</span> Product strategy</h2>
+              <p class="chap__claim">Each step gets serious investment only when the step before it already happens without being pushed.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap chap--abridged" id="experience" aria-labelledby="experience-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 05</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="experience-t" class="h3"><span class="mono muted">05</span> Experience design</h2>
+              <p class="chap__claim">Consistency across seven surfaces is not a styling problem. It is a set of rules about what a workout is and who may change it.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap" id="conversation" aria-labelledby="conversation-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 06</b> / Full</p><p class="bignum" aria-hidden="true">06</p></div>
+            <div class="ch-r">
+              <div class="chap__head" style="margin:0">
+                <h2 id="conversation-t" class="h2">Conversational interfaces</h2>
+                <p class="chap__claim">Language is the input. A validated structure is the only output that counts.</p>
+              </div>
+              <div class="prose">
+                <p>People describe training in sentences: “ten minutes easy, then six times 400 metres hard with 90 seconds jogging”. NOW accepts that sentence, and since November a PDF or a photo, and returns a structured workout. The interesting decisions are about what happens between the two.</p>
+                <p><strong>The model’s answer is treated as untrusted input.</strong> It must fit a schema, pass the server’s parser, and then pass the same contract a hand-built workout passes. The person reviews it before anything is saved. A cancelled or failed generation costs them nothing from their daily allowance.</p>
+                <p><strong>Valid is not the same as faithful.</strong> An answer can be well formed and still be a wrong reading of what the person wrote. So syntax and meaning are checked separately, and when something has to be adapted the product reports it. It never quietly swaps a range for a single value.</p>
+                <p><strong>Assistants are a way in.</strong> NOW exposes one bridge that several assistants can call. The assistant interprets the request on the person’s own subscription. NOW owns structure, validation, conversion and delivery, and returns a link that opens ready for the watch. NOW never pays for inference in that path, and there is deliberately no NOW chat interface.</p>
+              </div>
+
+              <figure class="fig" aria-labelledby="fig-flow">
+                <div class="flowset" role="img" aria-label="Flow diagram with two paths. Path A, inside NOW: the person describes a session, a model answers in a fixed structure, the server parses and validates it against the workout contract, the person reviews it, and it is saved and sent to the watch. Path B, from an AI assistant: the person asks the assistant, the assistant interprets and calls NOW, NOW validates and converts, and returns a link that opens ready for the watch. Both paths pass the same validation step.">
+                  <div aria-hidden="true">
+                    <div class="flow"><p class="flow__tag"><span><b>A</b> Inside NOW</span></p><ol class="steps"><li class="step"><i>01</i><strong>Describe</strong><span>Text, a PDF or a photo</span></li><li class="step"><i>02</i><strong>Generate</strong><span>A model answers in a fixed structure</span></li><li class="step step--gate"><i>03</i><strong>Validate</strong><span>Parser, then the workout contract</span></li><li class="step"><i>04</i><strong>Review</strong><span>The person confirms or changes it</span></li><li class="step"><i>05</i><strong>Deliver</strong><span>Saved and sent to the watch</span></li></ol></div>
+                    <div class="flow"><p class="flow__tag"><span><b>B</b> From an AI assistant</span></p><ol class="steps"><li class="step"><i>01</i><strong>Ask</strong><span>In the assistant the person already uses</span></li><li class="step"><i>02</i><strong>Interpret</strong><span>The assistant reads the intent</span></li><li class="step step--gate"><i>03</i><strong>Validate</strong><span>NOW checks and converts</span></li><li class="step"><i>04</i><strong>Link</strong><span>A short link comes back</span></li><li class="step"><i>05</i><strong>Deliver</strong><span>Opens ready for the watch</span></li></ol></div>
+                    <p class="gate-key" style="padding-bottom:0.9rem;border-top:1px solid var(--rule)">Filled step: the shared validation gate</p>
+                  </div>
+                </div>
+                <figcaption><span class="label" id="fig-flow">Fig. 06.1</span>Two entrances, one door. Whether the sentence is read by NOW’s generator or by someone’s assistant, the result faces the same validation as a workout built by hand.</figcaption>
+              </figure>
+
+              <figure class="fig fig--side" aria-labelledby="fig-editor">
+                <div class="shots"><figure><img src="../../../public/work/now/iphone-04-editor.webp" width="720" height="1566" alt="The NOW iPhone workout editor showing a 6 × 400 m Intervals session as steps: a 10-minute easy jog warm-up, six repeats of a fast 400 m with a pace target and a 90-second jog, and a 10-minute walk as cool-down." loading="lazy"></figure></div>
+                <figcaption><span class="label" id="fig-editor">Fig. 06.2</span>The same session as structured steps in the iPhone editor, where the person can change anything before it is saved.</figcaption>
+              </figure>
+
+              <div class="prose">
+                <p>I did not want to judge the generator by impression, so in September I built an evaluation: a set of requests in Portuguese, English and a mix of both, covering the cases that tend to go wrong, such as run-walk totals, an invented warm-up, recovery by distance, decimal commas. The answers are judged by deterministic checks, not by a second model.</p>
+              </div>
+
+              <figure class="fig" aria-labelledby="fig-eval">
+                <dl class="bars">
+                  <div class="bar"><dt>Original prompt and model</dt><dd>7 of 18</dd><div class="track" style="--w:38.9%" aria-hidden="true"></div></div>
+                  <div class="bar"><dt>Revised prompt</dt><dd>11 of 18</dd><div class="track" style="--w:61.1%" aria-hidden="true"></div></div>
+                  <div class="bar"><dt>Final configuration</dt><dd>18 of 18</dd><div class="track" style="--w:100%" aria-hidden="true"></div></div>
+                  <div class="bar"><dt>Final configuration, new cases</dt><dd>10 of 10</dd><div class="track" style="--w:100%" aria-hidden="true"></div></div>
+                </dl>
+                <figcaption><span class="label" id="fig-eval">Fig. 06.3</span>Rewriting the prompt was not enough. The battery passed only after the model and its reasoning settings changed too.</figcaption>
+                <p class="caveat"><b>Caveat · evaluation of 20 September 2026</b>Small samples; wording checks only; it did not cover documents, photos or whole plans. A change of prompt or model requires a new run.</p>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section class="chap chap--abridged" id="engineering" aria-labelledby="engineering-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 07</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="engineering-t" class="h3"><span class="mono muted">07</span> Engineering and interoperability</h2>
+              <p class="chap__claim">“Created, but does not open” is a defect. The architecture exists to make that sentence impossible.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap chap--abridged" id="agents" aria-labelledby="agents-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 08</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="agents-t" class="h3"><span class="mono muted">08</span> AI-enabled product development</h2>
+              <p class="chap__claim">I am the only person on the team. The agents write most of the code. The work that stayed mine is deciding, validating and publishing.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap chap--abridged" id="quality" aria-labelledby="quality-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 09</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="quality-t" class="h3"><span class="mono muted">09</span> Quality and governance</h2>
+              <p class="chap__claim">When code is cheap to produce, quality stops being a craft problem and becomes a management one.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap chap--abridged" id="operations" aria-labelledby="operations-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 10</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="operations-t" class="h3"><span class="mono muted">10</span> Operational maturity</h2>
+              <p class="chap__claim">A product that only its founder can operate, from a terminal, is not ready to grow.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap chap--abridged" id="growth" aria-labelledby="growth-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 11</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="growth-t" class="h3"><span class="mono muted">11</span> Growth and community</h2>
+              <p class="chap__claim">Growth should come from loops that feed themselves, and from trainers who have their own reason for NOW to continue.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        <section class="chap" id="decisions" aria-labelledby="decisions-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 12</b> / Full</p><p class="bignum" aria-hidden="true">12</p></div>
+            <div class="ch-r">
+              <div class="chap__head" style="margin:0">
+                <h2 id="decisions-t" class="h2">Decisions and trade-offs</h2>
+                <p class="chap__claim">Most of these are decisions not to build, to wait, or to change my mind in writing.</p>
+              </div>
+            </div>
+            <div class="fig-wide" style="grid-column:1/-1">
+              <div class="table-scroll">
+              <table class="spec log reflow">
+                <caption class="label">Table 12.1 · Decision log, 12 of 15 entries shown</caption>
+                <thead><tr><th scope="col">ID</th><th scope="col">Date</th><th scope="col">Decision</th><th scope="col">Instead of</th><th scope="col">Because</th></tr></thead>
+                <tbody>
+                  <tr><td class="id">D-01</td><td class="date">14 Sep 2026</td><td class="dec" data-label="Decision">The workout is a vendor-independent object, with one adapter per watch platform.</td><td data-label="Instead of">Keeping Apple’s format as the model, or adding a third watch brand.</td><td data-label="Because">It keeps everything any watch can do, and lets each adapter say plainly what it cannot run.</td></tr>
+<tr><td class="id">D-02</td><td class="date">18 Sep 2026</td><td class="dec" data-label="Decision">An athlete’s calendar and history belong to the athlete. A trainer is an optional relationship.</td><td data-label="Instead of">Accounts that live inside a trainer’s workspace.</td><td data-label="Because">Changing trainer should change the relationship, not erase the training history.</td></tr>
+<tr><td class="id">D-03</td><td class="date">19 Sep 2026</td><td class="dec" data-label="Decision">The first store release promises one thing: a single workout that runs on the watch.</td><td data-label="Instead of">Plans, results and the trainer workspace in version one.</td><td data-label="Because">One promise the product could keep on the day it shipped.</td></tr>
+<tr><td class="id">D-04</td><td class="date">24 Sep, reversed 24 Nov</td><td class="dec" data-label="Decision">The Apple Watch companion was left out of 1.0, then put back in. <span class=rev>Reversed</span></td><td data-label="Instead of">Holding the first decision once the companion had matured.</td><td data-label="Because">The companion had matured by then. The cost came later: it became a dependency of every iPhone release.</td></tr>
+<tr><td class="id">D-05</td><td class="date">22 Nov 2026</td><td class="dec" data-label="Decision">In the assistant bridge, the assistant interprets and NOW validates. NOW pays for no inference there.</td><td data-label="Instead of">A NOW chat interface, or interpreting free text at NOW’s expense.</td><td data-label="Because">It reaches people where they already write their training, at no marginal cost, and keeps the hard part on the server.</td></tr>
+<tr><td class="id">D-06</td><td class="date">25 Nov 2026</td><td class="dec" data-label="Decision">Any sport, created on any surface, opens on every surface. A client never refuses or destroys what it does not understand.</td><td data-label="Instead of">Running-only plans, and clients that fail on unknown values.</td><td data-label="Because">An older build could not open a plan that contained a swim. “Created, but does not open” is a defect.</td></tr>
+<tr><td class="id">D-07</td><td class="date">28 Nov 2026</td><td class="dec" data-label="Decision">Do not move generation to the phone’s built-in model yet.</td><td data-label="Instead of">Switching now to save inference cost.</td><td data-label="Because">The experience must not get worse to make it cheaper. It can be revisited after testing.</td></tr>
+<tr><td class="id">D-08</td><td class="date">1 Dec, reversed 3 Dec</td><td class="dec" data-label="Decision">“No trainer workspace yet” became a bounded Studio: groups, a week, a send, a follow-up. <span class=rev>Reversed</span></td><td data-label="Instead of">Either no Studio at all, or one with billing, chat, load analysis and payments.</td><td data-label="Because">One trainer brings a group of athletes. The scope stops where incumbents are already strong.</td></tr>
+<tr><td class="id">D-09</td><td class="date">2 Dec 2026</td><td class="dec" data-label="Decision">Rule 1: anything that can cost money has a written limit, something that enforces it, and a number someone reads.</td><td data-label="Instead of">Trusting the usage dashboards.</td><td data-label="Because">A small invoice exposed storage that grew with every deploy, not with use, so the dashboards looked fine.</td></tr>
+<tr><td class="id">D-10</td><td class="date">5 Dec 2026</td><td class="dec" data-label="Decision">Trainer accounts are approved one by one.</td><td data-label="Instead of">Open self-service sign-up.</td><td data-label="Because">Physical education is a regulated profession in Brazil. The door stays closed until someone has looked.</td></tr>
+<tr><td class="id">D-11</td><td class="date">10 Dec 2026</td><td class="dec" data-label="Decision">Personalisation wins. A change on one athlete’s calendar is never refused and never travels back to the group.</td><td data-label="Instead of">Protecting the group programme from individual changes.</td><td data-label="Because">The value of the trainer’s work is the session made for one person. The group plan is a convenience.</td></tr>
+<tr><td class="id">D-12</td><td class="date">14 Dec 2026</td><td class="dec" data-label="Decision">One release, one contract. Release 1.4 is frozen at contract 19.</td><td data-label="Instead of">Raising the contract with every change.</td><td data-label="Because">Eighteen changes in three weeks meant the apps were rebuilt constantly and the release never closed.</td></tr>
+                </tbody>
+              </table>
+              </div>
+            </div>
+            <div class="ch-l"></div>
+            <div class="ch-r"><p class="prose">Two of these entries are reversals. I keep them in the log on purpose. A superseded page in the documentation carries a banner that says so; it is not quietly edited. A decision record that only shows the decisions that held is not a record.</p></div>
+          </div>
+        </section>
+        <section class="chap" id="state" aria-labelledby="state-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 13</b> / Full</p><p class="bignum" aria-hidden="true">13</p></div>
+            <div class="ch-r">
+              <div class="chap__head" style="margin:0">
+                <h2 id="state-t" class="h2">Results and current state</h2>
+                <p class="chap__claim">What exists is a working ecosystem and the system that governs it. What does not exist yet is evidence of adoption.</p>
+              </div>
+              <p class="prose">I separate four things here: what is in people’s hands, what is built and waiting to be validated, what is planned, and what is only a target. The list is dated 14 December 2026 and will change.</p>
+              <div class="states">
+                <section class="state" aria-labelledby="st-published"><h3 id="st-published"><span class="status status--published">Published</span><span class="count">05 items</span></h3><ul><li>Web site and web app at trainwith.now.</li><li>iPhone app on the App Store since 25 November 2026, with the Apple Watch companion inside it.</li><li>Garmin Connect IQ app, approved on 25 November 2026.</li><li>NOW Studio on the web since 5 December 2026. Trainer sign-ups are approved one by one.</li><li>The server the AI assistants connect to.</li></ul></section>
+<section class="state" aria-labelledby="st-validation"><h3 id="st-validation"><span class="status status--validation">In validation</span><span class="count">05 items</span></h3><ul><li>Android app, in closed testing. It is not on Google Play.</li><li>Release 1.4 of the athlete apps, waiting for tests on physical devices.</li><li>Listings in the assistant directories, under review by their owners.</li><li>NOW Control, the admin area. Built on a branch and switched off.</li><li>AI generation inside NOW Studio. Built and not enabled.</li></ul></section>
+<section class="state" aria-labelledby="st-prototype"><h3 id="st-prototype"><span class="status status--prototype">Prototype</span><span class="count">01 item</span></h3><ul><li>Design Excellence: twenty visual proposals with working prototypes, none applied.</li></ul></section>
+<section class="state" aria-labelledby="st-planned"><h3 id="st-planned"><span class="status status--planned">Planned</span><span class="count">03 items</span></h3><ul><li>NOW Studio apps for iPhone, iPad and Android in the stores.</li><li>A first pilot with a small group of trainers.</li><li>Opening to the public.</li></ul></section>
+<section class="state" aria-labelledby="st-target"><h3 id="st-target"><span class="status status--target">Target</span><span class="count">02 items</span></h3><ul><li>Workouts that reach the watch of someone other than their author, repeated without being pushed.</li><li>Trainers who send to their group week after week.</li></ul></section>
+<section class="state" aria-labelledby="st-measured"><h3 id="st-measured"><span class="status status--measured">Measured</span><span class="count">03 items</span></h3><ul><li>Delivery from the web to an Apple Watch, confirmed on a physical device on 15 September 2026.</li><li>The AI evaluation in chapter 6 and the engineering counts in chapter 7.</li><li>Users, retention, shared workouts, revenue: <strong>not measured, and not claimed.</strong></li></ul></section>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="chap chap--abridged" id="lessons" aria-labelledby="lessons-t">
+          <div class="g12">
+            <div class="ch-l"><p class="coord"><b>CH 14</b> / Abridged</p></div>
+            <div class="ch-r">
+              <h2 id="lessons-t" class="h3"><span class="mono muted">14</span> Lessons learned</h2>
+              <p class="chap__claim">Five things this project taught me. Most of them started with something going wrong.</p>
+              <p class="proto-note">Prototype abbreviation · full chapter in the case study</p>
+            </div>
+          </div>
+        </section>
+        </article>
+      </main>
+
+      <footer class="site-foot" aria-labelledby="foot-t">
+        <div class="g12">
+          <p class="coord"><b>—</b> / Contact</p>
+          <div class="foot-l">
+            <h2 id="foot-t" class="big">Get in touch.</h2>
+          </div>
+          <div class="foot-r">
+            <dl class="kv">
+              <div><dt>Email</dt><dd><a href="mailto:maickell@me.com">maickell@me.com</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mvilela/" rel="noopener">linkedin.com/in/mvilela</a></dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/MaickellVilela" rel="noopener">github.com/MaickellVilela</a></dd></div>
+              <div><dt>Home</dt><dd><a href="index.html">Back to the home page</a></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="site-foot__end"><span>Maickell Vilela</span><span>Direction B · Systems · prototype</span></div>
+      </footer>
+    </div>
+  </div>
+  <script>if (matchMedia('(max-width: 1099px)').matches) document.getElementById('index').removeAttribute('open');</script>
+</body>
+</html>

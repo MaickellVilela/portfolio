@@ -5,6 +5,7 @@ interface PageSeo {
   description: string
   path: string
   image?: string
+  imageAlt?: string
   type?: 'website' | 'article' | 'profile'
 }
 
@@ -14,6 +15,7 @@ export function usePageSeo(page: PageSeo) {
   const base = `${config.public.siteUrl}${config.app.baseURL}`.replace(/\/$/, '')
   const url = `${base}${page.path === '/' ? '/' : `${page.path}/`}`
   const image = `${base}/${page.image ?? 'og/default.png'}`
+  const imageAlt = page.imageAlt ?? `${site.name}. ${site.role}.`
   const fullTitle = page.path === '/' ? page.title : `${page.title} · ${site.name}`
 
   useSeoMeta({
@@ -27,12 +29,14 @@ export function usePageSeo(page: PageSeo) {
     ogImage: image,
     ogImageWidth: 1200,
     ogImageHeight: 630,
+    ogImageAlt: imageAlt,
     ogSiteName: site.name,
     ogLocale: 'en_US',
     twitterCard: 'summary_large_image',
     twitterTitle: fullTitle,
     twitterDescription: page.description,
     twitterImage: image,
+    twitterImageAlt: imageAlt,
   })
 
   useHead({ link: [{ rel: 'canonical', href: url }] })

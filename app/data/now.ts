@@ -27,8 +27,8 @@ export const ladder = [
   { rung: '2', name: 'Sharing', line: 'One person sends a workout to another.', state: 'Built, not yet proven' },
   { rung: '3', name: 'Trainer distribution', line: 'A trainer sends to a group every week.', state: 'Built, opening by approval' },
   { rung: '4', name: 'Organisation', line: 'Clubs and groups run on it.', state: 'Not started' },
-  { rung: '5', name: 'Economic network', line: 'Others earn through it.', state: 'Parked' },
-  { rung: '6', name: 'Infrastructure', line: 'Other products build on it.', state: 'Parked' },
+  { rung: '5', name: 'A later rung', line: 'Not described in this public account.', state: 'Parked' },
+  { rung: '6', name: 'A later rung', line: 'Not described in this public account.', state: 'Parked' },
   { rung: '7', name: 'Social protocol', line: '“Send me the workout through NOW.”', state: 'The direction' },
 ]
 
@@ -53,7 +53,7 @@ export const program: { number: string; name: string; question: string; state: s
     number: '02',
     name: 'Interaction Integrity',
     question: 'Does every action a person starts reach an end they can see?',
-    state: 'Audit complete. Its findings became issues; the fixes are in progress.',
+    state: 'Audit complete. Its findings became issues; the fixes are planned.',
   },
   {
     number: '03',
@@ -65,13 +65,13 @@ export const program: { number: string; name: string; question: string; state: s
     number: '04',
     name: 'Reliability and Resilience',
     question: 'What happens with no network, a double tap, two editors, an old app?',
-    state: 'Everything that runs on a laptop is done. Device-level checks are pending.',
+    state: 'Most of what runs on a laptop is done. Device-level checks are pending.',
   },
   {
     number: '05',
     name: 'Security and Privacy',
     question: 'Who can reach what, and does the policy say what the product does?',
-    state: 'Audit complete, with nothing rated critical. Fixes are partly merged and not yet released.',
+    state: 'Audit complete, with no critical findings. Some fixes are merged; none is released yet.',
   },
   {
     number: '06',
@@ -110,7 +110,7 @@ export const decisions: Decision[] = [
     date: '24 Sep, reversed 24 Nov',
     decision: 'The Apple Watch companion was left out of 1.0, then put back in.',
     instead: 'Holding the first decision once the companion had matured.',
-    reason: 'The companion was ready sooner than expected. The cost came later: it became a dependency of every iPhone release.',
+    reason: 'The companion had matured by then. The cost came later: it became a dependency of every iPhone release.',
   },
   {
     date: '22 Nov 2026',
@@ -151,7 +151,7 @@ export const decisions: Decision[] = [
   {
     date: '6 Dec 2026',
     decision: 'NOW will not prescribe training, run its own races, or report on individuals to third parties.',
-    instead: 'An AI coaching tier, owned events, per-person health reports.',
+    instead: 'An AI tier that prescribes training, owned events, per-person health reports.',
     reason: 'Translate, do not prescribe. Do not replace a system that already works for people.',
   },
   {
@@ -210,7 +210,7 @@ export const currentState: { status: Status; items: string[] }[] = [
     items: [
       'NOW Studio apps for iPhone, iPad and Android in the stores.',
       'A first pilot with a small group of trainers.',
-      'Opening to the public in early 2027.',
+      'Opening to the public.',
     ],
   },
   {

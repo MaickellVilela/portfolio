@@ -23,7 +23,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'now',
     title: 'NOW',
     subtitle: 'Building a connected sports ecosystem',
-    deck: 'How I founded and lead a product that carries a training session from whoever wrote it to the watch that runs it, across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.',
+    deck: 'How I founded and lead a product that carries a training session from whoever wrote it to the watch that runs it, designed across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.',
     role: 'Founder and product lead',
     period: '2026 to present',
     themes: ['Product strategy', 'Ecosystem design', 'AI-native product', 'AI-enabled operations'],
@@ -46,12 +46,12 @@ export const experience: Experience[] = [
     organisation: 'NOW',
     title: 'Founder and product lead',
     summary:
-      'A connected sports ecosystem: athlete apps on web, iPhone, Android, Apple Watch and Garmin, a workspace for trainers, and a bridge for AI assistants.',
+      'A connected sports ecosystem: athlete apps on web, iPhone, Apple Watch and Garmin, Android in closed testing, a workspace for trainers, and a bridge for AI assistants.',
     points: [
       'Set the product vision, strategy and scope, and recorded the decisions and their reversals.',
       'Designed the experience, the brand and the design system across seven surfaces.',
       'Organised development around AI coding agents with written limits of autonomy.',
-      'Set up a stabilization programme covering parity, reliability, security, readiness and operations.',
+      'Set up a stabilisation programme covering parity, reliability, security, readiness and operations.',
     ],
   },
   {
@@ -119,7 +119,7 @@ export const experience: Experience[] = [
     summary: 'Digital products and services for clients including the telecom operators TIM and Oi.',
     points: [
       'Raised an e-commerce site from 15 to an average of 98 points on Google Lighthouse.',
-      'Created more than five design systems from scratch for different companies.',
+      'Created five or more design systems from scratch for different companies.',
       'Set up training and mentoring to build the company’s design team.',
     ],
   },
@@ -148,7 +148,7 @@ export const experience: Experience[] = [
     period: '2018',
     organisation: 'SoftExpert',
     title: 'UX Design Researcher',
-    summary: 'User research for more than four enterprise products.',
+    summary: 'User research for more than four products.',
     points: [
       'Ran design sprints to unblock delayed projects.',
       'Prototyped and built a chatbot to validate new product features quickly.',

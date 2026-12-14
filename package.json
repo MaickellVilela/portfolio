@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "nuxt dev",
-    "build": "nuxt generate",
+    "build": "nuxt generate && cp .output/public/404/index.html .output/public/404.html",
     "preview": "npx serve .output/public",
     "typecheck": "nuxt typecheck",
     "postinstall": "nuxt prepare"

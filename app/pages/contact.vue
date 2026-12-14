@@ -47,7 +47,7 @@ const channels = [
             <div class="grid gap-x-6 gap-y-1 border-b border-rule py-4 md:grid-cols-[7.5rem_minmax(0,1fr)_minmax(0,1fr)]">
               <dt class="label pt-1">Based in</dt>
               <dd>{{ site.location }}</dd>
-              <dd class="text-small text-muted md:pt-1">Working with teams in the Americas and Europe.</dd>
+              <dd class="text-small text-muted md:pt-1">Working remotely with teams in Brazil and the United States.</dd>
             </div>
           </dl>
         </div>

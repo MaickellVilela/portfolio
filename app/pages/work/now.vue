@@ -59,7 +59,7 @@ const facts = [
   { value: '189', text: 'API routes recorded and tested against the contract' },
   { value: '93', text: 'shared fixture files read by server, web, iPhone and Android tests' },
   { value: '123', text: 'Garmin devices the watch app builds for' },
-  { value: '94.8%', text: 'of 307 athlete actions identical on web, iPhone and Android' },
+  { value: '94.8%', text: 'of 307 athlete actions recorded as present on web, iPhone and Android, in a table whose audit found errors' },
 ]
 
 const lanes = [
@@ -81,7 +81,7 @@ const lessons = [
   },
   {
     title: 'Agents amplify the process you have.',
-    text: 'With a clear contract and clear ownership, parallel agents are remarkably productive. Without them they produce divergence at the same speed. The organisation of the work mattered more than any prompt.',
+    text: 'With a clear contract and clear ownership, parallel agents are very productive. Without them they produce divergence at the same speed. The organisation of the work mattered more than any prompt.',
   },
   {
     title: 'The scarce resource moves to validation.',
@@ -95,8 +95,10 @@ const lessons = [
 
 usePageSeo({
   title: 'NOW: building a connected sports ecosystem',
-  description: study.deck,
+  description:
+    'Case study: founding and leading NOW, which carries a training session from its author to the watch that runs it, across seven surfaces, built with AI agents.',
   path: '/work/now',
+  imageAlt: 'The NOW mark beside a Garmin watch and an Apple Watch.',
   image: 'og/now.png',
   type: 'article',
 })
@@ -172,7 +174,7 @@ usePageSeo({
             <h3 class="label">Where it stands</h3>
             <p class="h3 mt-2.5 font-normal">
               The iPhone, Apple Watch and Garmin apps are published. The trainer workspace is live
-              on the web behind manual approval. Android is in closed testing. A stabilization
+              on the web behind manual approval. Android is in closed testing. A stabilisation
               programme is running before the product opens to the public.
             </p>
             <p class="small mt-4 max-w-136">
@@ -224,8 +226,8 @@ usePageSeo({
               account, so changing trainer means starting again.
             </p>
             <p>
-              I wrote the first-release job as a single sentence: <em>I already have a training
-              plan, and I want it on my watch without rebuilding every session.</em> The assumptions
+              I wrote the first-release job in one line: <em>I already have a training
+              plan. I want it on my Apple Watch without rebuilding every session.</em> The assumptions
               under it were written down as hypotheses to disprove, each marked unvalidated until
               there was evidence.
             </p>
@@ -393,10 +395,8 @@ usePageSeo({
               of them wait, because the rung they belong to has not been earned.
             </p>
             <p>
-              The same logic gives the commercial position: <strong>free protocol, paid
-              infrastructure.</strong> Sending a workout stays free. If NOW charges one day, it
-              charges for work saved. Until the product reaches the scale that proves the protocol,
-              monetisation is something I may discuss with possible payers and may not build.
+              The same logic applies to money. Sending a workout is free today, and charging is
+              deliberately not being built before the product has shown that it is wanted.
             </p>
             <p>
               Every piece of work has to state a goal, a method and a measure. Any proposal faces
@@ -474,8 +474,8 @@ usePageSeo({
               sentence: is it about the person, would they say this word, is it true for them right
               now? It came from a loading message that was accurate about the system and said
               nothing about the person’s workout. The same care decided vocabulary. In Brazil, the
-              first market, the product never says “coach”, because there the word carries the
-              wrong meaning.
+              first market, the product avoids the English loanword for a trainer, because there it
+              carries the wrong meaning.
             </p>
             <p>
               The brand follows the same discipline. Its manual gives every element a job: the
@@ -678,12 +678,12 @@ usePageSeo({
           id="agents"
           number="08"
           title="AI-enabled product development"
-          claim="I am the only person on the team. The agents write most of the code. The work that stayed mine is deciding, validating and publishing."
+          claim="I am the only person on the team. The agents do most of the implementation. The work that stayed mine is deciding, validating and publishing."
         >
           <div class="prose">
             <p>
               NOW is built by one person directing AI coding agents. The repository shows it:
-              2,069 commits between 23 July and 14 December 2026, all under one human identity, and
+              2,069 commits between 23 July and 14 December 2026, almost all under one human identity, and
               about 83% of them carrying an AI co-author line. That number measures orchestration,
               not typing, and I would not present it as personal output.
             </p>
@@ -712,8 +712,8 @@ usePageSeo({
               </li>
             </ul>
             <p>
-              The limits of autonomy are written down. An agent does not push, deploy or submit to
-              a store. It does not spend money or accept a risk. It never writes “tested” for
+              The limits of autonomy are written down. An agent does not submit to a store, spend
+              money or accept a risk on its own authority. It never writes “tested” for
               something that was not run. Anything that depends on a device counts as verified only
               after I have run it on a physical device with the store build. Decisions reach me as
               numbered questions with the recommended option first, and my answers are recorded.
@@ -763,7 +763,7 @@ usePageSeo({
               Agents can produce a feature on five surfaces in a day. They can also produce five
               slightly different features. By December the product had grown faster than my
               ability to know whether it was coherent, so I stopped adding and set up a
-              stabilization programme: seven initiatives, each with a question to answer, a method
+              stabilisation programme: seven initiatives, each with a question to answer, a method
               and a measure.
             </p>
           </div>
@@ -807,7 +807,7 @@ usePageSeo({
                 met or not verified, and not verified is the default.
               </li>
               <li>
-                <strong>A report that can say no.</strong> The first readiness report recommended
+                <strong>A report that can say no.</strong> The readiness report recommended
                 approving none of the four launch milestones. I count that as the system working.
               </li>
             </ul>
@@ -828,7 +828,7 @@ usePageSeo({
         >
           <div class="prose">
             <p>
-              Until December every operational act was a command I ran myself: approving a trainer,
+              Today every operational act is still a command I run myself: approving a trainer,
               changing a limit, looking into a support question, reviewing a reported workout.
               That is acceptable for a pilot and a liability for anything larger.
             </p>
@@ -839,8 +839,8 @@ usePageSeo({
               <li>
                 <strong>Cost.</strong> Rule 1 is enforced in code and in the deploy script, and a
                 cost check runs at the end of every deploy. Any server work must first answer five
-                questions with numbers, including what it costs at ten thousand users and in the
-                worst case.
+                questions with numbers, including what it costs at scale and in the worst
+                case.
               </li>
               <li>
                 <strong>Capacity.</strong> Sign-ups, invitations and AI usage can be paused or
@@ -895,10 +895,10 @@ usePageSeo({
               Those who adopt it with their own athletes may become
               <strong>ambassadors</strong>. Commercial partnership is named only as a
               possibility. The invitation page was reviewed line by line to remove anything that
-              could read as a promise of pay, commission or lifetime free use.
+              could read as a promise.
             </p>
             <p>
-              The principle behind it is written in the partner strategy: NOW should help people
+              The principle behind it: NOW should help people
               grow through it, and not simply use them to grow.
             </p>
           </div>
@@ -906,7 +906,7 @@ usePageSeo({
           <CaseFigure
             number="11"
             caption="The trainer’s promise in one image: the workout you prescribe, on every athlete’s watch."
-            note="Public share image for NOW Studio, in Brazilian Portuguese, the product’s first market. Names and data are fictional samples."
+            note="Public share image for NOW Studio, in Brazilian Portuguese, the product’s first market. Names and data are fictional samples. The phone view is a design: the Studio apps are not in the stores yet."
            
           >
             <img :src="asset('studio-share.webp')" width="1200" height="630" loading="lazy" alt="NOW Studio share image. A headline in Portuguese above a weekly planning grid for a running group, with an Apple Watch, a Garmin watch and a phone showing the trainer’s dashboard.">

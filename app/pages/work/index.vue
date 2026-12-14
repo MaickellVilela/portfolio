@@ -7,7 +7,7 @@ const asset = (slug: string, file: string) => `${useRuntimeConfig().app.baseURL}
 usePageSeo({
   title: 'Selected work',
   description:
-    'Case studies and career history of Maickell Vilela: NOW, a connected sports ecosystem, and eighteen years across product design, research, engineering and design leadership.',
+    'Work by Maickell Vilela: the NOW case study, a connected sports ecosystem, and eighteen years across design, research, engineering and leadership.',
   path: '/work',
 })
 </script>
@@ -54,7 +54,7 @@ usePageSeo({
           <p class="label">History</p>
           <h2 id="history-title" class="h2 mt-4 max-w-[14ch]">Where the experience comes from.</h2>
           <p class="small mt-5 max-w-88">
-            Titles are the ones I held at the time. The full detail is on the
+            The full detail is on the
             <NuxtLink to="/resume">resume</NuxtLink>.
           </p>
         </div>

@@ -5,7 +5,7 @@ import { caseStudies } from '~/data/work'
 const now = caseStudies.find((item) => item.slug === 'now')!
 const asset = (file: string) => `${useRuntimeConfig().app.baseURL}work/now/${file}`
 
-usePageSeo({
+const seo = usePageSeo({
   title: `${site.name} · ${site.role}`,
   description: site.description,
   path: '/',
@@ -19,6 +19,8 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: site.name,
+        url: seo.url,
+        image: seo.image,
         jobTitle: 'Founder and product lead, NOW',
         description: site.description,
         email: `mailto:${site.email}`,
@@ -64,7 +66,7 @@ const capabilities = [
   {
     name: 'AI-enabled operations',
     line: 'Organising agents like a team: ownership, hand-backs, limits of autonomy, quality gates.',
-    evidence: 'One person and a set of AI agents shipping to five platforms under written rules.',
+    evidence: 'One person and a set of AI agents building for five platforms under written rules.',
     to: '/work/now#agents',
   },
 ]
@@ -120,7 +122,7 @@ const dimensions = [
           <dl class="meta mt-7 mb-8">
             <div><dt>Surfaces</dt><dd>Web, iPhone, Android, Apple Watch, Garmin, trainer workspace, AI assistants</dd></div>
             <div><dt>Team</dt><dd>One person directing AI coding agents</dd></div>
-            <div><dt>Status</dt><dd>iPhone, Apple Watch and Garmin apps published. Stabilization in progress.</dd></div>
+            <div><dt>Status</dt><dd>iPhone, Apple Watch and Garmin apps published. Stabilisation in progress.</dd></div>
           </dl>
           <NuxtLink class="arrow-link" to="/work/now">Read the case study</NuxtLink>
         </div>
@@ -130,6 +132,8 @@ const dimensions = [
             :src="asset('now-share.webp')"
             width="1200"
             height="630"
+            loading="lazy"
+            decoding="async"
             alt="The NOW mark beside a Garmin watch and an Apple Watch, each showing today’s workout."
           >
         </div>

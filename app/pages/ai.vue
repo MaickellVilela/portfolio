@@ -2,7 +2,7 @@
 usePageSeo({
   title: 'AI & Product',
   description:
-    'How Maickell Vilela works with AI in three ways: as an interface, as a product capability and as a way of organising work, with examples from NOW and earlier products.',
+    'How Maickell Vilela works with AI in three ways: as an interface, as a product capability and as a way of organising work. With examples from NOW.',
   path: '/ai',
 })
 
@@ -40,11 +40,11 @@ const dimensions = [
       { name: 'Evaluate with fixed checks.', text: 'A repeatable set of cases, judged by deterministic rules. A change of prompt or model means a new run.' },
       { name: 'Cost has a ceiling.', text: 'A limit per person, a limit for everyone together, and a switch that turns the feature off in about a minute.' },
       { name: 'Meet people in the assistant they use.', text: 'Through an open protocol, an assistant interprets the request and the product validates, converts and delivers. The product pays for no inference on that path.' },
-      { name: 'Privacy by construction.', text: 'Prompts stay out of logs and analytics. Health data is never sent to a model.' },
+      { name: 'Privacy as a design rule.', text: 'Prompts are kept out of logs and analytics, and health values are not part of what a model receives. The rule is audited, because rules drift.' },
     ],
     evidence: [
-      { text: 'NOW’s generator went from 7 of 18 to 18 of 18 evaluation cases, and the record says what the evaluation did not cover.', to: '/work/now#conversation' },
-      { text: 'One bridge lets several AI assistants create workouts and plans in NOW.', to: '/work/now#conversation' },
+      { text: 'NOW’s generator went from 7 of 18 to 18 of 18 evaluation cases, then 10 of 10 on new ones. The sample is small, and the record says what it did not cover.', to: '/work/now#conversation' },
+      { text: 'One bridge is built so that several AI assistants can create workouts in NOW. The directory listings are still under review.', to: '/work/now#conversation' },
     ],
   },
   {
@@ -53,18 +53,18 @@ const dimensions = [
     name: 'AI as a workforce multiplier',
     claim: 'Agents can do a team’s volume of work. They need what a team needs: ownership, a way to hand work back, and a line they do not cross.',
     paragraphs: [
-      'I build NOW alone, with AI coding agents doing most of the implementation across five platforms. What makes that work is the organisation around the agents much more than the instructions given to any one of them.',
+      'I build NOW alone, with AI coding agents doing most of the implementation across five platforms (about 83% of commits carry an AI co-author line). What makes that work is the organisation around the agents much more than the instructions given to any one of them.',
     ],
     principles: [
       { name: 'One lane per agent.', text: 'Each platform has its own working copy and a clear owner for shared parts, so parallel work does not collide.' },
       { name: 'Every task ends with a hand-back.', text: 'What was verified, what was not, and what someone else needs to do.' },
       { name: 'Documentation is the memory.', text: 'Agents start with none. Rules, decisions and status live in dated documents that say which one is true.' },
       { name: 'Evidence has a standard.', text: 'Observed, inferred and not verified are kept apart. “Tested” is never written for something that was not run.' },
-      { name: 'Autonomy has written limits.', text: 'Agents do not publish, deploy, spend money or accept risk.' },
+      { name: 'Autonomy has written limits.', text: 'Agents do not publish to a store, spend money or accept a risk on their own authority.' },
     ],
     evidence: [
       { text: 'How NOW’s development is organised, and what the repository shows about it.', to: '/work/now#agents' },
-      { text: 'The stabilization programme that keeps the output coherent.', to: '/work/now#quality' },
+      { text: 'The stabilisation programme that keeps the output coherent.', to: '/work/now#quality' },
     ],
   },
 ]

@@ -7,7 +7,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/mvilela/',
   github: 'https://github.com/MaickellVilela',
   description:
-    'Maickell Vilela leads digital products where strategy, human experience, engineering and AI have to be decided together. Founder and product lead of NOW, a connected sports ecosystem.',
+    'Maickell Vilela leads digital products where strategy, human experience, engineering and AI are decided together. Founder and product lead of NOW.',
 }
 
 export const navigation = [

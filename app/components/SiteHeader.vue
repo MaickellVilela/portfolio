@@ -3,16 +3,25 @@ import { navigation, site } from '~/data/site'
 
 const route = useRoute()
 const open = ref(false)
-const { hasPublished } = await useThinking()
+const toggle = ref<HTMLButtonElement | null>(null)
+
+// Escape closes the menu and returns focus to the control that opened it.
+function close() {
+  if (!open.value) return
+  open.value = false
+  toggle.value?.focus()
+}
+const hasPublished = useRuntimeConfig().public.thinkingPublished
 
 // Thinking joins the navigation once there is something to read.
 const items = computed(() =>
-  hasPublished.value
+  hasPublished
     ? [...navigation.slice(0, 2), { label: 'Thinking', to: '/thinking' }, ...navigation.slice(2)]
     : navigation,
 )
 
-const isCurrent = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
+const path = computed(() => route.path.replace(/\/$/, '') || '/')
+const isCurrent = (to: string) => path.value === to || path.value.startsWith(`${to}/`)
 
 watch(() => route.fullPath, () => { open.value = false })
 </script>
@@ -20,18 +29,19 @@ watch(() => route.fullPath, () => { open.value = false })
 <template>
   <header
     class="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-sm print:hidden"
-    @keydown.esc="open = false"
+    @keydown.esc="close"
   >
     <div class="wrap flex min-h-15 flex-wrap items-center justify-between gap-x-6">
       <NuxtLink
         class="py-2 font-serif text-xl font-medium tracking-tight no-underline"
         to="/"
-        :aria-current="route.path === '/' ? 'page' : undefined"
+        :aria-current="path === '/' ? 'page' : undefined"
       >
         {{ site.name }}
       </NuxtLink>
 
       <button
+        ref="toggle"
         class="inline-flex min-h-11 cursor-pointer items-center rounded-xs border border-ink px-3 text-small font-medium md:hidden"
         type="button"
         :aria-expanded="open"

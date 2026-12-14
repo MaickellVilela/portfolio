@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <figure class="my-block">
+  <figure class="my-figure">
     <slot />
     <figcaption class="mt-3.5 grid max-w-176 gap-1 border-t border-rule pt-3 text-small text-ink-2">
       <span class="label">Fig. {{ number }}</span>
