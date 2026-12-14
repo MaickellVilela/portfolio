@@ -5,7 +5,7 @@ import { navigation, site } from '~/data/site'
 <template>
   <footer>
     <!-- The close: one surface, one action -->
-    <div class="theme-signal relative isolate overflow-hidden print:hidden">
+    <div id="contact" data-ruler="Get in touch" class="theme-signal relative isolate overflow-hidden print:hidden">
       <TerrainContours
         class="pointer-events-none absolute top-[42%] right-[-12%] -z-10 h-[230%] -translate-y-1/2 text-ink/25 max-md:right-[-80%]"
         :seed="4"

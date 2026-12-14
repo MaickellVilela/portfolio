@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Six capabilities drawn as six routes up the same summit, on a contour map.
 // The active one lights its route. On small screens it reads as a list.
+// The map runs under the whole section and thins out toward its edges.
 defineProps<{
   items: { name: string; line: string; evidence: string; to: string }[]
 }>()
@@ -13,7 +14,7 @@ const ends = [43, 50, 57]
 </script>
 
 <template>
-  <div class="relative grid grid-cols-1 gap-y-10 overflow-x-clip lg:grid-cols-[minmax(0,1fr)_minmax(15rem,22rem)_minmax(0,1fr)] lg:gap-x-0">
+  <div class="relative grid grid-cols-1 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,22rem)_minmax(0,1fr)] lg:gap-x-0">
     <!-- Connections -->
     <svg
       class="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
@@ -57,11 +58,13 @@ const ends = [43, 50, 57]
     <!-- The result every capability serves -->
     <div class="relative order-first flex items-center justify-center lg:order-2">
       <TerrainContours
-        class="pointer-events-none absolute top-1/2 left-1/2 w-[190%] max-w-none -translate-x-1/2 -translate-y-1/2 text-emerald/70 max-lg:w-[150%]"
+        class="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[640%] max-w-none -translate-x-1/2 -translate-y-1/2 text-emerald/80 max-lg:w-[500%]"
         :seed="7"
-        :rings="9"
+        :rings="32"
         :inner="74"
         :step="15"
+        fade
+        fit
       />
       <div class="relative flex aspect-square w-[min(72vw,20rem)] flex-col items-center justify-center text-center lg:w-full">
         <svg class="h-3 w-3.5 text-signal" viewBox="0 0 14 12" fill="currentColor" aria-hidden="true"><path d="M7 0l7 12H0z" /></svg>

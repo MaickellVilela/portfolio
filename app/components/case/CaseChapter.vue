@@ -12,7 +12,7 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <section :id="id" :class="theme" class="overflow-hidden" data-ruler :aria-labelledby="`${id}-title`">
+  <section :id="id" :class="theme" class="overflow-hidden" :data-ruler="title" :aria-labelledby="`${id}-title`">
     <div class="wrap grid grid-cols-1 gap-x-gutter py-[clamp(4rem,3rem+5vw,8rem)] lg:grid-cols-12">
       <p
         class="font-display text-[clamp(5rem,3rem+9vw,12rem)] leading-[0.78] font-semibold tracking-[-0.04em] text-accent lg:col-span-3"

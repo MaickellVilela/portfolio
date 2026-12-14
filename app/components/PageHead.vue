@@ -7,7 +7,7 @@ withDefaults(defineProps<{ label: string; title: string; deck?: string; theme?: 
 </script>
 
 <template>
-  <header :class="theme" class="relative isolate overflow-hidden">
+  <header :class="theme" class="relative isolate overflow-hidden" :data-ruler="label">
     <TerrainContours
       class="pointer-events-none absolute top-1/2 right-[-18%] -z-10 h-[190%] -translate-y-1/2 text-accent/25 max-md:right-[-70%] max-md:text-accent/15"
       :seed="title.length"

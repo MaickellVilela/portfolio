@@ -107,7 +107,7 @@ usePageSeo({
 <template>
   <article class="case">
     <!-- Opening: the product's own ground and mark, inside the portfolio's frame -->
-    <header class="theme-now overflow-hidden pt-[clamp(2.5rem,2rem+3vw,5rem)]">
+    <header id="overview" data-ruler="Overview" class="theme-now overflow-hidden pt-[clamp(2.5rem,2rem+3vw,5rem)]">
       <div class="wrap">
         <p class="label">
           <NuxtLink class="text-inherit" to="/work">Work</NuxtLink> <span aria-hidden="true">/</span> Case study

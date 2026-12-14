@@ -97,23 +97,23 @@ const dimensions = [
 <template>
   <div>
     <!-- 01 · Thesis: type as landscape, a route across it -->
-    <section data-ruler class="theme-pine relative isolate flex min-h-[min(100svh,62rem)] flex-col overflow-hidden" aria-labelledby="hero-title">
+    <section id="intro" data-ruler="Intro" class="theme-pine relative isolate flex min-h-[calc(100svh-3.8125rem)] flex-col overflow-hidden" aria-labelledby="hero-title">
       <div class="absolute inset-0 -z-10">
         <HomeTerrainCanvas />
       </div>
 
-      <div class="wrap flex flex-1 flex-col pt-[clamp(2rem,1rem+4vw,5rem)] pb-[clamp(1.5rem,1rem+2vw,3rem)]">
+      <div class="wrap flex flex-1 flex-col pt-[clamp(1.25rem,min(1rem+4vw,7svh),5rem)] pb-[clamp(1.25rem,min(1rem+2vw,5svh),3rem)]">
         <div class="flex items-start justify-between gap-6">
           <p class="label text-ink-2">{{ site.role }}</p>
           <p class="label hidden text-right sm:block">Southern Brazil<br>UTC−3</p>
         </div>
 
-        <h1 id="hero-title" class="mega mt-[clamp(1.5rem,1rem+3vw,4rem)] max-w-[11ch]">
+        <h1 id="hero-title" class="mega mt-[clamp(1rem,min(1rem+3vw,5svh),4rem)] max-w-[11ch] text-[clamp(2.25rem,min(1.1rem+7vw,13.5svh),9rem)] [@media(max-height:40rem)_and_(min-width:48rem)]:max-w-[22ch] [@media(max-height:28rem)_and_(min-width:40rem)]:max-w-[26ch] [@media(max-height:28rem)_and_(min-width:40rem)]:text-[clamp(1.75rem,9.5svh,3rem)]">
           I turn complex problems into <span class="voice text-lime">coherent</span> products.
         </h1>
 
-        <div class="mt-auto grid grid-cols-1 items-end gap-x-gutter gap-y-6 pt-[clamp(8rem,6rem+12vw,18rem)] md:grid-cols-12">
-          <p class="text-lead text-ink md:col-span-6 lg:col-span-5">
+        <div class="mt-auto grid grid-cols-1 items-end gap-x-gutter gap-y-5 pt-[clamp(1.5rem,6svh,4rem)] md:grid-cols-12">
+          <p class="text-lead text-ink md:col-span-6 lg:col-span-5 [@media(max-height:28rem)]:text-body">
             Strategy, human experience, engineering and AI, decided together.
             Eighteen years in, with my hands still on the work.
           </p>
@@ -126,7 +126,7 @@ const dimensions = [
     </section>
 
     <!-- 02 · The person: portrait and eighteen years on one scale -->
-    <section data-ruler class="theme-leather overflow-hidden" aria-labelledby="person-title">
+    <section id="about" data-ruler="About" class="theme-leather overflow-hidden" aria-labelledby="person-title">
       <div class="wrap py-section">
         <h2 id="person-title" class="display max-w-[14ch]">
           Designer, engineer, founder. <span class="voice">In that order.</span>
@@ -164,7 +164,7 @@ const dimensions = [
 
     <!-- 03 · The proof: NOW, in its own colours -->
     <!-- NOW takes the section over: its own ground, mark and lime -->
-    <section data-ruler class="theme-now overflow-hidden" aria-labelledby="featured-title">
+    <section id="now" data-ruler="NOW, case study" class="theme-now overflow-hidden" aria-labelledby="featured-title">
       <div class="wrap pt-[clamp(2.5rem,2rem+3vw,5rem)]">
         <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-b border-rule pb-4">
           <p class="label">Case study 01</p>
@@ -219,7 +219,7 @@ const dimensions = [
     </section>
 
     <!-- 04 · What I lead: six capabilities, one system -->
-    <section data-ruler class="theme-navy" aria-labelledby="capabilities-title">
+    <section id="capabilities" data-ruler="Capabilities" class="theme-navy relative isolate overflow-hidden" aria-labelledby="capabilities-title">
       <div class="wrap py-section">
         <div class="flex flex-wrap items-end justify-between gap-x-gutter gap-y-4">
           <h2 id="capabilities-title" class="h2 max-w-[12ch]">Six capabilities. <span class="voice">One system.</span></h2>
@@ -230,7 +230,7 @@ const dimensions = [
     </section>
 
     <!-- 05 · AI in three places: three plates, three diagrams -->
-    <section data-ruler aria-labelledby="ai-title">
+    <section id="ai" data-ruler="AI, three ways" aria-labelledby="ai-title">
       <h2 id="ai-title" class="sr-only">AI shows up in three places</h2>
       <div class="grid grid-cols-1 lg:grid-cols-3">
         <article class="theme-racing flex flex-col px-gutter py-section-tight lg:min-h-[38rem]">

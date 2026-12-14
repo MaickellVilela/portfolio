@@ -1,49 +1,127 @@
 <script setup lang="ts">
-// A ruler down the right edge that works as a map of the page: one numbered
-// mark per section, and a marker for where the reader is. An altitude scale
-// for the climb. Decorative: headings and links carry the same structure.
+// A ruler down the right edge that works as a map of the page and as its
+// navigation: one numbered mark per section, a marker for where the reader
+// is, and marks that grow as the pointer comes near and jump to their section
+// when clicked. An altitude scale for the climb.
 const route = useRoute()
-const marks = ref<{ label: string; at: number }[]>([])
+
+type Mark = { number: string; label: string; at: number; target: HTMLElement; hash: string | null }
+const marks = ref<Mark[]>([])
+const focused = ref(-1)
 const marker = ref<HTMLElement | null>(null)
 const rail = ref<HTMLElement | null>(null)
+const links = ref<HTMLElement[]>([])
+const labels = ref<HTMLElement[]>([])
+
+const HEADER = 64 // the sticky header a section stops under
+const NEAR = 170 // px from the right edge where the ruler starts to respond
+const SPREAD = 70 // px above and below the pointer that grow with it
 
 let frame = 0
+let pointer: { x: number; y: number } | null = null
 let resizer: ResizeObserver | undefined
 
 const reach = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
 
-function place() {
-  frame = 0
-  if (!marker.value || !rail.value) return
-  const along = Math.min(1, Math.max(0, window.scrollY / reach()))
-  marker.value.style.transform = `translateY(${along * rail.value.clientHeight}px)`
+function nameOf(section: HTMLElement) {
+  const named = section.dataset.ruler || section.getAttribute('aria-label')
+  if (named) return named
+  const by = section.getAttribute('aria-labelledby')
+  const heading = (by && document.getElementById(by)) || section.querySelector('h1, h2')
+  return heading?.textContent?.trim().replace(/\s+/g, ' ') ?? ''
 }
 
 function measure() {
-  const sections = [...document.querySelectorAll<HTMLElement>('[data-ruler]')]
+  // Marked sections, plus every top-level block of the page.
+  const found = [...document.querySelectorAll<HTMLElement>('[data-ruler], main header, main section')]
+  const sections = found.filter((section) => !found.some((other) => other !== section && other.contains(section)))
   const total = reach()
-  marks.value = sections.map((section, index) => ({
-    label: String(index + 1).padStart(2, '0'),
-    // Where the page is scrolled to when this section reaches the top.
-    at: Math.min(1, (section.getBoundingClientRect().top + window.scrollY) / total),
+  const next = sections.map((target, index) => ({
+    number: String(index + 1).padStart(2, '0'),
+    label: nameOf(target),
+    // Where the page is scrolled to when this section sits under the header.
+    at: Math.min(1, Math.max(0, (target.getBoundingClientRect().top + window.scrollY - HEADER) / total)),
+    target,
+    hash: target.id ? `#${target.id}` : null,
   }))
-  place()
+  // Keep marks far enough apart to be clicked: sections that end the page
+  // would otherwise pile up at the bottom of the scale.
+  const gap = 28 / Math.max(1, rail.value?.clientHeight ?? window.innerHeight)
+  for (let index = next.length - 2; index >= 0; index--) {
+    next[index]!.at = Math.min(next[index]!.at, next[index + 1]!.at - gap)
+  }
+  for (let index = 0; index < next.length; index++) {
+    next[index]!.at = Math.max(next[index]!.at, index === 0 ? 0 : next[index - 1]!.at + gap)
+  }
+  marks.value = next
+  nextTick(draw)
 }
 
-const onScroll = () => {
-  if (!frame) frame = requestAnimationFrame(place)
+function draw() {
+  frame = 0
+  if (!marker.value || !rail.value) return
+  const box = rail.value.getBoundingClientRect()
+  const along = Math.min(1, Math.max(0, window.scrollY / reach()))
+  marker.value.style.transform = `translateY(${along * box.height}px)`
+
+  // How close the pointer is to the ruler, 0 to 1, eased.
+  const raw = pointer ? Math.min(1, Math.max(0, 1 - (window.innerWidth - pointer.x) / NEAR)) : 0
+  const near = raw * raw * (3 - 2 * raw)
+  marks.value.forEach((mark, index) => {
+    const y = box.top + mark.at * box.height
+    const beside = pointer ? Math.exp(-Math.pow((pointer.y - y) / SPREAD, 2)) : 0
+    const grow = near * beside
+    const link = links.value[index]
+    const label = labels.value[index]
+    if (link) link.style.transform = `translateY(-50%) scale(${(1 + grow * 1.1).toFixed(3)})`
+    // Only the mark under the pointer, or the one with keyboard focus, is named.
+    if (label) label.style.opacity = focused.value === index ? '1' : Math.pow(grow, 4).toFixed(3)
+  })
+}
+
+const schedule = () => {
+  if (!frame) frame = requestAnimationFrame(draw)
+}
+
+function onPointer(event: PointerEvent) {
+  if (event.pointerType === 'touch') return
+  pointer = { x: event.clientX, y: event.clientY }
+  schedule()
+}
+
+function onLeave() {
+  pointer = null
+  schedule()
+}
+
+function go(mark: Mark) {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: mark.at * reach(), behavior: calm ? 'auto' : 'smooth' })
+  if (mark.hash) history.replaceState(history.state, '', mark.hash)
+  // Move reading position too, for keyboard and screen-reader users.
+  if (!mark.target.hasAttribute('tabindex')) mark.target.setAttribute('tabindex', '-1')
+  mark.target.focus({ preventScroll: true })
+}
+
+function focus(index: number) {
+  focused.value = index
+  schedule()
 }
 
 onMounted(() => {
   measure()
   resizer = new ResizeObserver(measure)
   resizer.observe(document.body)
-  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('pointermove', onPointer, { passive: true })
+  document.documentElement.addEventListener('pointerleave', onLeave)
 })
 
 onBeforeUnmount(() => {
   resizer?.disconnect()
-  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('scroll', schedule)
+  window.removeEventListener('pointermove', onPointer)
+  document.documentElement.removeEventListener('pointerleave', onLeave)
   cancelAnimationFrame(frame)
 })
 
@@ -51,24 +129,41 @@ watch(() => route.path, () => nextTick(measure))
 </script>
 
 <template>
-  <div
+  <nav
     v-show="marks.length > 1"
     class="pointer-events-none fixed top-20 right-0 bottom-4 z-30 hidden w-11 lg:block print:hidden"
-    aria-hidden="true"
+    aria-label="Sections of this page"
   >
     <!-- Scale and numbers take the inverse of whatever ground is behind them -->
     <div ref="rail" class="absolute inset-0 text-white mix-blend-difference">
-      <div class="absolute inset-y-0 right-0 w-2 bg-[linear-gradient(currentColor_1px,transparent_1px)] bg-[length:100%_10px] opacity-50" />
-      <div
-        v-for="mark in marks"
-        :key="mark.label"
-        class="absolute right-0 flex -translate-y-1/2 items-center gap-1.5"
+      <div class="absolute inset-y-0 right-0 w-2 bg-[linear-gradient(currentColor_1px,transparent_1px)] bg-[length:100%_10px] opacity-50" aria-hidden="true" />
+      <a
+        v-for="(mark, index) in marks"
+        :key="mark.number"
+        ref="links"
+        :href="mark.hash ?? '#main'"
+        class="pointer-events-auto absolute right-0 flex origin-right -translate-y-1/2 items-center gap-1.5 py-2 pl-2 text-white no-underline will-change-transform hover:text-white focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-white"
         :style="{ top: `${mark.at * 100}%` }"
+        :aria-label="`${mark.number}, ${mark.label}`"
+        @click.prevent="go(mark)"
+        @focus="focus(index)"
+        @blur="focus(-1)"
       >
-        <span class="font-mono text-[0.625rem] leading-none opacity-80">{{ mark.label }}</span>
-        <span class="block h-px w-4 bg-current" />
-      </div>
+        <span class="font-mono text-[0.625rem] leading-none opacity-85" aria-hidden="true">{{ mark.number }}</span>
+        <span class="block h-px w-4 bg-current" aria-hidden="true" />
+      </a>
     </div>
-    <span ref="marker" class="absolute top-0 right-0 -mt-[1.5px] block h-[3px] w-4 bg-signal" />
-  </div>
+
+    <!-- Names, on their own plate so they read on any ground -->
+    <div class="absolute inset-0" aria-hidden="true">
+      <span
+        v-for="mark in marks"
+        :key="mark.number"
+        ref="labels"
+        class="absolute right-[4.25rem] max-w-64 -translate-y-1/2 truncate bg-night px-2.5 py-1.5 font-mono text-micro tracking-label whitespace-nowrap text-bone uppercase opacity-0 shadow-[0_0_0_1px_rgba(255,255,255,0.14)]"
+        :style="{ top: `${mark.at * 100}%` }"
+      >{{ mark.label }}</span>
+      <span ref="marker" class="absolute top-0 right-0 -mt-[1.5px] block h-[3px] w-4 bg-signal" />
+    </div>
+  </nav>
 </template>

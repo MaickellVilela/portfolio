@@ -205,7 +205,7 @@ function drawRoute(time: number, now: number) {
   }
 
   if (!started) started = now
-  const progress = reduced ? 1 : Math.min(1, (now - started) / 2600)
+  const progress = reduced ? 1 : Math.min(1, Math.max(0, now - started) / 2600)
   const reach = (1 - Math.pow(1 - progress, 3)) * SAMPLES
   const whole = Math.floor(reach)
 

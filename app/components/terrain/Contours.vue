@@ -8,7 +8,17 @@ const props = withDefaults(defineProps<{
   inner?: number
   /** Distance between two lines. */
   step?: number
-}>(), { seed: 1, rings: 10, inner: 26, step: 19 })
+  /** Let the lines thin out toward the edge, so they can run under text. */
+  fade?: boolean
+  /** Size the box to hold every line, instead of cropping at 600 by 400. */
+  fit?: boolean
+}>(), { seed: 1, rings: 10, inner: 26, step: 19, fade: false, fit: false })
+
+const box = computed(() => {
+  if (!props.fit) return '-100 0 600 400'
+  const reach = (props.inner + props.rings * props.step) * 1.45
+  return `${200 - reach * 1.25} ${200 - reach} ${reach * 2.5} ${reach * 2}`
+})
 
 const phase = (n: number) => {
   const x = Math.sin((props.seed * 31 + n) * 127.1) * 43758.5453
@@ -42,19 +52,24 @@ const paths = computed(() => {
       d += ` Q ${x.toFixed(1)} ${y.toFixed(1)} ${mid(index)}`
     }
     // Every fourth line is an index contour, drawn heavier.
-    return { d: `${d} Z`, index: ring % 4 === 3 }
+    return {
+      d: `${d} Z`,
+      index: ring % 4 === 3,
+      opacity: props.fade ? Math.max(0.07, 1 - Math.pow(ring / (props.rings - 1), 0.62)) : 1,
+    }
   })
 })
 </script>
 
 <template>
-  <svg viewBox="-100 0 600 400" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+  <svg :viewBox="box" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
     <path
       v-for="(path, index) in paths"
       :key="index"
       :d="path.d"
       vector-effect="non-scaling-stroke"
       :stroke-width="path.index ? 1.6 : 0.8"
+      :stroke-opacity="path.opacity"
     />
   </svg>
 </template>

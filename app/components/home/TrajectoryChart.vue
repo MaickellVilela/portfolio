@@ -70,7 +70,9 @@ function ridge(points: [number, number][]) {
 
 const ridges = tracks.map((track) => {
   const line = ridge(track.points)
-  return { ...track, crest: `M ${line}`, mass: `M 0 100 L ${line} L 1000 100 Z` }
+  // How high the line starts, as a share of the plot: the name is set just above it.
+  const start = 4 + track.points[0]![1] * 84
+  return { ...track, start, crest: `M ${line}`, mass: `M 0 100 L ${line} L 1000 100 Z` }
 })
 </script>
 
@@ -90,18 +92,24 @@ const ridges = tracks.map((track) => {
       </div>
 
       <ol class="mt-3 grid">
-        <li v-for="track in ridges" :key="track.name" class="relative border-b border-ink/15">
-          <p class="relative z-10 pt-3 font-mono text-micro tracking-label text-ink-2 uppercase">{{ track.name }}</p>
-          <svg
-            class="-mt-1 block h-10 w-full md:h-12"
-            viewBox="0 0 1000 100"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path :d="track.mass" :fill="track.colour" fill-opacity="0.2" />
-            <path :d="track.crest" fill="none" :stroke="track.colour" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
-          </svg>
+        <li v-for="track in ridges" :key="track.name" class="border-b border-ink/15 pt-7">
+          <div class="relative">
+            <svg
+              class="block h-10 w-full md:h-12"
+              viewBox="0 0 1000 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path :d="track.mass" :fill="track.colour" fill-opacity="0.2" />
+              <path :d="track.crest" fill="none" :stroke="track.colour" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+            </svg>
+            <!-- The name sits on its own line, where the line starts -->
+            <p
+              class="absolute left-0 font-mono text-micro leading-none tracking-label text-ink-2 uppercase"
+              :style="{ bottom: `calc(${track.start}% + 0.45rem)` }"
+            >{{ track.name }}</p>
+          </div>
           <span class="sr-only">{{ track.summary }}</span>
         </li>
       </ol>
