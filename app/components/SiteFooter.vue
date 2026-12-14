@@ -3,37 +3,46 @@ import { navigation, site } from '~/data/site'
 </script>
 
 <template>
-  <footer class="theme-dark mt-section pt-[clamp(3rem,2rem+4vw,6rem)] pb-8">
-    <div class="wrap grid grid-cols-1 gap-x-gutter gap-y-12 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        <p class="label">Contact</p>
-        <p class="h3 mt-4 max-w-[24ch] font-normal">
-          Open to conversations about product leadership, design leadership and AI product roles.
-        </p>
-        <a class="mt-6 inline-block py-1 text-lead" :href="`mailto:${site.email}`">{{ site.email }}</a>
+  <footer>
+    <!-- The close: one surface, one action -->
+    <div class="theme-signal overflow-hidden print:hidden">
+      <div class="wrap pt-section-tight pb-[clamp(2rem,1.5rem+2vw,3.5rem)]">
+        <p class="label text-ink-2">Contact</p>
+        <p class="mega mt-4" aria-hidden="true">Let’s talk.</p>
+        <div class="mt-[clamp(1.5rem,1rem+2vw,3rem)] grid grid-cols-1 items-end gap-x-gutter gap-y-6 border-t border-ink pt-6 md:grid-cols-12">
+          <p class="text-lead text-ink md:col-span-6">
+            Product leadership, design leadership and AI product work.
+          </p>
+          <a
+            class="font-display text-[clamp(1.5rem,1rem+2.4vw,3rem)] leading-none font-bold tracking-[-0.01em] text-ink [font-stretch:80%] md:col-span-6 md:text-right"
+            :href="`mailto:${site.email}`"
+          >{{ site.email }}</a>
+        </div>
       </div>
+    </div>
 
-      <nav class="grid grid-cols-2 content-start gap-4 lg:col-span-5 print:hidden" aria-label="Footer">
-        <ul>
-          <li v-for="item in navigation" :key="item.to">
-            <NuxtLink class="inline-block py-1.5 text-small whitespace-nowrap text-ink-2 no-underline hover:underline" :to="item.to">
-              {{ item.label }}
-            </NuxtLink>
-          </li>
-        </ul>
-        <ul>
-          <li>
-            <a class="inline-block py-1.5 text-small text-ink-2 no-underline hover:underline" :href="site.linkedin" rel="noopener">LinkedIn</a>
-          </li>
-          <li>
-            <a class="inline-block py-1.5 text-small text-ink-2 no-underline hover:underline" :href="site.github" rel="noopener">GitHub</a>
-          </li>
-        </ul>
-      </nav>
-
-      <p class="small border-t border-rule pt-5 lg:col-span-12">
-        © {{ new Date().getFullYear() }} {{ site.name }}. {{ site.location }}.
-      </p>
+    <div class="theme-night pt-8 pb-8">
+      <div class="wrap grid grid-cols-1 gap-x-gutter gap-y-6 md:grid-cols-12 md:items-center">
+        <p class="hidden text-small text-ink-2 print:block md:col-span-12">{{ site.email }}</p>
+        <nav class="md:col-span-8 print:hidden" aria-label="Footer">
+          <ul class="flex flex-wrap gap-x-7 gap-y-1">
+            <li v-for="item in navigation" :key="item.to">
+              <NuxtLink class="inline-block py-2 font-mono text-micro tracking-label whitespace-nowrap text-ink-2 uppercase no-underline hover:underline" :to="item.to">
+                {{ item.label }}
+              </NuxtLink>
+            </li>
+            <li>
+              <a class="inline-block py-2 font-mono text-micro tracking-label text-ink-2 uppercase no-underline hover:underline" :href="site.linkedin" rel="noopener">LinkedIn</a>
+            </li>
+            <li>
+              <a class="inline-block py-2 font-mono text-micro tracking-label text-ink-2 uppercase no-underline hover:underline" :href="site.github" rel="noopener">GitHub</a>
+            </li>
+          </ul>
+        </nav>
+        <p class="small md:col-span-4 md:text-right">
+          © {{ new Date().getFullYear() }} {{ site.name }}. {{ site.location }}.
+        </p>
+      </div>
     </div>
   </footer>
 </template>

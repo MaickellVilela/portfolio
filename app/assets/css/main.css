@@ -1,16 +1,18 @@
 @import 'tailwindcss';
 
-/* Self-hosted variable fonts (subsets are selected by unicode-range). */
-@import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource-variable/newsreader/opsz-italic.css';
+/* Self-hosted fonts (subsets are selected by unicode-range). */
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
 @import '@fontsource-variable/geist/wght.css';
 @import '@fontsource-variable/geist-mono/wght.css';
 
 /* ---------------------------------------------------------------
-   Design tokens
-   One paper, one ink, one accent. Colour carries state, not mood.
-   Colours point at runtime variables so a section can switch ground
-   (.theme-dark, .theme-now) and every utility follows.
+   Design tokens — direction "Terrain"
+
+   The ground is deep green, never white. Each section may change
+   ground by adding one theme class; every utility follows because
+   colours point at runtime variables. Green is structure and light,
+   orange is the single signal, bone is the paper moment.
 ---------------------------------------------------------------- */
 @theme inline {
   --color-paper: var(--paper);
@@ -25,11 +27,30 @@
 }
 
 @theme {
-  /* NOW's own grounds, used only inside its case study. */
+  /* The green family, darkest to brightest. */
+  --color-night: #07140f;
+  --color-pine: #0b1f18;
+  --color-racing: #004225;
+  --color-forest: #173f2b;
+  --color-moss: #365b2c;
+  --color-emerald: #008f59;
+  --color-jade: #00a86b;
+  --color-acid: #a3d92d;
+  --color-lime: #c4ed43;
+  /* Structural companions. */
+  --color-navy: #0e1830;
+  --color-leather: #3a2618;
+  --color-wine: #3d0f1e;
+  --color-bone: #e9e2d0;
+  /* Expression. */
+  --color-signal: #ff7a2f;
+  --color-violet: #8b6cf0;
+  /* NOW's own ground, used only where the product is shown. */
   --color-now-ink: #0b0b0c;
   --color-now-graphite: #2a2a2d;
 
-  --font-serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Geist Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
@@ -40,53 +61,151 @@
   --text-small--line-height: 1.5;
   --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --text-body--line-height: 1.6;
-  --text-serif-s: 1.1875rem;
-  --text-serif-s--line-height: 1.3;
-  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
-  --text-lead--line-height: 1.42;
-  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
-  --text-h3--line-height: 1.18;
-  --text-h2: clamp(1.875rem, 1.4rem + 2.2vw, 3.25rem);
-  --text-h2--line-height: 1.08;
-  --text-h1: clamp(2.5rem, 1.5rem + 4.6vw, 5.5rem);
-  --text-h1--line-height: 1.02;
+  --text-serif-s: 1.25rem;
+  --text-serif-s--line-height: 1.2;
+  --text-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --text-lead--line-height: 1.45;
+  --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --text-h3--line-height: 1.08;
+  --text-h2: clamp(2.25rem, 1.3rem + 4.2vw, 5rem);
+  --text-h2--line-height: 0.96;
+  --text-h1: clamp(3rem, 1.2rem + 8vw, 8.5rem);
+  --text-h1--line-height: 0.9;
+  --text-mega: clamp(3.5rem, 0.5rem + 13.4vw, 14.5rem);
+  --text-mega--line-height: 0.84;
 
   --spacing-gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
   --spacing-section: clamp(4.5rem, 3rem + 7vw, 9rem);
   --spacing-section-tight: clamp(2.75rem, 2rem + 4vw, 5.5rem);
   --spacing-figure: clamp(2rem, 1.5rem + 2vw, 3.5rem);
 
-  --container-page: 82rem;
+  --container-page: 90rem;
   --container-measure: 40rem;
 
-  --tracking-label: 0.08em;
+  --tracking-label: 0.1em;
 }
 
-:root {
-  --paper: #f4f1ea;
-  --paper-2: #ebe7dd;
-  --ink: #17160f;
-  --ink-2: #3b392f;
-  --muted: #625e52;
-  --rule: #d6d0c1;
-  --accent: #a8321a;
-  --accent-ink: #8a2713;
-  --focus: #1b4fd8;
+/* Default ground: pine at night. */
+:root,
+.theme-pine {
+  --paper: #0b1f18;
+  --paper-2: #112b21;
+  --ink: #efe9da;
+  --ink-2: #d2ccba;
+  --muted: #9fb0a3;
+  --rule: #25453a;
+  --accent: #ff7a2f;
+  --accent-ink: #ff9a5c;
+  --focus: #c4ed43;
 }
 
-.theme-dark,
-.theme-now {
-  --paper: #121311;
-  --paper-2: #1b1c19;
-  --ink: #f1eee6;
-  --ink-2: #d5d1c6;
-  --muted: #a39f93;
-  --rule: #3a3b36;
-  --accent: #f0a48f;
-  --accent-ink: #f6c2b3;
-  --focus: #9db8ff;
-  background: var(--paper);
-  color: var(--ink);
+.theme-night {
+  --paper: #07140f;
+  --paper-2: #0d2019;
+  --ink: #efe9da;
+  --ink-2: #d2ccba;
+  --muted: #94a69a;
+  --rule: #1d382e;
+  --accent: #c4ed43;
+  --accent-ink: #d6f573;
+  --focus: #c4ed43;
+}
+
+.theme-racing {
+  --paper: #004225;
+  --paper-2: #0a5230;
+  --ink: #f1ecdd;
+  --ink-2: #d9e3d2;
+  --muted: #a9c9b3;
+  --rule: #1f6a47;
+  --accent: #c4ed43;
+  --accent-ink: #d6f573;
+  --focus: #ffffff;
+}
+
+.theme-forest {
+  --paper: #173f2b;
+  --paper-2: #1f4f37;
+  --ink: #f1ecdd;
+  --ink-2: #d9e3d2;
+  --muted: #a8c2b0;
+  --rule: #2f6248;
+  --accent: #ff8a45;
+  --accent-ink: #ffa56e;
+  --focus: #c4ed43;
+}
+
+.theme-navy {
+  --paper: #0e1830;
+  --paper-2: #162446;
+  --ink: #eeeadf;
+  --ink-2: #cfd3dc;
+  --muted: #a3aec6;
+  --rule: #2a3a63;
+  --accent: #2fd08d;
+  --accent-ink: #62e0aa;
+  --focus: #c4ed43;
+}
+
+.theme-leather {
+  --paper: #3a2618;
+  --paper-2: #4a3221;
+  --ink: #f2e9d8;
+  --ink-2: #e0d2bb;
+  --muted: #cdb9a0;
+  --rule: #664a33;
+  --accent: #c4ed43;
+  --accent-ink: #d6f573;
+  --focus: #c4ed43;
+}
+
+.theme-wine {
+  --paper: #3d0f1e;
+  --paper-2: #521729;
+  --ink: #f3e8e2;
+  --ink-2: #e4cfd2;
+  --muted: #d5b3bc;
+  --rule: #6b2a3f;
+  --accent: #ff8a45;
+  --accent-ink: #ffa56e;
+  --focus: #c4ed43;
+}
+
+/* Heavy paper: the one light surface, used for contrast and for print. */
+.theme-bone {
+  --paper: #e9e2d0;
+  --paper-2: #ddd5bf;
+  --ink: #0b1f18;
+  --ink-2: #213a30;
+  --muted: #4a5a50;
+  --rule: #c1b8a0;
+  --accent: #004225;
+  --accent-ink: #00301b;
+  --focus: #0e1830;
+}
+
+.theme-signal {
+  --paper: #ff7a2f;
+  --paper-2: #f36a1d;
+  --ink: #160a03;
+  --ink-2: #2b1407;
+  --muted: #4a230c;
+  --rule: #c9541a;
+  --accent: #160a03;
+  --accent-ink: #000;
+  --focus: #160a03;
+}
+
+.theme-lime {
+  --paper: #c4ed43;
+  --paper-2: #b4dd36;
+  --ink: #0b1f18;
+  --ink-2: #173f2b;
+  --muted: #2f4a1c;
+  --rule: #96bd2c;
+  --accent: #0b1f18;
+  --accent-ink: #000;
+  --focus: #0e1830;
 }
 
 /* NOW's Ink ground and neutral greys, from its brand manual. */
@@ -99,6 +218,25 @@
   --rule: #3f3f46;
   --accent: #f4f4f5;
   --accent-ink: #ffffff;
+  --focus: #9db8ff;
+}
+
+/* Older name, kept for the pages that still use it. */
+.theme-dark {
+  --paper: #07140f;
+  --paper-2: #0d2019;
+  --ink: #efe9da;
+  --ink-2: #d2ccba;
+  --muted: #94a69a;
+  --rule: #1d382e;
+  --accent: #c4ed43;
+  --accent-ink: #d6f573;
+  --focus: #c4ed43;
+}
+
+[class*='theme-'] {
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
 /* ---------------------------------------------------------------
@@ -141,8 +279,20 @@
   }
 
   ::selection {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--color-lime);
+    color: var(--color-pine);
+  }
+
+  /* Grain: every surface gets the same fine tooth, like heavy paper or anodised metal. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.11;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -162,41 +312,63 @@
    Everything else is written with utilities in the templates.
 ---------------------------------------------------------------- */
 @layer components {
+  /* Hero only: type as landscape. */
+  .mega {
+    font-family: var(--font-display);
+    font-size: var(--text-mega);
+    font-weight: 700;
+    font-stretch: 75%;
+    line-height: 0.86;
+    letter-spacing: -0.012em;
+    font-variation-settings: 'opsz' 96;
+  }
+
   .display {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-size: var(--text-h1);
-    font-weight: 380;
-    line-height: 1.02;
-    letter-spacing: -0.022em;
-    font-variation-settings: 'opsz' 72;
+    font-weight: 700;
+    font-stretch: 78%;
+    line-height: 0.9;
+    letter-spacing: -0.012em;
+    font-variation-settings: 'opsz' 96;
     text-wrap: balance;
   }
 
   .h2 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-size: var(--text-h2);
-    font-weight: 400;
-    line-height: 1.08;
-    letter-spacing: -0.016em;
-    font-variation-settings: 'opsz' 60;
+    font-weight: 650;
+    font-stretch: 80%;
+    line-height: 0.96;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'opsz' 72;
     text-wrap: balance;
   }
 
   .h3 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-size: var(--text-h3);
-    font-weight: 450;
-    line-height: 1.18;
-    letter-spacing: -0.008em;
-    font-variation-settings: 'opsz' 32;
+    font-weight: 600;
+    font-stretch: 88%;
+    line-height: 1.08;
+    letter-spacing: -0.005em;
+    font-variation-settings: 'opsz' 36;
     text-wrap: balance;
   }
 
-  .lead {
+  /* One word at a time, as a human counterpoint to the grotesk. */
+  .voice {
     font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .lead {
     font-size: var(--text-lead);
-    line-height: 1.42;
-    font-variation-settings: 'opsz' 24;
+    line-height: 1.45;
     color: var(--ink-2);
     text-wrap: pretty;
   }
@@ -263,10 +435,12 @@
   }
 
   .prose h2 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-size: var(--text-h3);
-    line-height: 1.18;
-    font-weight: 450;
+    font-stretch: 88%;
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     margin-top: 2em;
   }
 
@@ -281,7 +455,7 @@
     border-left: 2px solid var(--accent);
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: var(--text-lead);
+    font-size: var(--text-h3);
     line-height: 1.4;
   }
 
@@ -318,20 +492,20 @@
     gap: 0.6em;
     min-height: 2.75rem;
     padding: 0.7em 1.25em;
-    background: var(--ink);
+    background: var(--accent);
     color: var(--paper);
-    font-weight: 500;
+    font-weight: 600;
     font-size: var(--text-small);
     text-decoration: none;
-    border: 1px solid var(--ink);
-    border-radius: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
     cursor: pointer;
     transition: background 0.15s ease, color 0.15s ease;
   }
 
   .button:hover {
     background: transparent;
-    color: var(--ink);
+    color: var(--accent);
   }
 
   /* Definition rows: label on the left, value on the right. */
@@ -386,8 +560,7 @@
     --rule: #bbb;
   }
 
-  .theme-dark,
-  .theme-now {
+  [class*='theme-'] {
     --paper: #fff;
     --paper-2: #fff;
     --ink: #000;
@@ -403,6 +576,10 @@
 
   body {
     font-size: 10.5pt;
+  }
+
+  body::after {
+    display: none;
   }
 
   a {

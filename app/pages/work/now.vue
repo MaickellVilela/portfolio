@@ -9,7 +9,7 @@ const asset = (file: string) => `${useRuntimeConfig().app.baseURL}work/now/${fil
 const box = 'border border-ink bg-paper'
 const inverse = 'bg-ink text-paper'
 const onInverse = 'text-paper/75'
-const serifSmall = 'font-serif text-serif-s'
+const serifSmall = 'font-display text-serif-s'
 const monoNote = 'font-mono text-micro uppercase tracking-[0.06em] text-muted'
 
 const sources = ['A trainer’s message', 'A PDF or a spreadsheet', 'An AI assistant', 'Your own idea']
@@ -190,18 +190,17 @@ usePageSeo({
       </div>
     </section>
 
-    <div class="wrap grid grid-cols-1 gap-x-gutter xl:grid-cols-[13.5rem_minmax(0,1fr)]">
-      <aside class="hidden xl:block">
-        <CaseChapterRail
-          class="sticky top-22 max-h-[calc(100vh-5.5rem)] overflow-y-auto pt-14 pb-8"
-          :chapters="chapters"
-        />
-      </aside>
+    <!-- Index: fourteen chapters on one plate -->
+    <div class="theme-racing print:hidden">
+      <CaseChapterRail class="wrap py-section-tight" :chapters="chapters" />
+    </div>
 
-      <div class="min-w-0">
+    <div>
+      <div>
         <!-- 01 -->
         <CaseChapter
           id="opportunity"
+          theme="theme-pine"
           number="01"
           title="The opportunity"
           claim="Recording a workout is a solved habit. Running the session someone else wrote for you is not."
@@ -250,7 +249,7 @@ usePageSeo({
               </div>
               <div :class="[inverse, 'grid content-center gap-2 p-6']" aria-hidden="true">
                 <p :class="['label', onInverse]">NOW</p>
-                <p class="font-serif text-h3">One structured workout</p>
+                <p class="font-display text-h3">One structured workout</p>
                 <p :class="['text-small', onInverse]">Warm-up, intervals, targets, recovery, cool-down</p>
               </div>
               <div class="p-6" aria-hidden="true">
@@ -266,6 +265,7 @@ usePageSeo({
         <!-- 02 -->
         <CaseChapter
           id="vision"
+          theme="theme-forest"
           number="02"
           title="Product vision"
           claim="NOW is not the training plan. It is the common road training moves on."
@@ -302,6 +302,7 @@ usePageSeo({
         <!-- 03 -->
         <CaseChapter
           id="ecosystem"
+          theme="theme-night"
           number="03"
           title="Ecosystem design"
           claim="One product with several surfaces. A new app is a surface and a new watch is an adapter; neither gets its own model."
@@ -340,7 +341,7 @@ usePageSeo({
               <p :class="[monoNote, 'text-center']" aria-hidden="true">create, send, personalise ↓</p>
               <div :class="[inverse, 'grid justify-items-center gap-2 px-5 py-6 text-center']" aria-hidden="true">
                 <p :class="['label', onInverse]">NOW core</p>
-                <p class="font-serif text-h3">One workout object · one contract · one server</p>
+                <p class="font-display text-h3">One workout object · one contract · one server</p>
                 <p :class="['text-small', onInverse]">Validation, conversion, delivery, sharing links</p>
                 <div class="mt-2.5 flex flex-wrap justify-center gap-2.5">
                   <span class="border border-paper/55 px-3 py-1 font-mono text-micro uppercase tracking-[0.06em]">Apple adapter</span>
@@ -383,6 +384,7 @@ usePageSeo({
         <!-- 04 -->
         <CaseChapter
           id="strategy"
+          theme="theme-leather"
           number="04"
           title="Product strategy"
           claim="Each step gets serious investment only when the step before it already happens without being pushed."
@@ -436,6 +438,7 @@ usePageSeo({
         <!-- 05 -->
         <CaseChapter
           id="experience"
+          theme="theme-now"
           number="05"
           title="Experience design"
           claim="Consistency across seven surfaces is not a styling problem. It is a set of rules about what a workout is and who may change it."
@@ -513,6 +516,7 @@ usePageSeo({
         <!-- 06 -->
         <CaseChapter
           id="conversation"
+          theme="theme-navy"
           number="06"
           title="Conversational interfaces"
           claim="Language is the input. A validated structure is the only output that counts."
@@ -606,6 +610,7 @@ usePageSeo({
         <!-- 07 -->
         <CaseChapter
           id="engineering"
+          theme="theme-pine"
           number="07"
           title="Engineering and interoperability"
           claim="“Created, but does not open” is a defect. The architecture exists to make that sentence impossible."
@@ -663,7 +668,7 @@ usePageSeo({
 
           <dl class="mt-10 grid grid-cols-2 gap-x-gutter border-t border-ink lg:grid-cols-4">
             <div v-for="fact in facts" :key="fact.value" class="border-b border-rule py-4.5">
-              <dt class="font-serif text-h2 leading-none tracking-tight">{{ fact.value }}</dt>
+              <dt class="font-display text-h2 leading-none tracking-tight">{{ fact.value }}</dt>
               <dd class="mt-2 max-w-88 text-small leading-snug text-ink-2">{{ fact.text }}</dd>
             </div>
           </dl>
@@ -676,6 +681,7 @@ usePageSeo({
         <!-- 08 -->
         <CaseChapter
           id="agents"
+          theme="theme-wine"
           number="08"
           title="AI-enabled product development"
           claim="I am the only person on the team. The agents do most of the implementation. The work that stayed mine is deciding, validating and publishing."
@@ -754,6 +760,7 @@ usePageSeo({
         <!-- 09 -->
         <CaseChapter
           id="quality"
+          theme="theme-night"
           number="09"
           title="Quality and governance"
           claim="When code is cheap to produce, quality stops being a craft problem and becomes a management one."
@@ -822,6 +829,7 @@ usePageSeo({
         <!-- 10 -->
         <CaseChapter
           id="operations"
+          theme="theme-forest"
           number="10"
           title="Operational maturity"
           claim="A product that only its founder can operate, from a terminal, is not ready to grow."
@@ -870,6 +878,7 @@ usePageSeo({
         <!-- 11 -->
         <CaseChapter
           id="growth"
+          theme="theme-leather"
           number="11"
           title="Growth and community"
           claim="Growth should come from loops that feed themselves, and from trainers who have their own reason for NOW to continue."
@@ -916,6 +925,7 @@ usePageSeo({
         <!-- 12 -->
         <CaseChapter
           id="decisions"
+          theme="theme-bone"
           number="12"
           title="Decisions and trade-offs"
           claim="Most of these are decisions not to build, to wait, or to change my mind in writing."
@@ -933,6 +943,7 @@ usePageSeo({
         <!-- 13 -->
         <CaseChapter
           id="state"
+          theme="theme-pine"
           number="13"
           title="Results and current state"
           claim="What exists is a working ecosystem and the system that governs it. What does not exist yet is evidence of adoption."
@@ -976,6 +987,7 @@ usePageSeo({
         <!-- 14 -->
         <CaseChapter
           id="lessons"
+          theme="theme-racing"
           number="14"
           title="Lessons learned"
           claim="Five things this project taught me. Most of them started with something going wrong."
@@ -989,9 +1001,11 @@ usePageSeo({
           </ol>
         </CaseChapter>
 
-        <nav class="flex flex-wrap gap-x-12 gap-y-6 border-t border-ink pt-12 print:hidden" aria-label="Continue">
-          <NuxtLink class="arrow-link" to="/ai">How I work with AI across products</NuxtLink>
-          <NuxtLink class="arrow-link" to="/contact">Talk about this work</NuxtLink>
+        <nav class="theme-night print:hidden" aria-label="Continue">
+          <div class="wrap flex flex-wrap gap-x-12 gap-y-6 py-12">
+            <NuxtLink class="arrow-link" to="/ai">How I work with AI across products</NuxtLink>
+            <NuxtLink class="arrow-link" to="/contact">Talk about this work</NuxtLink>
+          </div>
         </nav>
       </div>
     </div>

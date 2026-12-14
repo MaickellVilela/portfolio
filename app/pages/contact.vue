@@ -25,6 +25,7 @@ const channels = [
 <template>
   <div>
     <PageHead
+      theme="theme-forest"
       label="Contact"
       title="Tell me about the problem."
       deck="I am most useful when a product has many moving parts and someone has to make them agree. If that sounds like your situation, write to me."

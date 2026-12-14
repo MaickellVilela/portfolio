@@ -81,6 +81,7 @@ const kept = [
 <template>
   <div>
     <PageHead
+      theme="theme-navy"
       label="AI & Product"
       title="AI is not one skill. It shows up in three places."
       deck="In what a person can say to a product, in what the product can do, and in how the work of building it gets done. Each asks for different judgement."
@@ -91,7 +92,7 @@ const kept = [
         <li v-for="item in dimensions" :key="item.id" class="border-b border-rule md:border-b-0 md:not-last:border-r">
           <a :href="`#${item.id}`" class="grid gap-1 py-4 no-underline md:px-5 md:first:pl-0">
             <span class="font-mono text-micro text-muted">{{ item.number }}</span>
-            <span class="font-serif text-serif-s">{{ item.name }}</span>
+            <span class="font-display text-serif-s">{{ item.name }}</span>
           </a>
         </li>
       </ol>
@@ -122,7 +123,7 @@ const kept = [
               :key="principle.name"
               class="grid gap-x-6 gap-y-1 border-b border-rule py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
             >
-              <dt class="font-serif text-serif-s">{{ principle.name }}</dt>
+              <dt class="font-display text-serif-s">{{ principle.name }}</dt>
               <dd class="text-small text-ink-2">{{ principle.text }}</dd>
             </div>
           </dl>
@@ -152,7 +153,7 @@ const kept = [
             class="grid grid-cols-[2.5rem_minmax(0,1fr)] border-b border-rule py-4"
           >
             <span class="pt-1.5 font-mono text-micro text-muted">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="font-serif text-serif-s">{{ line }}</span>
+            <span class="font-display text-serif-s">{{ line }}</span>
           </li>
         </ol>
       </div>

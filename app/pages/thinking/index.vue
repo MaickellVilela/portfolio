@@ -19,6 +19,7 @@ const formatDate = (date: string) =>
 <template>
   <div>
     <PageHead
+      theme="theme-wine"
       label="Thinking"
       title="Notes from the work."
       deck="Things I have had to decide while building products, written down while they are still fresh."

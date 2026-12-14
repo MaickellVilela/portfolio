@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// Sticky chapter list for long case studies. The current chapter is marked by
-// weight and a bar, never by colour alone.
+// Chapter index for long case studies.
 const props = defineProps<{
   chapters: { id: string; number: string; title: string }[]
 }>()
@@ -27,17 +26,17 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <nav class="print:hidden" aria-label="Chapters">
-    <p class="label mb-3">Chapters</p>
-    <ol class="border-l border-rule">
-      <li v-for="chapter in chapters" :key="chapter.id">
+  <nav aria-label="Chapters">
+    <p class="label">Fourteen chapters</p>
+    <ol class="mt-6 grid grid-cols-1 gap-x-gutter border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
+      <li v-for="chapter in chapters" :key="chapter.id" class="border-b border-rule">
         <a
           :href="`#${chapter.id}`"
           :aria-current="current === chapter.id ? 'true' : undefined"
-          class="-ml-px grid grid-cols-[2rem_minmax(0,1fr)] gap-1 border-l-2 border-transparent py-1.5 pl-3.5 text-small leading-snug text-muted no-underline hover:text-ink aria-[current=true]:border-ink aria-[current=true]:font-semibold aria-[current=true]:text-ink"
+          class="grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-2 py-3.5 text-ink no-underline hover:text-accent aria-[current=true]:text-accent"
         >
-          <span class="pt-0.5 font-mono text-micro">{{ chapter.number }}</span>
-          <span>{{ chapter.title }}</span>
+          <span class="font-mono text-micro text-accent">{{ chapter.number }}</span>
+          <span class="font-display text-serif-s leading-tight font-semibold [font-stretch:88%]">{{ chapter.title }}</span>
         </a>
       </li>
     </ol>

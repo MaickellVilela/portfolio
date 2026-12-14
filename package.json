@@ -10,9 +10,10 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@nuxt/content": "^3.17.0",
     "nuxt": "^4.7.1",
     "vue": "^3.5.47",

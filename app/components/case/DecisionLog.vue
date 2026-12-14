@@ -23,7 +23,7 @@ const mobileLabel = 'font-mono text-micro uppercase tracking-[0.06em] text-muted
     </div>
     <div v-for="item in decisions" :key="item.decision" :class="[row, 'py-4.5']" role="row">
       <span class="font-mono text-micro uppercase tracking-[0.06em] text-muted lg:pt-1" role="cell">{{ item.date }}</span>
-      <span class="font-serif text-serif-s text-ink" role="cell">{{ item.decision }}</span>
+      <span class="font-display text-serif-s text-ink" role="cell">{{ item.decision }}</span>
       <span class="text-ink-2" role="cell"><span :class="mobileLabel">Instead of: </span>{{ item.instead }}</span>
       <span class="text-ink-2" role="cell"><span :class="mobileLabel">Why: </span>{{ item.reason }}</span>
     </div>

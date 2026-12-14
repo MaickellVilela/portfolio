@@ -28,12 +28,12 @@ watch(() => route.fullPath, () => { open.value = false })
 
 <template>
   <header
-    class="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-sm print:hidden"
+    class="theme-pine sticky top-0 z-50 border-b border-rule print:hidden"
     @keydown.esc="close"
   >
     <div class="wrap flex min-h-15 flex-wrap items-center justify-between gap-x-6">
       <NuxtLink
-        class="py-2 font-serif text-xl font-medium tracking-tight no-underline"
+        class="py-2 font-display text-[1.375rem] font-bold tracking-[-0.01em] no-underline [font-stretch:80%]"
         to="/"
         :aria-current="path === '/' ? 'page' : undefined"
       >
@@ -42,7 +42,7 @@ watch(() => route.fullPath, () => { open.value = false })
 
       <button
         ref="toggle"
-        class="inline-flex min-h-11 cursor-pointer items-center rounded-xs border border-ink px-3 text-small font-medium md:hidden"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-ink px-4 text-small font-medium md:hidden"
         type="button"
         :aria-expanded="open"
         aria-controls="site-nav"
@@ -62,7 +62,7 @@ watch(() => route.fullPath, () => { open.value = false })
             <NuxtLink
               :to="item.to"
               :aria-current="isCurrent(item.to) ? 'page' : undefined"
-              class="nav-link block whitespace-nowrap border-b border-rule py-3.5 text-lg text-ink-2 no-underline hover:text-ink md:inline-block md:border-transparent md:py-2.5 md:text-small md:font-[450] md:hover:border-ink"
+              class="nav-link block whitespace-nowrap border-b border-rule py-3.5 text-lg text-ink-2 no-underline hover:text-ink md:inline-block md:border-transparent md:py-2.5 md:font-mono md:text-micro md:tracking-label md:uppercase md:hover:border-ink"
             >
               {{ item.label }}
             </NuxtLink>
@@ -86,7 +86,6 @@ watch(() => route.fullPath, () => { open.value = false })
     box-shadow: none;
     padding-left: 0;
     border-bottom-color: var(--accent);
-    font-weight: 600;
   }
 }
 </style>

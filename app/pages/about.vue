@@ -37,6 +37,7 @@ const milestones = [
 <template>
   <div>
     <PageHead
+      theme="theme-leather"
       label="About"
       title="A designer who learned to build, and then had to lead a product."
     />

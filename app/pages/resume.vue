@@ -25,7 +25,7 @@ function print() {
 </script>
 
 <template>
-  <div class="wrap pt-[clamp(3rem,2rem+5vw,7rem)] print:pt-0">
+  <div class="theme-bone"><div class="wrap pt-[clamp(3rem,2rem+5vw,7rem)] pb-section print:pt-0 print:pb-0">
     <header class="grid grid-cols-1 gap-x-gutter gap-y-6 lg:grid-cols-12">
       <div class="lg:col-span-8">
         <p class="label print:hidden">Resume</p>
@@ -46,7 +46,7 @@ function print() {
     <section class="mt-12 grid grid-cols-1 gap-x-gutter gap-y-4 border-t border-ink pt-6 lg:grid-cols-12 print:mt-6" aria-labelledby="summary-title">
       <h2 id="summary-title" class="label lg:col-span-3">Summary</h2>
       <div class="lg:col-span-9">
-        <p class="max-w-176 font-serif text-lead text-ink print:text-[11pt]">
+        <p class="max-w-176 font-display text-lead text-ink print:text-[11pt]">
           Design and product leader with eighteen years across design, research, engineering and
           team leadership. Founder and product lead of NOW, a connected sports ecosystem designed
           across seven surfaces, built with AI agents under a written system of governance. Previously head
@@ -93,5 +93,5 @@ function print() {
       <h2 id="education-title" class="label lg:col-span-3">Education</h2>
       <p class="lg:col-span-9">{{ education.degree }}, {{ education.school }}, {{ education.year }}.</p>
     </section>
-  </div>
+  </div></div>
 </template>
