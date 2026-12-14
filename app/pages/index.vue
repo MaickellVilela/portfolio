@@ -206,11 +206,7 @@ const dimensions = [
       </div>
 
       <!-- Product strip -->
-      <div class="grid grid-cols-3 gap-px border-t border-rule bg-rule">
-        <div v-for="shot in shots" :key="shot.file" class="h-[clamp(11rem,8rem+22vw,27rem)] overflow-hidden bg-now-ink px-[8%] pt-[clamp(1rem,0.5rem+2vw,2.5rem)]">
-          <img class="mx-auto w-full max-w-72" :src="asset(shot.file)" width="720" height="1566" loading="lazy" decoding="async" :alt="shot.alt">
-        </div>
-      </div>
+      <CasePhoneStage class="border-t border-rule" cropped :shots="shots.map((shot) => ({ src: asset(shot.file), alt: shot.alt }))" />
     </section>
 
     <!-- 04 · What I lead: six capabilities, one system -->

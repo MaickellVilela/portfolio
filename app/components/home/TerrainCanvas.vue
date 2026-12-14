@@ -187,37 +187,46 @@ function drawRoute(time: number, now: number) {
   context.clearRect(0, 0, width, height)
   if (flat.value) drawFlat(context, time)
 
-  // The route crosses every ridge once, from the viewer to the summit.
+  // The route crosses every ridge once, from the viewer to the summit. It is
+  // sampled densely and eased between ridges, so it reads as one line.
   const origin = width < 640 ? 0.5 : 0.46
+  const SAMPLES = 220
   const route: [number, number][] = []
-  for (let layer = LAYERS - 1; layer >= 0; layer--) {
-    const along = 1 - layer / (LAYERS - 1)
+  for (let index = 0; index <= SAMPLES; index++) {
+    const along = index / SAMPLES
+    const layer = (1 - along) * (LAYERS - 1)
+    const near = Math.min(LAYERS - 1, Math.ceil(layer))
+    const far = Math.max(0, near - 1)
+    const between = near - layer
+    const eased = between * between * (3 - 2 * between)
     const x = width * (origin + (0.78 - origin) * Math.pow(along, 0.85) + 0.018 * Math.sin(along * 6))
-    route.push([x, ridge(layer, x, time) - 1])
+    const y = ridge(near, x, time) + (ridge(far, x, time) - ridge(near, x, time)) * eased
+    route.push([x, y - 1])
   }
 
   if (!started) started = now
   const progress = reduced ? 1 : Math.min(1, (now - started) / 2600)
-  const eased = 1 - Math.pow(1 - progress, 3)
-  const reach = eased * (route.length - 1)
+  const reach = (1 - Math.pow(1 - progress, 3)) * SAMPLES
+  const whole = Math.floor(reach)
 
   context.beginPath()
-  for (let index = 0; index <= Math.floor(reach); index++) {
-    const [x, y] = route[index]!
-    if (index === 0) context.moveTo(x, y)
-    else {
-      const [px, py] = route[index - 1]!
-      context.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2)
-    }
+  context.moveTo(route[0]![0], route[0]![1])
+  for (let index = 1; index <= whole; index++) context.lineTo(route[index]![0], route[index]![1])
+  if (whole < SAMPLES) {
+    // The tip moves by fractions of a sample, not sample by sample.
+    const [ax, ay] = route[whole]!
+    const [bx, by] = route[whole + 1]!
+    context.lineTo(ax + (bx - ax) * (reach - whole), ay + (by - ay) * (reach - whole))
   }
-  context.strokeStyle = '#ff7a2f'
-  context.lineWidth = 2.5
   context.lineJoin = 'round'
   context.lineCap = 'round'
-  context.shadowColor = 'rgba(255, 122, 47, 0.55)'
-  context.shadowBlur = 14
+  // A soft halo, then the line: two strokes cost far less than a blur.
+  context.strokeStyle = 'rgba(255, 122, 47, 0.16)'
+  context.lineWidth = 9
   context.stroke()
-  context.shadowBlur = 0
+  context.strokeStyle = '#ff7a2f'
+  context.lineWidth = 2.5
+  context.stroke()
 
   const [startX, startY] = route[0]!
   context.fillStyle = '#ff7a2f'

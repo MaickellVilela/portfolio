@@ -1,42 +1,103 @@
 <script setup lang="ts">
-// Three small diagrams, one per place AI shows up. Drawn as masses, not wires,
-// in the colours of whatever ground they sit on.
+// Three small diagrams, one per place AI shows up, in the site's terrain
+// language: a profile, a route over ridges, routes meeting at a pass. They
+// take their colours from whatever ground they sit on.
 defineProps<{ kind: 'interface' | 'capability' | 'workforce' }>()
+
+// Interface: the sentence becomes the session's own profile: a warm-up,
+// six hard efforts with easy recoveries, a cool-down.
+const profile = (() => {
+  const level = (x: number) => {
+    if (x < 44) return 0.26
+    if (x > 268) return 0.2
+    const t = ((x - 44) / (268 - 44)) * 6
+    return 0.2 + 0.72 * Math.pow(Math.sin(Math.PI * (t % 1)), 2)
+  }
+  const points: string[] = []
+  for (let x = 0; x <= 320; x += 2) {
+    // Ease the plateaus into the efforts.
+    const y = (level(x - 2) + level(x) * 2 + level(x + 2)) / 4
+    points.push(`${x} ${(130 - y * 66).toFixed(1)}`)
+  }
+  return points.join(' L ')
+})()
+
+// Capability: three ridges, each higher than the last, and the crest of each.
+const ridges = [0, 1, 2].map((index) => {
+  const cx = 104 + index * 62
+  const top = 78 - index * 20
+  return {
+    cx,
+    top,
+    mass: `M ${cx - 86} 116 C ${cx - 40} 116, ${cx - 30} ${top}, ${cx} ${top} C ${cx + 30} ${top}, ${cx + 40} 116, ${cx + 86} 116 Z`,
+    crest: `M ${cx - 86} 116 C ${cx - 40} 116, ${cx - 30} ${top}, ${cx} ${top} C ${cx + 30} ${top}, ${cx + 40} 116, ${cx + 86} 116`,
+  }
+})
+
+// Workforce: five routes leave one person, cross the ground apart, and meet
+// at a single pass before anything goes on.
+const lanes = [-2, -1, 0, 1, 2].map((lane, index) => ({
+  d: `M 22 66 C 70 66, 70 ${66 + lane * 24}, 120 ${66 + lane * 24} S 200 ${66 + lane * 9}, 246 66`,
+  // How far along each agent is.
+  at: [[176, 28], [128, 42], [196, 66], [150, 86], [108, 113]][index]!,
+  lead: lane === 0,
+}))
 </script>
 
 <template>
-  <svg v-if="kind === 'interface'" class="w-full" viewBox="0 0 320 132" role="img" aria-label="A spoken sentence on top turns into a row of structured blocks below.">
-    <rect x="0" y="0" width="230" height="40" rx="20" fill="var(--paper-2)" />
-    <text x="18" y="25" font-family="var(--font-mono)" font-size="11" fill="var(--ink)">“six times 400 m hard…”</text>
-    <path d="M40 46 v20" stroke="var(--color-lime)" stroke-width="5" />
-    <path d="M30 60 l10 12 l10 -12 z" fill="var(--color-lime)" />
-    <g>
-      <rect x="0" y="92" width="52" height="40" fill="var(--muted)" />
-      <rect v-for="n in 6" :key="n" :x="58 + (n - 1) * 34" y="80" width="18" height="52" fill="var(--color-lime)" />
-      <rect v-for="n in 5" :key="`r${n}`" :x="78 + (n - 1) * 34" y="112" width="12" height="20" fill="var(--muted)" />
-      <rect x="262" y="100" width="58" height="32" fill="var(--muted)" />
-    </g>
+  <svg v-if="kind === 'interface'" class="w-full" viewBox="0 0 320 132" role="img" aria-label="A spoken sentence on top becomes the profile of the session below: a warm-up, six hard efforts and a cool-down.">
+    <rect x="0" y="0" width="212" height="34" rx="17" fill="var(--paper-2)" />
+    <text x="16" y="21.5" font-family="var(--font-mono)" font-size="11" fill="var(--ink)">“six times 400 m hard…”</text>
+    <path d="M 30 38 V 106" fill="none" stroke="var(--color-signal)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0.5 5" />
+    <path :d="`M 0 132 L ${profile} L 320 132 Z`" fill="var(--color-lime)" fill-opacity="0.16" />
+    <path :d="`M ${profile}`" fill="none" stroke="var(--color-lime)" stroke-width="2" stroke-linejoin="round" />
+    <circle cx="30" cy="112.8" r="3.5" fill="var(--color-signal)" />
   </svg>
-  <svg v-else-if="kind === 'capability'" class="w-full" viewBox="0 0 320 132" role="img" aria-label="A model’s answer passes three gates, schema, parser and contract, before it is saved.">
-    <circle cx="26" cy="66" r="26" fill="var(--color-signal)" />
-    <text x="26" y="70" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="#160a03">MODEL</text>
-    <rect x="52" y="60" width="216" height="12" fill="var(--rule)" />
-    <g v-for="(gate, index) in ['SCHEMA', 'PARSER', 'CONTRACT']" :key="gate">
-      <rect :x="92 + index * 62" y="18" width="16" height="96" fill="var(--ink)" />
-      <text :x="100 + index * 62" y="130" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--muted)">{{ gate }}</text>
+
+  <svg v-else-if="kind === 'capability'" class="w-full" viewBox="0 0 320 132" role="img" aria-label="A model’s answer climbs over three ridges, schema, parser and contract, before it reaches the point where it is saved.">
+    <g v-for="ridge in ridges" :key="ridge.cx">
+      <path :d="ridge.mass" fill="var(--paper)" />
+      <path :d="ridge.mass" fill="var(--color-emerald)" fill-opacity="0.14" />
+      <path :d="ridge.crest" fill="none" stroke="var(--color-emerald)" stroke-width="1.5" />
     </g>
-    <rect x="276" y="44" width="44" height="44" fill="var(--color-emerald)" />
-    <path d="M287 66 l8 8 l14 -16" fill="none" stroke="#07140f" stroke-width="5" />
+    <path
+      d="M 18 110 C 60 110, 78 78, 104 78 S 150 58, 166 58 S 210 38, 228 38 S 268 24, 296 24"
+      fill="none"
+      stroke="var(--color-signal)"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <circle cx="18" cy="110" r="5" fill="var(--color-signal)" />
+    <circle v-for="ridge in ridges" :key="`w${ridge.cx}`" :cx="ridge.cx" :cy="ridge.top" r="3.5" fill="var(--paper)" stroke="var(--color-signal)" stroke-width="2" />
+    <circle cx="296" cy="24" r="11" fill="var(--color-emerald)" />
+    <path d="M 290.5 24 l 4 4 l 7 -8" fill="none" stroke="#07140f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="18" y="129" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--muted)">MODEL</text>
+    <text v-for="(gate, index) in ['SCHEMA', 'PARSER', 'CONTRACT']" :key="gate" :x="104 + index * 62" y="129" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--muted)">{{ gate }}</text>
   </svg>
-  <svg v-else-if="kind === 'workforce'" class="w-full" viewBox="0 0 320 132" role="img" aria-label="One person directs five parallel lanes of agents, and their work returns through one gate.">
-    <circle cx="20" cy="66" r="20" fill="var(--ink)" />
-    <g v-for="n in 5" :key="n">
-      <rect x="64" :y="6 + (n - 1) * 26" width="170" height="16" :fill="n === 3 ? 'var(--color-signal)' : 'var(--paper-2)'" />
-      <rect :x="64 + [120, 60, 150, 90, 30][n - 1]!" :y="6 + (n - 1) * 26" width="20" height="16" fill="var(--color-lime)" />
+
+  <svg v-else-if="kind === 'workforce'" class="w-full" viewBox="0 0 320 132" role="img" aria-label="One person sends five agents out on separate routes. All of them return through one pass, where the work is reviewed, before one route goes on to the same person.">
+    <!-- The ground: contour lines around the pass -->
+    <g fill="none" stroke="var(--ink)" stroke-opacity="0.16" stroke-width="1">
+      <ellipse cx="246" cy="66" rx="26" ry="20" />
+      <ellipse cx="246" cy="66" rx="52" ry="38" />
+      <ellipse cx="246" cy="66" rx="82" ry="58" />
+      <ellipse cx="246" cy="66" rx="116" ry="80" />
     </g>
-    <rect x="250" y="0" width="14" height="132" fill="var(--ink)" />
-    <circle cx="300" cy="66" r="20" fill="var(--ink)" />
-    <rect x="40" y="62" width="24" height="8" fill="var(--ink)" />
-    <rect x="264" y="62" width="16" height="8" fill="var(--ink)" />
+    <path
+      v-for="lane in lanes"
+      :key="lane.d"
+      :d="lane.d"
+      fill="none"
+      stroke-linecap="round"
+      :stroke="lane.lead ? 'var(--color-signal)' : 'var(--color-lime)'"
+      :stroke-width="lane.lead ? 2 : 1.5"
+      :stroke-dasharray="lane.lead ? undefined : '0.5 5'"
+    />
+    <circle v-for="lane in lanes" :key="`a${lane.d}`" :cx="lane.at[0]" :cy="lane.at[1]" r="3.5" fill="var(--color-lime)" />
+    <path d="M 246 66 H 298" fill="none" stroke="var(--color-signal)" stroke-width="2" />
+    <circle cx="246" cy="66" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" />
+    <circle cx="22" cy="66" r="9" fill="var(--ink)" />
+    <circle cx="302" cy="66" r="9" fill="var(--ink)" />
+    <text x="246" y="92" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--muted)">REVIEW</text>
   </svg>
 </template>

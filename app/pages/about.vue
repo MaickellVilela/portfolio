@@ -29,8 +29,8 @@ const milestones = [
   { year: '2020', text: 'Senior product designer at Wing Solutions.' },
   { year: '2021', text: 'Senior UX designer for Kitchen United, through Zaga Labs.' },
   { year: '2023', text: 'Product design and frontend for clients in finance, law and government.' },
-  { year: '2024', text: 'Conversational AI products at Zaga Labs. Design system and operational software at Halliburton.' },
-  { year: '2026', text: 'Founds NOW and leads it as a product.' },
+  { year: '2024', text: 'Founds NOW and leads it as a product. Conversational AI products at Zaga Labs. Design system and operational software at Halliburton.' },
+  { year: '2026', text: 'NOW reaches the App Store, Garmin Connect IQ and the web.' },
 ]
 </script>
 
@@ -63,7 +63,7 @@ const milestones = [
               planned to.
             </p>
             <p>
-              In 2026 I founded NOW, a product that carries a training session from whoever wrote
+              In 2024 I founded NOW, a product that carries a training session from whoever wrote
               it to the watch that runs it. There, strategy, design, engineering,
               brand, quality and operations are all my responsibility at once, and it is
               built with a team made of AI agents. That experience is why this site talks about

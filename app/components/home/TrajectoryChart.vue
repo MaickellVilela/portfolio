@@ -1,32 +1,49 @@
 <script setup lang="ts">
-// Eighteen years on one scale. Each discipline is a ridge that rises in the
-// years it was practised, taken from the roles listed on the resume. The
-// height only says "practised then"; it measures nothing else.
+// Eighteen years on one scale. Each discipline is a ridge: high in the years
+// it was the job, lower where it stayed part of the work.
 const FROM = 2008
 const TO = 2027 // right edge: the end of 2026
 
-const tracks = [
-  { name: 'Graphic and web design, photography', colour: '#c79a68', spans: [{ from: 2008, to: 2017, label: '2008 to 2016' }] },
-  { name: 'Product design and research', colour: 'var(--color-emerald)', spans: [{ from: 2016, to: 2027, label: '2016 to today' }] },
+// [year, level]. Levels are the owner's own account of how present each
+// discipline was, not a measurement: high where it was the job, low where it
+// stayed part of the work.
+const tracks: { name: string; colour: string; summary: string; points: [number, number][] }[] = [
+  {
+    name: 'Graphic and web design, photography',
+    colour: '#c79a68',
+    summary: 'The main work from 2008 to 2016, and never dropped since.',
+    points: [[2008, 0.9], [2016, 0.9], [2017.6, 0.36], [2022, 0.28], [2027, 0.32]],
+  },
+  {
+    name: 'Product design and research',
+    colour: 'var(--color-emerald)',
+    summary: 'Present from the start, the main work from 2016 to today.',
+    points: [[2008, 0.14], [2012, 0.22], [2015.4, 0.32], [2016.6, 0.92], [2027, 0.92]],
+  },
   {
     name: 'Design leadership',
     colour: 'var(--color-violet)',
-    spans: [
-      { from: 2016, to: 2018.6, label: '2016 to 2018, coordinating a design team' },
-      { from: 2019, to: 2021, label: '2019 to 2020, head of design' },
-    ],
+    summary: 'Coordinating a design team from 2016 to 2018, head of design in 2019 and 2020, and part of the work since.',
+    points: [[2008, 0.04], [2015.4, 0.1], [2016.4, 0.86], [2018.3, 0.86], [2018.8, 0.5], [2019.3, 0.92], [2020.8, 0.92], [2021.6, 0.36], [2023.6, 0.36], [2024.6, 0.58], [2027, 0.6]],
   },
-  { name: 'Frontend engineering', colour: 'var(--color-jade)', spans: [{ from: 2018, to: 2027, label: '2018 to today' }] },
+  {
+    name: 'Frontend engineering',
+    colour: 'var(--color-jade)',
+    summary: 'Always part of the day. The main work from 2018; now largely delegated to AI agents and reviewed by hand.',
+    points: [[2008, 0.3], [2014, 0.36], [2017.5, 0.42], [2018.4, 0.92], [2025, 0.92], [2026.2, 0.72], [2027, 0.72]],
+  },
   {
     name: 'AI products',
     colour: 'var(--color-lime)',
-    spans: [
-      { from: 2018, to: 2019, label: '2018, a chatbot to validate features' },
-      { from: 2024, to: 2025, label: '2024, a conversational interface' },
-      { from: 2026, to: 2027, label: '2026, NOW' },
-    ],
+    summary: 'A chatbot to validate features in 2018, steady work since ChatGPT launched in late 2022, a conversational interface in 2024, NOW today.',
+    points: [[2008, 0], [2017.5, 0], [2018.3, 0.7], [2019.1, 0.1], [2022.7, 0.1], [2023.3, 0.46], [2023.9, 0.5], [2024.5, 0.84], [2025.3, 0.66], [2026.2, 0.96], [2027, 0.96]],
   },
-  { name: 'Founder and product lead', colour: 'var(--color-signal)', spans: [{ from: 2026, to: 2027, label: '2026 to today' }] },
+  {
+    name: 'Founder and product lead',
+    colour: 'var(--color-signal)',
+    summary: 'From 2024 to today.',
+    points: [[2008, 0], [2023.6, 0], [2024.3, 0.78], [2025.8, 0.84], [2026.3, 1], [2027, 1]],
+  },
 ]
 
 const ticks = [2008, 2012, 2016, 2020, 2024]
@@ -36,27 +53,23 @@ const smooth = (t: number) => {
   const x = Math.min(1, Math.max(0, t))
   return x * x * (3 - 2 * x)
 }
-const SLOPE = 1.1 // years a ridge takes to rise or fall
-
 // The ridge line of one track across the whole scale, in a 0–1000 by 0–100 box.
-function ridge(spans: { from: number; to: number }[]) {
+function ridge(points: [number, number][]) {
   const line: string[] = []
   for (let step = 0; step <= 380; step++) {
     const year = FROM + (step / 380) * (TO - FROM)
-    let level = 0
-    for (const span of spans) {
-      const rise = smooth((year - span.from + SLOPE / 2) / SLOPE)
-      // A span that reaches the right edge is still going: it does not fall.
-      const fall = span.to >= TO ? 1 : 1 - smooth((year - span.to + SLOPE / 2) / SLOPE)
-      level = Math.max(level, rise * fall)
-    }
+    let next = points.findIndex(([at]) => at >= year)
+    if (next === -1) next = points.length - 1
+    const [toYear, toLevel] = points[next]!
+    const [fromYear, fromLevel] = points[Math.max(0, next - 1)]!
+    const level = fromLevel + (toLevel - fromLevel) * smooth(toYear === fromYear ? 1 : (year - fromYear) / (toYear - fromYear))
     line.push(`${((step / 380) * 1000).toFixed(1)} ${(96 - level * 84).toFixed(1)}`)
   }
   return line.join(' L ')
 }
 
 const ridges = tracks.map((track) => {
-  const line = ridge(track.spans)
+  const line = ridge(track.points)
   return { ...track, crest: `M ${line}`, mass: `M 0 100 L ${line} L 1000 100 Z` }
 })
 </script>
@@ -89,12 +102,12 @@ const ridges = tracks.map((track) => {
             <path :d="track.mass" :fill="track.colour" fill-opacity="0.2" />
             <path :d="track.crest" fill="none" :stroke="track.colour" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
           </svg>
-          <span v-for="item in track.spans" :key="item.from" class="sr-only">{{ item.label }}</span>
+          <span class="sr-only">{{ track.summary }}</span>
         </li>
       </ol>
     </div>
     <figcaption id="trajectory-caption" class="mt-5 text-small text-muted">
-      2008 to 2026. Each new discipline was added to the others, not swapped for them.
+      2008 to 2026. Each new discipline was added to the others, not swapped for them. Heights are my own account of where the work went, not a measurement.
     </figcaption>
   </figure>
 </template>

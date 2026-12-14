@@ -25,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: 'Building a connected sports ecosystem',
     deck: 'How I founded and lead a product that carries a training session from whoever wrote it to the watch that runs it, designed across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.',
     role: 'Founder and product lead',
-    period: '2026 to present',
+    period: '2024 to present',
     themes: ['Product strategy', 'Ecosystem design', 'AI-native product', 'AI-enabled operations'],
     published: true,
   },
@@ -42,7 +42,7 @@ export interface Experience {
 // Titles are the historical ones. Do not restate them as product-leadership roles.
 export const experience: Experience[] = [
   {
-    period: '2026 to present',
+    period: '2024 to present',
     organisation: 'NOW',
     title: 'Founder and product lead',
     summary:

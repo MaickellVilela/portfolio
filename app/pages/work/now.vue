@@ -491,14 +491,16 @@ usePageSeo({
           <CaseFigure
             number="4"
             caption="One object, three views. The same six-by-400-metre session on the home screen, as a workout and in the editor."
-            note="iPhone app, App Store screenshots, sample data."
+            note="iPhone app, App Store screenshots, sample data. The device frames and lighting are staged; the screens are unaltered."
            
           >
-            <div class="grid grid-cols-3 items-center justify-items-center gap-[clamp(0.75rem,0.5rem+1.5vw,2rem)] bg-now-ink p-[clamp(1.25rem,1rem+2vw,3rem)] *:rounded-[clamp(0.5rem,2.4vw,1.75rem)] *:border *:border-now-graphite">
-              <img :src="asset('iphone-01-home.webp')" width="720" height="1566" loading="lazy" alt="NOW home screen on iPhone. Today’s session appears as a card with a step chart, above a field that reads ‘Describe a workout or a plan’.">
-              <img :src="asset('iphone-03-workout.webp')" width="720" height="1566" loading="lazy" alt="Workout page for ‘6 × 400 m Intervals’. A coloured bar shows warm-up, six fast and easy repeats, and cool-down, with the pace target for the fast part and a button to send it to the watch.">
-              <img :src="asset('iphone-04-editor.webp')" width="720" height="1566" loading="lazy" alt="The step editor for the same workout, with an interval block, a pace range and controls to add a step or an interval.">
-            </div>
+            <CasePhoneStage
+              :shots="[
+                { src: asset('iphone-01-home.webp'), alt: 'NOW home screen on iPhone. Today’s session appears as a card with a step chart, above a field that reads ‘Describe a workout or a plan’.' },
+                { src: asset('iphone-03-workout.webp'), alt: 'Workout page for ‘6 × 400 m Intervals’. A coloured bar shows warm-up, six fast and easy repeats, and cool-down, with the pace target for the fast part and a button to send it to the watch.' },
+                { src: asset('iphone-04-editor.webp'), alt: 'The step editor for the same workout, with an interval block, a pace range and controls to add a step or an interval.' },
+              ]"
+            />
           </CaseFigure>
 
           <CaseFigure
@@ -506,10 +508,10 @@ usePageSeo({
             caption="On the wrist NOW shows what is next and hands over. The maker’s own player runs the session."
             note="Apple Watch: App Store screenshot. Garmin: Connect IQ simulator capture from the store submission, with sample data in Portuguese."
           >
-            <div class="grid grid-cols-2 items-center justify-items-center gap-[clamp(0.75rem,0.5rem+1.5vw,2rem)] bg-now-ink p-[clamp(1.25rem,1rem+2vw,3rem)]">
-              <img class="max-w-[min(100%,13rem)] rounded-[18%]" :src="asset('watch-workouts.webp')" width="416" height="496" loading="lazy" alt="NOW on Apple Watch, listing today’s interval session and a strength session.">
-              <img class="max-w-[min(100%,13rem)] rounded-full" :src="asset('garmin-list-today.webp')" width="454" height="454" loading="lazy" alt="NOW on a round Garmin watch, showing today’s easy run as the first of six items.">
-            </div>
+            <CaseWatchStage
+              :apple="{ src: asset('watch-workouts.webp'), alt: 'NOW on Apple Watch, listing today’s interval session and a strength session.' }"
+              :garmin="{ src: asset('garmin-list-today.webp'), alt: 'NOW on a round Garmin watch, showing today’s easy run as the first of six items.' }"
+            />
           </CaseFigure>
         </CaseChapter>
 
