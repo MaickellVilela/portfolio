@@ -1,0 +1,82 @@
+<script setup lang="ts">
+import { navigation, site } from '~/data/site'
+
+const route = useRoute()
+const open = ref(false)
+const { hasPublished } = await useThinking()
+
+// Thinking joins the navigation once there is something to read.
+const items = computed(() =>
+  hasPublished.value
+    ? [...navigation.slice(0, 2), { label: 'Thinking', to: '/thinking' }, ...navigation.slice(2)]
+    : navigation,
+)
+
+const isCurrent = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
+
+watch(() => route.fullPath, () => { open.value = false })
+</script>
+
+<template>
+  <header
+    class="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-sm print:hidden"
+    @keydown.esc="open = false"
+  >
+    <div class="wrap flex min-h-15 flex-wrap items-center justify-between gap-x-6">
+      <NuxtLink
+        class="py-2 font-serif text-xl font-medium tracking-tight no-underline"
+        to="/"
+        :aria-current="route.path === '/' ? 'page' : undefined"
+      >
+        {{ site.name }}
+      </NuxtLink>
+
+      <button
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-xs border border-ink px-3 text-small font-medium md:hidden"
+        type="button"
+        :aria-expanded="open"
+        aria-controls="site-nav"
+        @click="open = !open"
+      >
+        {{ open ? 'Close' : 'Menu' }}
+      </button>
+
+      <nav
+        id="site-nav"
+        class="basis-full pb-4 md:block md:basis-auto md:pb-0"
+        :class="open ? 'block' : 'hidden'"
+        aria-label="Primary"
+      >
+        <ul class="flex flex-col border-t border-rule md:flex-row md:gap-[clamp(1rem,2.4vw,2.25rem)] md:border-0">
+          <li v-for="item in items" :key="item.to">
+            <NuxtLink
+              :to="item.to"
+              :aria-current="isCurrent(item.to) ? 'page' : undefined"
+              class="nav-link block whitespace-nowrap border-b border-rule py-3.5 text-lg text-ink-2 no-underline hover:text-ink md:inline-block md:border-transparent md:py-2.5 md:text-small md:font-[450] md:hover:border-ink"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+</template>
+
+<style scoped>
+/* The current page is marked by a bar as well as by colour. */
+.nav-link[aria-current='page'] {
+  color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .nav-link[aria-current='page'] {
+    box-shadow: none;
+    padding-left: 0;
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+}
+</style>

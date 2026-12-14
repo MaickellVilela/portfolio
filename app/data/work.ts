@@ -1,0 +1,176 @@
+// Case studies and career history.
+//
+// To add a case study:
+//   1. Add an entry to `caseStudies` with `published: true`.
+//   2. Create app/pages/work/<slug>.vue from the chapter components in
+//      app/components/case (see work/now.vue).
+//   3. Put its images in public/work/<slug>/.
+// An entry without `published: true` is never linked or listed as a case study.
+
+export interface CaseStudy {
+  slug: string
+  title: string
+  subtitle: string
+  deck: string
+  role: string
+  period: string
+  themes: string[]
+  published: boolean
+}
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'now',
+    title: 'NOW',
+    subtitle: 'Building a connected sports ecosystem',
+    deck: 'How I founded and lead a product that carries a training session from whoever wrote it to the watch that runs it, across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.',
+    role: 'Founder and product lead',
+    period: '2026 to present',
+    themes: ['Product strategy', 'Ecosystem design', 'AI-native product', 'AI-enabled operations'],
+    published: true,
+  },
+]
+
+export interface Experience {
+  period: string
+  organisation: string
+  title: string
+  summary: string
+  points?: string[]
+}
+
+// Titles are the historical ones. Do not restate them as product-leadership roles.
+export const experience: Experience[] = [
+  {
+    period: '2026 to present',
+    organisation: 'NOW',
+    title: 'Founder and product lead',
+    summary:
+      'A connected sports ecosystem: athlete apps on web, iPhone, Android, Apple Watch and Garmin, a workspace for trainers, and a bridge for AI assistants.',
+    points: [
+      'Set the product vision, strategy and scope, and recorded the decisions and their reversals.',
+      'Designed the experience, the brand and the design system across seven surfaces.',
+      'Organised development around AI coding agents with written limits of autonomy.',
+      'Set up a stabilization programme covering parity, reliability, security, readiness and operations.',
+    ],
+  },
+  {
+    period: '2025 to present',
+    organisation: 'insightsoftware',
+    title: 'Product design and frontend engineering',
+    summary: 'Enterprise analytics and reporting products, including the Logi Symphony embedded analytics platform.',
+  },
+  {
+    period: '2025 to 2026',
+    organisation: 'World Energy',
+    title: 'Product design and frontend engineering (contract)',
+    summary: 'Brand, website and application interface work for InsetIQ.',
+  },
+  {
+    period: '2024 to 2025',
+    organisation: 'Halliburton',
+    title: 'Product Designer / Frontend Developer',
+    summary: 'Software for oil and gas operations.',
+    points: [
+      'Built a design system to establish a shared design practice across teams.',
+      'Designed and prototyped an alarm system for extraction data such as temperature, pressure, flow rate and microseismic events, including how alerts are configured and presented.',
+      'Refactored a legacy interface progressively, without interrupting new features or production.',
+    ],
+  },
+  {
+    period: '2024',
+    organisation: 'Zaga Labs',
+    title: 'Product Designer / Frontend Developer',
+    summary: 'AI products in health and training.',
+    points: [
+      'Created a conversational interface for a stress-management platform: brand, research, wireframes and high-fidelity prototypes for mobile and desktop, then the frontend.',
+      'Designed the concept for an emergency-medicine training tool built around AI-generated point-of-view video and an AI instructor.',
+    ],
+  },
+  {
+    period: 'From 2023',
+    organisation: 'Thinklogic',
+    title: 'Product Designer / Frontend Developer',
+    summary:
+      'Websites and applications for clients including Gates Ventures, JND Legal Administration and the State of California.',
+    points: ['Built a full website from scratch on Nuxt 3, TypeScript and a headless CMS.'],
+  },
+  {
+    period: 'From 2023',
+    organisation: 'Banc of California',
+    title: 'Product Designer / Frontend Developer',
+    summary: 'Turned complex business requirements into user stories, high-fidelity designs and system documentation, working closely with backend engineers.',
+  },
+  {
+    period: '2021 to 2023',
+    organisation: 'Kitchen United, through Zaga Labs',
+    title: 'Senior UX Designer',
+    summary: 'A SaaS product for food delivery operations.',
+    points: [
+      'Shaped the product through user research and analysis of customer needs.',
+      'Established design processes in line with company strategy and budget.',
+      'Redesigned the interface to ADA accessibility standards.',
+    ],
+  },
+  {
+    period: '2020 to 2021',
+    organisation: 'Wing Solutions',
+    title: 'Senior Product Designer',
+    summary: 'Digital products and services for clients including the telecom operators TIM and Oi.',
+    points: [
+      'Raised an e-commerce site from 15 to an average of 98 points on Google Lighthouse.',
+      'Created more than five design systems from scratch for different companies.',
+      'Set up training and mentoring to build the company’s design team.',
+    ],
+  },
+  {
+    period: '2019 to 2020',
+    organisation: 'Magrathea Labs',
+    title: 'Head of Design',
+    summary: 'Built the design function of a software studio.',
+    points: [
+      'Grew the design team from nothing and led it across simultaneous projects.',
+      'Led research, interface design and usability testing on large projects, including for Unimed and RD Station.',
+      'Mentored engineering and design students at hackathons held at the Ágora Tech Park innovation hub.',
+    ],
+  },
+  {
+    period: '2018 to 2019',
+    organisation: 'Beiramar Real Estate',
+    title: 'Product Designer / Frontend Developer',
+    summary: 'Designed and built a real-estate product in Vue.js that came into use nationwide.',
+    points: [
+      'Introduced an agile workflow that delivered the product in a couple of months.',
+      'Built design-system theming from a remote configuration file, so each client could be set up without a new deployment.',
+    ],
+  },
+  {
+    period: '2018',
+    organisation: 'SoftExpert',
+    title: 'UX Design Researcher',
+    summary: 'User research for more than four enterprise products.',
+    points: [
+      'Ran design sprints to unblock delayed projects.',
+      'Prototyped and built a chatbot to validate new product features quickly.',
+    ],
+  },
+  {
+    period: '2016 to 2018',
+    organisation: 'Before IT',
+    title: 'UX Designer',
+    summary: 'Coordinated the design team and designed digital products and admin systems.',
+    points: ['Built more than four design systems for telecom operators including Vivo, Claro and TIM.'],
+  },
+  {
+    period: '2008 to 2016',
+    organisation: 'Earlier work',
+    title: 'Graphic designer, web designer, photographer, iOS developer, UI/UX designer',
+    summary: 'The years in which the design and engineering foundations were laid.',
+  },
+]
+
+export const education = {
+  degree: 'Bachelor of Software Engineering',
+  school: 'Unicesumar University, Brazil',
+  year: '2017',
+}

@@ -1,12 +1,25 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import tailwindcss from '@tailwindcss/vite'
+
 // Static site, published to GitHub Pages under /portfolio/.
 // NUXT_APP_BASE_URL overrides the base path (use "/" for a custom domain).
 const SITE_URL = process.env.NUXT_PUBLIC_SITE_URL || 'https://maickellvilela.github.io'
 const BASE_URL = process.env.NUXT_APP_BASE_URL || '/portfolio/'
 
+// The Thinking section is built only when at least one article is published
+// (a file in content/thinking without `draft: true`).
+const thinkingDir = new URL('./content/thinking', import.meta.url).pathname
+const hasPublishedArticles =
+  existsSync(thinkingDir) &&
+  readdirSync(thinkingDir)
+    .filter((file) => file.endsWith('.md'))
+    .some((file) => !/^draft:\s*true\s*$/m.test(readFileSync(`${thinkingDir}/${file}`, 'utf8')))
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   modules: ['@nuxt/content'],
   css: ['~/assets/css/main.css'],
+  vite: { plugins: [tailwindcss()] },
   app: {
     baseURL: BASE_URL,
     head: {
@@ -15,6 +28,12 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#f4f1ea' },
         { name: 'format-detection', content: 'telephone=no' },
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: `${BASE_URL}favicon.svg` },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${BASE_URL}favicon-32x32.png` },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: `${BASE_URL}apple-touch-icon.png` },
+        { rel: 'manifest', href: `${BASE_URL}site.webmanifest` },
       ],
     },
   },
@@ -25,7 +44,12 @@ export default defineNuxtConfig({
     experimental: { sqliteConnector: 'native' },
   },
   nitro: {
-    prerender: { crawlLinks: true, failOnError: true, routes: ['/'] },
+    prerender: {
+      crawlLinks: true,
+      failOnError: true,
+      routes: ['/'],
+      ignore: hasPublishedArticles ? [] : ['/thinking'],
+    },
   },
   devtools: { enabled: false },
   telemetry: false,

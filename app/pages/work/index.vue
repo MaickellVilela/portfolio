@@ -1,0 +1,77 @@
+<script setup lang="ts">
+import { caseStudies, experience } from '~/data/work'
+
+const published = caseStudies.filter((item) => item.published)
+const asset = (slug: string, file: string) => `${useRuntimeConfig().app.baseURL}work/${slug}/${file}`
+
+usePageSeo({
+  title: 'Selected work',
+  description:
+    'Case studies and career history of Maickell Vilela: NOW, a connected sports ecosystem, and eighteen years across product design, research, engineering and design leadership.',
+  path: '/work',
+})
+</script>
+
+<template>
+  <div>
+    <PageHead
+      label="Selected work"
+      title="One case in depth, and the history behind it."
+      deck="I would rather show one product thoroughly than ten in thumbnails. NOW is the first full case study. Others will follow as their material is cleared for publication."
+    />
+
+    <section class="wrap" aria-labelledby="cases-title">
+      <h2 id="cases-title" class="label border-t border-ink pt-4">Case studies</h2>
+      <article
+        v-for="(item, i) in published"
+        :key="item.slug"
+        class="grid grid-cols-1 gap-x-gutter gap-y-8 border-b border-rule py-10 lg:grid-cols-12"
+      >
+        <div class="lg:col-span-5">
+          <p class="font-mono text-micro text-muted">{{ String(i + 1).padStart(2, '0') }}</p>
+          <h3 class="h2 mt-3">
+            <NuxtLink class="no-underline hover:underline hover:decoration-2" :to="`/work/${item.slug}`">
+              {{ item.title }}: {{ item.subtitle.toLowerCase() }}
+            </NuxtLink>
+          </h3>
+          <p class="mt-5 max-w-136 text-ink-2">{{ item.deck }}</p>
+          <dl class="meta mt-7 mb-8">
+            <div><dt>Role</dt><dd>{{ item.role }}</dd></div>
+            <div><dt>Period</dt><dd>{{ item.period }}</dd></div>
+            <div><dt>Themes</dt><dd>{{ item.themes.join(' · ') }}</dd></div>
+          </dl>
+          <NuxtLink class="arrow-link" :to="`/work/${item.slug}`">Read the case study</NuxtLink>
+        </div>
+        <NuxtLink class="block self-center lg:col-span-7" :to="`/work/${item.slug}`" tabindex="-1" aria-hidden="true">
+          <img class="w-full" :src="asset(item.slug, 'now-share.webp')" width="1200" height="630" alt="">
+        </NuxtLink>
+      </article>
+    </section>
+
+    <section class="wrap py-section" aria-labelledby="history-title">
+      <div class="grid grid-cols-1 gap-x-gutter gap-y-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="label">History</p>
+          <h2 id="history-title" class="h2 mt-4 max-w-[14ch]">Where the experience comes from.</h2>
+          <p class="small mt-5 max-w-88">
+            Titles are the ones I held at the time. The full detail is on the
+            <NuxtLink to="/resume">resume</NuxtLink>.
+          </p>
+        </div>
+        <ol class="border-t border-ink lg:col-span-8">
+          <li
+            v-for="job in experience"
+            :key="job.organisation + job.period"
+            class="grid gap-x-6 gap-y-1 border-b border-rule py-4 md:grid-cols-[9rem_minmax(0,1fr)]"
+          >
+            <span class="pt-1 font-mono text-micro uppercase tracking-[0.06em] text-muted">{{ job.period }}</span>
+            <div>
+              <h3 class="font-serif text-serif-s">{{ job.organisation }}</h3>
+              <p class="text-small text-ink-2">{{ job.title }}</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</template>

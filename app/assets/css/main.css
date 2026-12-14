@@ -1,1 +1,390 @@
-body{margin:0}
+@import 'tailwindcss';
+
+/* Self-hosted variable fonts (subsets are selected by unicode-range). */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+
+/* ---------------------------------------------------------------
+   Design tokens
+   One paper, one ink, one accent. Colour carries state, not mood.
+   Colours point at runtime variables so a section can switch ground
+   (.theme-dark, .theme-now) and every utility follows.
+---------------------------------------------------------------- */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-focus: var(--focus);
+}
+
+@theme {
+  /* NOW's own grounds, used only inside its case study. */
+  --color-now-ink: #0b0b0c;
+  --color-now-graphite: #2a2a2d;
+
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Geist Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Fluid scale, 360px to 1440px. */
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-body--line-height: 1.6;
+  --text-serif-s: 1.1875rem;
+  --text-serif-s--line-height: 1.3;
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-lead--line-height: 1.42;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-h3--line-height: 1.18;
+  --text-h2: clamp(1.875rem, 1.4rem + 2.2vw, 3.25rem);
+  --text-h2--line-height: 1.08;
+  --text-h1: clamp(2.5rem, 1.5rem + 4.6vw, 5.5rem);
+  --text-h1--line-height: 1.02;
+
+  --spacing-gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --spacing-section: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --spacing-section-tight: clamp(2.75rem, 2rem + 4vw, 5.5rem);
+  --spacing-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+
+  --container-page: 82rem;
+  --container-measure: 40rem;
+
+  --tracking-label: 0.08em;
+}
+
+:root {
+  --paper: #f4f1ea;
+  --paper-2: #ebe7dd;
+  --ink: #17160f;
+  --ink-2: #3b392f;
+  --muted: #625e52;
+  --rule: #d6d0c1;
+  --accent: #a8321a;
+  --accent-ink: #8a2713;
+  --focus: #1b4fd8;
+}
+
+.theme-dark,
+.theme-now {
+  --paper: #121311;
+  --paper-2: #1b1c19;
+  --ink: #f1eee6;
+  --ink-2: #d5d1c6;
+  --muted: #a39f93;
+  --rule: #3a3b36;
+  --accent: #f0a48f;
+  --accent-ink: #f6c2b3;
+  --focus: #9db8ff;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* NOW's Ink ground and neutral greys, from its brand manual. */
+.theme-now {
+  --paper: #0b0b0c;
+  --paper-2: #1c1c1e;
+  --ink: #f4f4f5;
+  --ink-2: #d4d4d8;
+  --muted: #a1a1aa;
+  --rule: #3f3f46;
+  --accent: #f4f4f5;
+  --accent-ink: #ffffff;
+}
+
+/* ---------------------------------------------------------------
+   Base
+---------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+  }
+
+  a:hover {
+    color: var(--accent-ink);
+    text-decoration-color: currentColor;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------
+   Type roles and the few patterns that repeat on every page.
+   Everything else is written with utilities in the templates.
+---------------------------------------------------------------- */
+@layer components {
+  .display {
+    font-family: var(--font-serif);
+    font-size: var(--text-h1);
+    font-weight: 380;
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    font-variation-settings: 'opsz' 72;
+    text-wrap: balance;
+  }
+
+  .h2 {
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.016em;
+    font-variation-settings: 'opsz' 60;
+    text-wrap: balance;
+  }
+
+  .h3 {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 450;
+    line-height: 1.18;
+    letter-spacing: -0.008em;
+    font-variation-settings: 'opsz' 32;
+    text-wrap: balance;
+  }
+
+  .lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-lead);
+    line-height: 1.42;
+    font-variation-settings: 'opsz' 24;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .small {
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .prose {
+    max-width: var(--container-measure);
+  }
+
+  .prose > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose p,
+  .prose li {
+    text-wrap: pretty;
+  }
+
+  .prose strong {
+    font-weight: 600;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.1em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: 0.45em;
+  }
+
+  .prose li::marker {
+    color: var(--muted);
+  }
+
+  .prose h2 {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    line-height: 1.18;
+    font-weight: 450;
+    margin-top: 2em;
+  }
+
+  .prose blockquote {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--accent);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-lead);
+    line-height: 1.4;
+  }
+
+  .arrow-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-block: 0.3em 0.2em;
+  }
+
+  .arrow-link::after {
+    content: '→';
+    transition: transform 0.2s ease;
+  }
+
+  .arrow-link:hover::after {
+    transform: translateX(0.2em);
+  }
+
+  .arrow-link[data-external]::after {
+    content: '↗';
+  }
+
+  .arrow-link[data-external]:hover::after {
+    transform: translate(0.12em, -0.12em);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 2.75rem;
+    padding: 0.7em 1.25em;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 500;
+    font-size: var(--text-small);
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .button:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  /* Definition rows: label on the left, value on the right. */
+  .meta {
+    border-top: 1px solid var(--rule);
+  }
+
+  .meta > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .meta dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 0.15em;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--spacing-gutter);
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 0.9rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+    color: var(--paper);
+  }
+}
+
+@media print {
+  :root {
+    --paper: #fff;
+    --paper-2: #fff;
+    --ink: #000;
+    --ink-2: #111;
+    --muted: #333;
+    --rule: #bbb;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

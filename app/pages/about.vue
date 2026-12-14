@@ -1,0 +1,132 @@
+<script setup lang="ts">
+import { education, experience } from '~/data/work'
+
+const portrait = `${useRuntimeConfig().app.baseURL}images/maickell-vilela.webp`
+
+usePageSeo({
+  title: 'About',
+  description:
+    'Maickell Vilela started in design in 2008, took a degree in software engineering, led a design team and founded NOW. A short account of the path and of how he works.',
+  path: '/about',
+  type: 'profile',
+})
+
+// How the work is done. Each line is a rule in use on NOW, not an aspiration.
+const practice = [
+  { name: 'Goal, method, measure.', text: 'Every piece of work states all three before it starts.' },
+  { name: 'Decisions in writing.', text: 'What was decided, what was turned down, why, and when it was reversed.' },
+  { name: 'Status with a label.', text: 'Built, tested, released and measured are four different things.' },
+  { name: 'Close to the material.', text: 'I prototype, read the code and test on the device. Feasibility is something I check, not something I am told.' },
+  { name: 'The system before the screen.', text: 'What a thing is, who owns it and who may change it come before how it looks.' },
+]
+
+const milestones = [
+  { year: '2008', text: 'Starts working in graphic and web design.' },
+  { year: '2016', text: 'UX designer at Before IT, coordinating the design team and building design systems for telecom operators.' },
+  { year: '2017', text: 'Graduates in software engineering.' },
+  { year: '2018', text: 'UX research at SoftExpert, then product design and frontend at Beiramar Real Estate.' },
+  { year: '2019', text: 'Head of Design at Magrathea Labs. Builds the design team from nothing.' },
+  { year: '2020', text: 'Senior product designer at Wing Solutions, then senior UX designer for Kitchen United.' },
+  { year: '2023', text: 'Product design and frontend for clients in finance, law and government.' },
+  { year: '2024', text: 'Conversational AI products at Zaga Labs. Design system and operational software at Halliburton.' },
+  { year: '2026', text: 'Founds NOW and leads it as a product.' },
+]
+</script>
+
+<template>
+  <div>
+    <PageHead
+      label="About"
+      title="A designer who became an engineer, and then had to lead a product."
+    />
+
+    <section class="wrap" aria-label="Biography">
+      <div class="grid grid-cols-1 gap-x-gutter gap-y-10 border-t border-ink pt-8 lg:grid-cols-12">
+        <figure class="max-w-72 lg:col-span-4">
+          <img class="w-full grayscale" :src="portrait" width="366" height="550" alt="Portrait of Maickell Vilela.">
+          <figcaption class="small mt-3">Maickell Vilela. Joinville, Brazil.</figcaption>
+        </figure>
+
+        <div class="lg:col-span-8">
+          <p class="lead max-w-measure text-ink">
+            I have worked on digital products since 2008. I began in graphic and web design and
+            moved, one job at a time, toward the decisions that come before the interface.
+          </p>
+          <div class="prose mt-7">
+            <p>
+              Along the way I have been a UX researcher, a product designer, a frontend and iOS
+              developer, and a head of design who built a team from nothing. I took a degree in
+              software engineering because I wanted to understand what I was asking engineers to
+              build. I have designed and shipped products in telecom, health, real estate, food
+              delivery, energy and enterprise analytics, and built more design systems than I
+              planned to.
+            </p>
+            <p>
+              In 2026 I founded NOW, a product that carries a training session from whoever wrote
+              it to the watch that runs it. It is the first time strategy, design, engineering,
+              brand, quality and operations have all been my responsibility at once, and it is
+              built with a team made of AI agents. That experience is why this site talks about
+              product leadership and not only about design.
+            </p>
+            <p>
+              I am looking for work where that range is useful: leading a product, a design
+              function, or an AI product effort, in a company that wants the person setting the
+              direction to understand how the thing is made.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+            <NuxtLink class="arrow-link" to="/resume">Resume</NuxtLink>
+            <NuxtLink class="arrow-link" to="/contact">Contact</NuxtLink>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap pt-section" aria-labelledby="practice-title">
+      <div class="grid grid-cols-1 gap-x-gutter gap-y-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="label">Practice</p>
+          <h2 id="practice-title" class="h2 mt-4 max-w-[12ch]">How I work.</h2>
+          <p class="small mt-5 max-w-88">
+            These are working rules on NOW. The <NuxtLink to="/work/now">case study</NuxtLink>
+            shows where each came from.
+          </p>
+        </div>
+        <dl class="border-t border-ink lg:col-span-8">
+          <div
+            v-for="item in practice"
+            :key="item.name"
+            class="grid gap-x-6 gap-y-1 border-b border-rule py-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+          >
+            <dt class="h3">{{ item.name }}</dt>
+            <dd class="text-ink-2">{{ item.text }}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="trajectory" class="wrap pt-section" aria-labelledby="trajectory-title">
+      <div class="grid grid-cols-1 gap-x-gutter gap-y-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="label">Trajectory</p>
+          <h2 id="trajectory-title" class="h2 mt-4 max-w-[12ch]">Eighteen years, briefly.</h2>
+          <p class="small mt-5 max-w-88">
+            {{ education.degree }}, {{ education.school }}, {{ education.year }}.
+            {{ experience.length - 1 }} organisations are listed in full on the
+            <NuxtLink to="/resume">resume</NuxtLink>.
+          </p>
+        </div>
+        <ol class="border-t border-ink lg:col-span-8">
+          <li
+            v-for="item in milestones"
+            :key="item.year"
+            class="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 border-b border-rule py-4"
+          >
+            <span class="pt-1 font-mono text-small text-muted">{{ item.year }}</span>
+            <span class="max-w-measure">{{ item.text }}</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</template>
