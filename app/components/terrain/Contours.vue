@@ -34,10 +34,13 @@ const paths = computed(() => {
     const points: [number, number][] = []
     for (let index = 0; index < 60; index++) {
       const angle = (index / 60) * Math.PI * 2
+      // Every line bends at the same angles, only more so lower down. A line
+      // is then always outside the one before it, so no two ever cross, as
+      // on a real map.
       const r = radius * (1
-        + 0.13 * loose * Math.sin(angle * 2 + a + ring * 0.16)
-        + 0.08 * loose * Math.sin(angle * 3 + b - ring * 0.22)
-        + 0.035 * loose * Math.sin(angle * 7 + c + ring * 0.3))
+        + 0.13 * loose * Math.sin(angle * 2 + a)
+        + 0.08 * loose * Math.sin(angle * 3 + b)
+        + 0.035 * loose * Math.sin(angle * 7 + c))
       points.push([200 + Math.cos(angle) * r * 1.25, 200 + Math.sin(angle) * r])
     }
     // A closed smooth curve through the midpoints.
