@@ -4,5 +4,12 @@ node_modules
 .nitro
 .cache
 .output
+.data
 .env
+.env.*
 dist
+.DS_Store
+.idea/
+.vscode/
+# Local-only research, reports with private information and screenshots
+.local/
