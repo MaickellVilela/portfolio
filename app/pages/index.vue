@@ -138,7 +138,7 @@ const dimensions = [
               <div class="absolute -top-5 -left-5 h-3/5 w-3/5 bg-racing" aria-hidden="true" />
               <div class="absolute -right-3 bottom-8 h-28 w-1.5 bg-lime" aria-hidden="true" />
               <img
-                class="relative w-full [filter:contrast(1.08)_saturate(0.82)]"
+                class="relative w-full"
                 :src="`${base}images/maickell-vilela-colour.webp`"
                 width="366"
                 height="550"
