@@ -97,7 +97,7 @@ const dimensions = [
 <template>
   <div>
     <!-- 01 · Thesis: type as landscape, a route across it -->
-    <section class="theme-pine relative isolate flex min-h-[min(100svh,62rem)] flex-col overflow-hidden" aria-labelledby="hero-title">
+    <section data-ruler class="theme-pine relative isolate flex min-h-[min(100svh,62rem)] flex-col overflow-hidden" aria-labelledby="hero-title">
       <div class="absolute inset-0 -z-10">
         <HomeTerrainCanvas />
       </div>
@@ -126,7 +126,7 @@ const dimensions = [
     </section>
 
     <!-- 02 · The person: portrait and eighteen years on one scale -->
-    <section class="theme-leather overflow-hidden" aria-labelledby="person-title">
+    <section data-ruler class="theme-leather overflow-hidden" aria-labelledby="person-title">
       <div class="wrap py-section">
         <h2 id="person-title" class="display max-w-[14ch]">
           Designer, engineer, founder. <span class="voice">In that order.</span>
@@ -163,54 +163,63 @@ const dimensions = [
     </section>
 
     <!-- 03 · The proof: NOW, in its own colours -->
-    <section class="theme-now overflow-hidden" aria-labelledby="featured-title">
-      <div class="grid grid-cols-1 lg:grid-cols-12">
-        <div class="wrap flex flex-col justify-center py-section-tight lg:col-span-5 lg:max-w-none lg:py-section lg:pr-0 lg:pl-[max(var(--spacing-gutter),calc((100vw-90rem)/2+var(--spacing-gutter)))]">
-          <p class="label">Case study · Founder and product lead</p>
-          <h2 id="featured-title" class="h2 mt-4">
-            <NuxtLink class="text-ink no-underline hover:text-ink" to="/work/now">
-              One workout, from whoever wrote it to the watch that runs it.
-            </NuxtLink>
-          </h2>
-          <dl class="mt-9 grid grid-cols-3 gap-x-4 border-t border-rule pt-5">
-            <div>
-              <dt class="order-2 font-mono text-micro tracking-label text-muted uppercase">Surfaces designed</dt>
-              <dd class="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-semibold tracking-[-0.04em]">7</dd>
-            </div>
-            <div>
-              <dt class="font-mono text-micro tracking-label text-muted uppercase">Decisions on record</dt>
-              <dd class="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-semibold tracking-[-0.04em]">15</dd>
-            </div>
-            <div>
-              <dt class="font-mono text-micro tracking-label text-muted uppercase">Person, directing AI agents</dt>
-              <dd class="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-semibold tracking-[-0.04em]">1</dd>
-            </div>
-          </dl>
-          <p class="mt-6 text-small text-muted">
-            iPhone, Apple Watch and Garmin apps published. Stabilisation in progress.
-          </p>
-          <p class="mt-8"><NuxtLink class="arrow-link" to="/work/now">Read the case study</NuxtLink></p>
+    <!-- NOW takes the section over: its own ground, mark and lime -->
+    <section data-ruler class="theme-now overflow-hidden" aria-labelledby="featured-title">
+      <div class="wrap pt-[clamp(2.5rem,2rem+3vw,5rem)]">
+        <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-b border-rule pb-4">
+          <p class="label">Case study 01</p>
+          <p class="label">Founder and product lead · 2024 to present</p>
         </div>
 
-        <div class="flex items-center lg:col-span-7">
-          <img
-            class="w-full"
-            :src="asset('now-share.webp')"
-            width="1200"
-            height="630"
-            loading="lazy"
-            decoding="async"
-            alt="The NOW mark beside a Garmin watch and an Apple Watch, each showing today’s workout."
-          >
+        <div class="grid grid-cols-1 gap-x-gutter lg:grid-cols-12">
+          <div class="py-[clamp(2.5rem,2rem+3vw,5rem)] lg:col-span-5">
+            <img class="w-[min(78%,24rem)]" :src="asset('now-logo-two-tone-dark.svg')" width="873" height="207" alt="NOW">
+            <h2 id="featured-title" class="h2 mt-7">
+              <NuxtLink class="text-ink no-underline hover:text-ink" to="/work/now">Building a connected sports ecosystem</NuxtLink>
+            </h2>
+            <p class="lead mt-6 max-w-[26ch] text-ink-2">A training session, carried from whoever wrote it to the watch that runs it.</p>
+            <dl class="mt-9 grid grid-cols-3 gap-x-4 border-t border-rule pt-5">
+              <div class="flex flex-col-reverse justify-end">
+                <dt class="mt-1 text-small text-muted">surfaces designed</dt>
+                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">7</dd>
+              </div>
+              <div class="flex flex-col-reverse justify-end">
+                <dt class="mt-1 text-small text-muted">decisions on record</dt>
+                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">15</dd>
+              </div>
+              <div class="flex flex-col-reverse justify-end">
+                <dt class="mt-1 text-small text-muted">person directing AI agents</dt>
+                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">1</dd>
+              </div>
+            </dl>
+            <p class="mt-7 flex items-baseline gap-3 text-small text-ink-2">
+              <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-[#a8f41b]" aria-hidden="true" />
+              iPhone, Apple Watch and Garmin apps published. Stabilisation in progress.
+            </p>
+            <p class="mt-8">
+              <NuxtLink
+                class="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#a8f41b] px-6 font-semibold text-[#0b0b0c] no-underline transition-colors hover:bg-white hover:text-[#0b0b0c]"
+                to="/work/now"
+              >Read the case study <span aria-hidden="true">→</span></NuxtLink>
+            </p>
+          </div>
+
+          <CasePhoneStage
+            class="lg:col-span-7 lg:self-stretch"
+            layout="stagger"
+            :shots="shots.map((shot) => ({ src: asset(shot.file), alt: shot.alt }))"
+          />
+        </div>
+
+        <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-rule py-4 font-mono text-micro text-muted">
+          <p>Web · iPhone · Android · Apple Watch · Garmin · NOW Studio · AI assistants</p>
+          <p>iPhone app, App Store screenshots, sample data</p>
         </div>
       </div>
-
-      <!-- Product strip -->
-      <CasePhoneStage class="border-t border-rule" cropped :shots="shots.map((shot) => ({ src: asset(shot.file), alt: shot.alt }))" />
     </section>
 
     <!-- 04 · What I lead: six capabilities, one system -->
-    <section class="theme-navy" aria-labelledby="capabilities-title">
+    <section data-ruler class="theme-navy" aria-labelledby="capabilities-title">
       <div class="wrap py-section">
         <div class="flex flex-wrap items-end justify-between gap-x-gutter gap-y-4">
           <h2 id="capabilities-title" class="h2 max-w-[12ch]">Six capabilities. <span class="voice">One system.</span></h2>
@@ -221,7 +230,7 @@ const dimensions = [
     </section>
 
     <!-- 05 · AI in three places: three plates, three diagrams -->
-    <section aria-labelledby="ai-title">
+    <section data-ruler aria-labelledby="ai-title">
       <h2 id="ai-title" class="sr-only">AI shows up in three places</h2>
       <div class="grid grid-cols-1 lg:grid-cols-3">
         <article class="theme-racing flex flex-col px-gutter py-section-tight lg:min-h-[38rem]">
