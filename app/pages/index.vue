@@ -185,7 +185,7 @@ const dimensions = [
               </div>
               <div class="flex flex-col-reverse justify-end">
                 <dt class="mt-1 text-small text-muted">decisions on record</dt>
-                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">15</dd>
+                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">13</dd>
               </div>
               <div class="flex flex-col-reverse justify-end">
                 <dt class="mt-1 text-small text-muted">person directing AI agents</dt>

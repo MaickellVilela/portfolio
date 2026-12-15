@@ -55,11 +55,16 @@ const lanes = [-2, -1, 0, 1, 2].map((lane, index) => ({
   </svg>
 
   <svg v-else-if="kind === 'capability'" class="w-full" viewBox="0 0 320 132" role="img" aria-label="A model’s answer climbs over three ridges, schema, parser and contract, before it reaches the point where it is saved.">
-    <g v-for="ridge in ridges" :key="ridge.cx">
-      <path :d="ridge.mass" fill="var(--paper)" />
-      <path :d="ridge.mass" fill="var(--color-emerald)" fill-opacity="0.14" />
-      <path :d="ridge.crest" fill="none" stroke="var(--color-emerald)" stroke-width="1.5" />
+    <!-- Clipped at the ground line, so no crest shows below it -->
+    <clipPath id="ridge-ground"><rect x="0" y="0" width="320" height="116" /></clipPath>
+    <g clip-path="url(#ridge-ground)">
+      <g v-for="ridge in ridges" :key="ridge.cx">
+        <path :d="ridge.mass" fill="var(--paper)" />
+        <path :d="ridge.mass" fill="var(--color-emerald)" fill-opacity="0.14" />
+        <path :d="ridge.crest" fill="none" stroke="var(--color-emerald)" stroke-width="1.5" />
+      </g>
     </g>
+    <path d="M 18 116 H 314" fill="none" stroke="var(--color-emerald)" stroke-width="1.5" stroke-linecap="round" />
     <path
       d="M 18 110 C 60 110, 78 78, 104 78 S 150 58, 166 58 S 210 38, 228 38 S 268 24, 296 24"
       fill="none"

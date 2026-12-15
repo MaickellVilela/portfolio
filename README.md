@@ -8,7 +8,7 @@ Statically generated with Nuxt and published on GitHub Pages under `/portfolio/`
 - Nuxt 4 (static generation, `app/` directory), Vue 3, TypeScript
 - Tailwind CSS 4 through `@tailwindcss/vite`; design tokens live in `app/assets/css/main.css`
 - Nuxt Content 3 for the Thinking section (Markdown in `content/thinking`)
-- Self-hosted variable fonts through Fontsource (Newsreader, Geist, Geist Mono)
+- Self-hosted variable fonts through Fontsource (Instrument Sans, Geist Mono)
 - No analytics, no third-party scripts, no client-side data fetching
 
 Node 22 or later (developed on Node 24, which the Content module's native SQLite connector needs).
@@ -78,3 +78,6 @@ GitHub Pages serves the site from `/portfolio/`. The base path comes from `NUXT_
 (default `/portfolio/`); set it to `/` together with `NUXT_PUBLIC_SITE_URL` for a custom domain, and update the absolute
 URLs in `public/sitemap.xml` and `public/robots.txt`.
 `public/.nojekyll` is required so Pages serves the `_nuxt` directory.
+
+Publishing is automatic: a push to `master` runs `.github/workflows/deploy.yml`, which type-checks, builds and
+commits `.output/public` to the `gh-pages` branch. Pages keeps serving that branch, so the address does not change.

@@ -39,6 +39,8 @@ const pose = computed(() => (props.layout === 'stagger' ? stagger : turned))
         <img
           class="block w-full rounded-[clamp(0.55rem,2.5vw,2rem)]"
           :src="shot.src"
+          :srcset="`${shot.src.replace('.webp', '-400.webp')} 400w, ${shot.src} 720w`"
+          sizes="(min-width: 48rem) 16.5rem, 28vw"
           width="720"
           height="1566"
           loading="lazy"

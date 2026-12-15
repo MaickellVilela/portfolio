@@ -23,7 +23,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'now',
     title: 'NOW',
     subtitle: 'Building a connected sports ecosystem',
-    deck: 'How I started and lead a product that carries a training session from whoever wrote it to the watch that runs it, designed across seven surfaces, with a team made of AI agents and a governance system built to keep it honest.',
+    deck: 'How I started and lead a product that carries a training session from whoever wrote it to the watch that runs it, designed across seven surfaces and built with a team made of AI agents.',
     role: 'Founder and product lead',
     period: '2024 to present',
     themes: ['Product strategy', 'Ecosystem design', 'AI-native product', 'AI-enabled operations'],
@@ -51,20 +51,20 @@ export const experience: Experience[] = [
       'Set the product vision, strategy and scope, and recorded the decisions and their reversals.',
       'Designed the experience, the brand and the design system across seven surfaces.',
       'Organised development around AI coding agents with written limits of autonomy.',
-      'Set up a stabilisation programme covering parity, reliability, security, readiness and operations.',
+      'Set up a quality programme covering parity, reliability, security, readiness and operations.',
     ],
   },
   {
     period: '2025 to present',
     organisation: 'insightsoftware',
     title: 'Product design and frontend engineering',
-    summary: 'Enterprise analytics and reporting products, including the Logi Symphony embedded analytics platform.',
+    summary: 'Enterprise analytics and reporting products.',
   },
   {
     period: '2025 to 2026',
     organisation: 'World Energy',
     title: 'Product design and frontend engineering (contract)',
-    summary: 'Brand, website and application interface work for InsetIQ.',
+    summary: 'Brand, website and application interface.',
   },
   {
     period: '2024 to 2025',
@@ -169,9 +169,5 @@ export const experience: Experience[] = [
   },
 ]
 
-// Studies, not a degree: the course was attended but not completed. Never
-// write "degree", "graduated" or "bachelor" about it anywhere on the site.
-export const education = {
-  course: 'Undergraduate studies in software engineering',
-  school: 'Unicesumar University, Brazil',
-}
+// Never write "degree", "graduated" or "bachelor" about it anywhere on the site.
+export const education = 'Software Engineering'

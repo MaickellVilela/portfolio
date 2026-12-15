@@ -2,6 +2,7 @@
 import { experience } from '~/data/work'
 
 const portrait = `${useRuntimeConfig().app.baseURL}images/maickell-vilela-colour.webp`
+useHead({ link: [{ rel: 'preload', as: 'image', href: portrait, fetchpriority: 'high' }] })
 
 usePageSeo({
   title: 'About',
@@ -13,7 +14,7 @@ usePageSeo({
 
 // How the work is done. Each line is a rule in use on NOW, not an aspiration.
 const practice = [
-  { name: 'The position before the move.', text: 'Where the product stands, what each option gives up, and what it opens three moves later.' },
+  { name: 'Strategy before scope.', text: 'Where the product stands, what each option gives up, and what it makes possible later.' },
   { name: 'Goal, method, measure.', text: 'Every piece of work states all three before it starts.' },
   { name: 'Decisions in writing.', text: 'What was decided, what was turned down, why, and when it was reversed.' },
   { name: 'Status with a label.', text: 'Built, tested, released and measured are four different things.' },
@@ -37,7 +38,7 @@ const milestones = [
 <template>
   <div>
     <PageHead
-      theme="theme-leather"
+      theme="theme-forest"
       label="About"
       title="A designer who learned to build, and then had to lead a product."
     />
@@ -45,7 +46,7 @@ const milestones = [
     <section class="wrap" aria-label="Biography">
       <div class="grid grid-cols-1 gap-x-gutter gap-y-10 border-t border-ink pt-8 lg:grid-cols-12">
         <figure class="max-w-72 lg:col-span-4">
-          <img class="w-full" :src="portrait" width="366" height="550" alt="Portrait of Maickell Vilela.">
+          <img class="w-full" :src="portrait" width="366" height="550" fetchpriority="high" alt="Portrait of Maickell Vilela.">
           <figcaption class="small mt-3">Maickell Vilela. Southern Brazil.</figcaption>
         </figure>
 
@@ -71,10 +72,9 @@ const milestones = [
               product leadership and not only about design.
             </p>
             <p>
-              I play chess, and it follows me to work. The piece I think with is the knight: the
-              only one that does not move in a straight line, and the only one that can pass over
-              what stands in its way. Strategy, to me, is that kind of move. Read the whole
-              position, look a few moves ahead, and take the route nobody is blocking.
+              Most of that work is strategy before it is design or code: understanding the whole
+              system, choosing where to invest first, and stating what will not be built. Each
+              decision is written down with what was turned down and why.
             </p>
             <p>
               The work I am best suited to is where that range is useful: leading a product, a design

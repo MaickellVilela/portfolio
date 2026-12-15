@@ -7,7 +7,7 @@ defineProps<{
 
 <template>
   <nav aria-label="Chapters">
-    <p class="label">Fourteen chapters</p>
+    <p class="label">Twelve chapters</p>
     <CaseClimbProfile class="mt-6 h-24 text-accent md:h-36" :total="chapters.length" />
     <ol class="mt-4 grid grid-cols-1 gap-x-gutter border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
       <li v-for="chapter in chapters" :key="chapter.id" class="border-b border-rule">

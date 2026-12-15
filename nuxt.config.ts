@@ -56,6 +56,8 @@ export default defineNuxtConfig({
       ignore: hasPublishedArticles ? [] : ['/thinking'],
     },
   },
+  // The stylesheet travels inside the page, so first paint does not wait for a second request.
+  features: { inlineStyles: true },
   devtools: { enabled: false },
   telemetry: false,
 })

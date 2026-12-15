@@ -8,7 +8,7 @@ withDefaults(defineProps<{
   claim: string
   theme?: string
   total?: number
-}>(), { theme: 'theme-pine', total: 14 })
+}>(), { theme: 'theme-pine', total: 12 })
 </script>
 
 <template>

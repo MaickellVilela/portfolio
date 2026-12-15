@@ -47,8 +47,8 @@ const dimensions = [
       { name: 'Privacy as a design rule.', text: 'Prompts are kept out of logs and analytics, and health values are not part of what a model receives. The rule is audited, because rules drift.' },
     ],
     evidence: [
-      { text: 'NOW’s generator went from 7 of 18 to 18 of 18 evaluation cases, then 10 of 10 on new ones. The sample is small, and the record says what it did not cover.', to: '/work/now#conversation' },
-      { text: 'One bridge is built so that several AI assistants can create workouts in NOW. The directory listings are still under review.', to: '/work/now#conversation' },
+      { text: 'NOW’s generator is held to an evaluation of fixed cases in two languages, judged by deterministic checks.', to: '/work/now#conversation' },
+      { text: 'One bridge lets several AI assistants create workouts in NOW.', to: '/work/now#conversation' },
     ],
   },
   {
@@ -59,7 +59,7 @@ const dimensions = [
     name: 'AI as a workforce multiplier',
     claim: 'Agents can do a team’s volume of work. They need what a team needs: ownership, a way to hand work back, and a line they do not cross.',
     paragraphs: [
-      'I build NOW alone, with AI coding agents doing most of the implementation across five platforms (about 83% of commits carry an AI co-author line). What makes that work is the organisation around the agents much more than the instructions given to any one of them.',
+      'I build NOW alone, with AI coding agents doing most of the implementation across five platforms. What makes that work is the organisation around the agents much more than the instructions given to any one of them.',
     ],
     principles: [
       { name: 'One lane per agent.', text: 'Each platform has its own working copy and a clear owner for shared parts, so parallel work does not collide.' },
@@ -69,8 +69,8 @@ const dimensions = [
       { name: 'Autonomy has written limits.', text: 'Agents do not publish to a store, spend money or accept a risk on their own authority.' },
     ],
     evidence: [
-      { text: 'How NOW’s development is organised, and what the repository shows about it.', to: '/work/now#agents' },
-      { text: 'The stabilisation programme that keeps the output coherent.', to: '/work/now#quality' },
+      { text: 'How NOW’s development is organised.', to: '/work/now#agents' },
+      { text: 'The quality programme that keeps the output coherent.', to: '/work/now#quality' },
     ],
   },
 ]

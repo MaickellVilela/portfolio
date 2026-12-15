@@ -33,7 +33,7 @@ const tracks: { name: string; colour: string; summary: string; points: [number, 
     points: [[2008, 0.3], [2014, 0.36], [2017.5, 0.42], [2018.4, 0.92], [2025, 0.92], [2026.2, 0.72], [2027, 0.72]],
   },
   {
-    name: 'AI products',
+    name: 'AI and conversational interfaces',
     colour: 'var(--color-lime)',
     summary: 'A chatbot to validate features in 2018, steady work since ChatGPT launched in late 2022, a conversational interface in 2024, NOW today.',
     points: [[2008, 0], [2017.5, 0], [2018.3, 0.7], [2019.1, 0.1], [2022.7, 0.1], [2023.3, 0.46], [2023.9, 0.5], [2024.5, 0.84], [2025.3, 0.66], [2026.2, 0.96], [2027, 0.96]],
@@ -56,14 +56,14 @@ const smooth = (t: number) => {
 // The ridge line of one track across the whole scale, in a 0–1000 by 0–100 box.
 function ridge(points: [number, number][]) {
   const line: string[] = []
-  for (let step = 0; step <= 380; step++) {
-    const year = FROM + (step / 380) * (TO - FROM)
+  for (let step = 0; step <= 200; step++) {
+    const year = FROM + (step / 200) * (TO - FROM)
     let next = points.findIndex(([at]) => at >= year)
     if (next === -1) next = points.length - 1
     const [toYear, toLevel] = points[next]!
     const [fromYear, fromLevel] = points[Math.max(0, next - 1)]!
     const level = fromLevel + (toLevel - fromLevel) * smooth(toYear === fromYear ? 1 : (year - fromYear) / (toYear - fromYear))
-    line.push(`${((step / 380) * 1000).toFixed(1)} ${(96 - level * 84).toFixed(1)}`)
+    line.push(`${step * 5} ${(96 - level * 84).toFixed(1)}`)
   }
   return line.join(' L ')
 }
@@ -115,7 +115,7 @@ const ridges = tracks.map((track) => {
       </ol>
     </div>
     <figcaption id="trajectory-caption" class="mt-5 text-small text-muted">
-      2008 to 2026. Each new discipline was added to the others, not swapped for them. Heights are my own account of where the work went, not a measurement.
+      2008 to 2026. Each new discipline was added to the others, not swapped for them.
     </figcaption>
   </figure>
 </template>

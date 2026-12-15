@@ -26,6 +26,8 @@ const phase = (n: number) => {
 }
 
 const paths = computed(() => {
+  // A fitted box is thousands of units wide, so whole numbers are precise enough.
+  const places = props.fit ? 0 : 1
   const [a, b, c] = [phase(1), phase(2), phase(3)]
   return Array.from({ length: props.rings }, (_, ring) => {
     const radius = props.inner + ring * props.step
@@ -47,12 +49,12 @@ const paths = computed(() => {
     const mid = (i: number) => {
       const [x1, y1] = points[i % 60]!
       const [x2, y2] = points[(i + 1) % 60]!
-      return `${((x1 + x2) / 2).toFixed(1)} ${((y1 + y2) / 2).toFixed(1)}`
+      return `${((x1 + x2) / 2).toFixed(places)} ${((y1 + y2) / 2).toFixed(places)}`
     }
     let d = `M ${mid(0)}`
     for (let index = 1; index <= 60; index++) {
       const [x, y] = points[index % 60]!
-      d += ` Q ${x.toFixed(1)} ${y.toFixed(1)} ${mid(index)}`
+      d += ` Q ${x.toFixed(places)} ${y.toFixed(places)} ${mid(index)}`
     }
     // Every fourth line is an index contour, drawn heavier.
     return {
