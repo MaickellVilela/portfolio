@@ -14,7 +14,7 @@ export function usePageSeo(page: PageSeo) {
   const config = useRuntimeConfig()
   const base = `${config.public.siteUrl}${config.app.baseURL}`.replace(/\/$/, '')
   const url = `${base}${page.path === '/' ? '/' : `${page.path}/`}`
-  const image = `${base}/${page.image ?? 'og/default.png'}`
+  const image = `${base}/${page.image ?? 'og/default.jpg'}`
   const imageAlt = page.imageAlt ?? `${site.name}. ${site.role}.`
   const fullTitle = page.path === '/' ? page.title : `${page.title} · ${site.name}`
 
