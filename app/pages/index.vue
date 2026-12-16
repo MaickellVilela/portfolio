@@ -141,8 +141,8 @@ const dimensions = [
       <div class="wrap py-section">
         <div class="grid grid-cols-1 items-end gap-x-gutter gap-y-10 lg:grid-cols-12">
           <div class="lg:col-span-4">
-            <h2 id="person-title" class="h2 max-w-[12ch]">
-              Designer, engineer, founder. <span class="voice">In that order.</span>
+            <h2 id="person-title" class="h2 max-w-[13ch]">
+              I lead products <span class="voice">I know how to design and build.</span>
             </h2>
             <figure class="mx-auto mt-[clamp(1.75rem,5svh,3rem)] w-[min(64vw,17rem)] lg:mx-0 lg:w-[min(100%,calc(clamp(13rem,38svh,28rem)*0.6655))] lg:pl-5">
               <div class="relative">
@@ -164,8 +164,8 @@ const dimensions = [
 
           <div class="lg:col-span-8 lg:pl-[4%]">
             <p class="lead max-w-136 text-ink">
-              I started in graphic design and photography, studied software engineering,
-              led a design team, and now lead a product.
+              Eighteen years of design, engineering and team leadership now go into one job:
+              deciding what a product should be, and getting it built.
             </p>
             <HomeTrajectoryChart class="mt-[clamp(1.25rem,3.5svh,2.5rem)]" />
             <p class="mt-6"><NuxtLink class="arrow-link" to="/about">About me</NuxtLink></p>

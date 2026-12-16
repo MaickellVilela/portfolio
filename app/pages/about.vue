@@ -7,7 +7,7 @@ useHead({ link: [{ rel: 'preload', as: 'image', href: portrait, fetchpriority: '
 usePageSeo({
   title: 'About',
   description:
-    'Maickell Vilela started in design in 2008, learned to build, led a design team and now leads NOW as a product. The path, and how he thinks about strategy.',
+    'Maickell Vilela leads products, with eighteen years of design, engineering and team leadership behind each decision. The path, and how he thinks about strategy.',
   path: '/about',
   type: 'profile',
 })
@@ -40,7 +40,7 @@ const milestones = [
     <PageHead
       theme="theme-forest"
       label="About"
-      title="A designer who learned to build, and then had to lead a product."
+      title="I lead products, with eighteen years of design and engineering behind each decision."
     />
 
     <section class="wrap" aria-label="Biography">
