@@ -574,10 +574,8 @@ usePageSeo({
           <p class="mt-2 text-small text-ink-2">{{ lesson.text }}</p>
         </li>
       </ol>
-      <p class="mt-12 flex flex-wrap gap-x-8 gap-y-3">
-        <a class="arrow-link" href="https://insetiq.com" rel="noopener" data-external>Visit insetiq.com</a>
-        <NuxtLink class="arrow-link" to="/work">All work</NuxtLink>
-      </p>
     </CaseChapter>
+
+    <CaseNext after="insetiq" />
   </article>
 </template>

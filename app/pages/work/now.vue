@@ -454,6 +454,13 @@ usePageSeo({
 
           <CaseFigure
             number="5"
+            caption="The whole visual vocabulary on one sheet: three hues, nine neutrals, one symbol, two typefaces, four sports and a small set of ornaments."
+          >
+            <NowBrandPlate />
+          </CaseFigure>
+
+          <CaseFigure
+            number="6"
             caption="A colour is decided once. Each platform receives it from a script, and a test fails when a platform no longer matches."
           >
             <div
@@ -497,7 +504,7 @@ usePageSeo({
           </div>
 
           <CaseFigure
-            number="6"
+            number="7"
             caption="One object, three views. The same six-by-400-metre session on the home screen, as a workout and in the editor."
           >
             <CasePhoneStage
@@ -510,7 +517,7 @@ usePageSeo({
           </CaseFigure>
 
           <CaseFigure
-            number="7"
+            number="8"
             caption="On the wrist NOW shows what is next and hands over. The maker’s own player runs the session."
           >
             <CaseWatchStage
@@ -542,7 +549,7 @@ usePageSeo({
           </div>
 
           <CaseFigure
-            number="8"
+            number="9"
             caption="Two entrances, one door. Whether the sentence is read by NOW’s generator or by someone’s assistant, the result faces the same validation as a workout built by hand."
            
           >
@@ -631,7 +638,7 @@ usePageSeo({
           </div>
 
           <CaseFigure
-            number="9"
+            number="10"
             caption="The agents work in parallel and stay in their lane. Everything that is irreversible or outward-facing goes through one person."
            
           >
@@ -676,7 +683,7 @@ usePageSeo({
           />
 
           <CaseFigure
-            number="10"
+            number="11"
             caption="Each check sits on the cheapest layer that can actually observe the thing. The higher the layer, the fewer the tests and the more each one costs."
           >
             <ol class="grid justify-items-center gap-1.5" aria-label="The test pyramid, from the top layer to the base">
@@ -711,7 +718,7 @@ usePageSeo({
           </div>
 
           <CaseFigure
-            number="11"
+            number="12"
             caption="Seven initiatives, each owning one question about the product."
           >
             <ol class="border-t border-ink">
@@ -747,14 +754,7 @@ usePageSeo({
           </ol>
         </CaseChapter>
 
-        <nav class="theme-night print:hidden" aria-label="Continue">
-          <div class="wrap flex flex-wrap gap-x-12 gap-y-6 py-12">
-            <a class="arrow-link" href="https://trainwith.now" rel="noopener" data-external>Visit trainwith.now</a>
-            <a class="arrow-link" :href="appStore" rel="noopener" data-external>NOW on the App Store</a>
-            <NuxtLink class="arrow-link" to="/ai">How I work with AI across products</NuxtLink>
-            <NuxtLink class="arrow-link" to="/contact">Talk about this work</NuxtLink>
-          </div>
-        </nav>
+        <CaseNext after="now" />
       </div>
     </div>
   </article>

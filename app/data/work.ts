@@ -17,6 +17,8 @@ export interface CaseStudy {
   themes: string[]
   /** Image for the work index, in public/work/<slug>/, with its size. */
   cover: { file: string; width: number; height: number }
+  /** The ground the case takes when it is announced elsewhere. */
+  theme: string
   published: boolean
 }
 
@@ -30,6 +32,7 @@ export const caseStudies: CaseStudy[] = [
     period: '2024 to present',
     themes: ['Product strategy', 'Product management', 'Design system and brand', 'Multi-platform engineering', 'AI-native product', 'Quality management'],
     cover: { file: 'now-share.webp', width: 1200, height: 630 },
+    theme: 'theme-now',
     published: true,
   },
   {
@@ -41,6 +44,7 @@ export const caseStudies: CaseStudy[] = [
     period: '2025 to 2026',
     themes: ['Art direction', '3D and motion', 'Brand guidelines', 'Product interface', 'Frontend engineering', 'AI-assisted execution'],
     cover: { file: 'site-hero-1200.webp', width: 1200, height: 675 },
+    theme: 'theme-iq',
     published: true,
   },
 ]
