@@ -28,12 +28,14 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#0b1f18' },
         { name: 'format-detection', content: 'telephone=no' },
+        { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: `${BASE_URL}favicon.svg` },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${BASE_URL}favicon-32x32.png` },
         { rel: 'apple-touch-icon', sizes: '180x180', href: `${BASE_URL}apple-touch-icon.png` },
         { rel: 'manifest', href: `${BASE_URL}site.webmanifest` },
+        { rel: 'alternate', type: 'text/plain', title: 'Profile for AI assistants', href: `${BASE_URL}llms.txt` },
       ],
     },
   },
@@ -52,7 +54,7 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       failOnError: true,
-      routes: ['/', '/404'],
+      routes: ['/', '/404', '/llms.txt', '/llms-full.txt'],
       ignore: hasPublishedArticles ? [] : ['/thinking'],
     },
   },

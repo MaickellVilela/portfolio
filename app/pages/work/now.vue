@@ -56,15 +56,15 @@ const tokenTargets = ['Web', 'iPhone', 'Android']
 const designPractices = [
   {
     name: 'A brand manual built from rules',
-    text: 'Every rule has an id, and the manual and its kit of files are generated from them. It covers the mark, colour, type, sport pictograms and each medium, and ends on one instruction: when a case is not covered, do not invent, record the gap.',
+    text: 'Every rule has an id, and the manual and its kit are generated from them. One instruction closes it: when a case is not covered, do not invent, record the gap.',
   },
   {
     name: 'Interface rules that name their place',
-    text: 'A short numbered list for each platform, each rule pointing at the one place in code that holds it. Showing and editing a workout is a single component. Semantic colours are kept for meaning, sport colours for sport.',
+    text: 'A short numbered list per platform, each rule pointing at the one place in code that holds it. Semantic colours for meaning, sport colours for sport.',
   },
   {
     name: 'Words under the same control',
-    text: 'A writing guide asks whether a sentence is about the person and whether they would say that word. The vocabulary it settles is checked by tests on every platform, so a term cannot change on one of them.',
+    text: 'A writing guide settles the vocabulary, and tests on every platform keep a term from changing on one of them.',
   },
 ]
 
@@ -122,19 +122,19 @@ const lanes = [
 const lessons = [
   {
     title: 'Decide what the thing is before what it does.',
-    text: 'The most valuable decision was to give the workout a model of its own. Sharing, the trainer workspace, the assistants and both watches all followed from it.',
+    text: 'Giving the workout a model of its own came first. Sharing, the trainer workspace, the assistants and both watches followed from it.',
   },
   {
     title: 'A rule outlasts a reminder.',
-    text: 'Every durable improvement came from turning a problem into a rule with a check behind it. A reminder depends on someone remembering. A rule with a test does not.',
+    text: 'Every durable improvement came from turning a problem into a rule with a check behind it.',
   },
   {
     title: 'Agents amplify the process you have.',
-    text: 'With a clear contract and clear ownership, parallel agents are very productive. Without them they produce divergence at the same speed. The organisation of the work mattered more than any prompt.',
+    text: 'With a clear contract and clear ownership, parallel agents are very productive. Without them they produce divergence at the same speed.',
   },
   {
     title: 'The scarce resource moves to validation.',
-    text: 'Building stopped being the constraint. The limit became how much one person can verify on a real device. Planning has to start from that capacity and not from how much can be built.',
+    text: 'Building stopped being the constraint. The limit became how much one person can verify, and planning has to start there.',
   },
 ]
 
@@ -259,26 +259,17 @@ usePageSeo({
         >
           <div class="prose">
             <p>
-              Most people who train with structure already have a plan. A trainer sends it as a
-              message. A club shares a spreadsheet. A PDF comes with a race entry. More and more
-              often an AI assistant writes it. The plan is rarely the problem.
+              Most people who train with structure already have a plan: a trainer’s message, a club
+              spreadsheet, a PDF, an AI chat. The plan is rarely the problem.
             </p>
             <p>
-              The problem is the last step. A sports watch can guide an interval session step by
-              step, with alerts for pace, heart rate or power, but only if the session exists on the
-              watch in the maker’s own format. So people rebuild it by hand, block by block, or they
-              run with the plan in their head and the watch as a stopwatch.
+              The problem is the last step. A watch can guide a session step by step only if the
+              session exists on the watch, in the maker’s own format. So people rebuild it by hand, or
+              run with the plan in their head.
             </p>
             <p>
-              Three kinds of fragmentation sit behind that. The <strong>sources</strong> are
-              scattered across messages, documents and chats. The <strong>devices</strong> speak
-              different formats, so a group with mixed watches cannot share one file. And the
-              <strong>tools trainers use</strong> tend to keep the athlete inside the trainer’s
-              account, so changing trainer means starting again.
-            </p>
-            <p>
-              I wrote the first-release job in one line: <em>I already have a training
-              plan. I want it on my watch without rebuilding every session.</em>
+              The first-release job fits in one line: <em>I already have a training plan. I want it on
+              my watch without rebuilding every session.</em>
             </p>
           </div>
 
@@ -323,23 +314,19 @@ usePageSeo({
         >
           <div class="prose">
             <p>
-              The vision fits in a sentence someone might say out loud: <em>“Send me the workout
-              through NOW.”</em> The product should become the ordinary way a session travels
-              between the person who wrote it and the watch that runs it, whoever those two are and
-              whatever they wear. That also rules things out. NOW is not an AI personal trainer, it
-              does not replace Apple Fitness or Garmin Connect, and joining a trainer is never
-              required.
+              The vision is a sentence someone might say out loud: <em>“Send me the workout through
+              NOW.”</em> The ordinary way a session travels from the person who wrote it to the watch
+              that runs it.
             </p>
             <p>
-              I drew the strategy as a ladder, from individual utility to a social protocol. A
-              third watch brand, a marketplace, a social feed and paid billing were all proposed at
-              some point. All of them wait, because the step they belong to has not been earned.
+              The strategy is a ladder, from individual utility to a social protocol. A third watch
+              brand, a marketplace, a social feed and paid billing were all proposed. All of them wait
+              until the step they belong to has been earned.
             </p>
             <p>
-              Every piece of work states a goal, a method and a measure, and any proposal faces
-              three questions: does it strengthen a growth loop or remove a limit, does it have a
-              measure, and does it answer the current horizon? Three yeses and it enters. One no
-              and it waits, written down.
+              Every proposal faces three questions. Does it strengthen a growth loop or remove a
+              limit? Does it have a measure? Does it answer the current horizon? One no and it waits,
+              written down.
             </p>
           </div>
 
@@ -372,17 +359,13 @@ usePageSeo({
         >
           <div class="prose">
             <p>
-              The ecosystem has four kinds of participant. Athletes create, keep and run workouts.
-              Trainers plan for groups and personalise for individuals. Watches run the session
-              with their own native player. AI assistants are one more place a workout can come
-              from.
+              Four kinds of participant: athletes, trainers, watches and AI assistants. Two rules keep
+              them coherent.
             </p>
-            <p>
-              Two rules keep it coherent. The first is about ownership: an athlete’s account,
-              calendar and history exist before, during and after any relationship with a trainer.
-              The second is about structure: every surface speaks to one server through one
-              contract, and the formats each watch needs are produced in one place.
-            </p>
+            <ul>
+              <li><strong>Ownership.</strong> An athlete’s account and history exist before, during and after any trainer.</li>
+              <li><strong>Structure.</strong> Every surface speaks to one server through one contract.</li>
+            </ul>
           </div>
 
           <CaseFigure
@@ -441,10 +424,9 @@ usePageSeo({
 
           <div class="prose mt-figure">
             <p>
-              The trainer’s surface, NOW Studio, has a deliberately narrow scope: build a week,
-              send it to a group, personalise for one athlete, see what was done. It stops where
-              established tools are already strong, such as billing and client management, so a
-              trainer can use it beside what they have.
+              The trainer’s surface, NOW Studio, is deliberately narrow: build a week, send it to a
+              group, personalise for one athlete, see what was done. It stops where established tools
+              are already strong.
             </p>
           </div>
 
@@ -508,19 +490,11 @@ usePageSeo({
 
           <div class="prose mt-figure">
             <h3 class="h3">How a screen is reviewed</h3>
-            <p>
-              Review is a procedure, not an opinion. Each platform has been audited screen by
-              screen and state by state against Nielsen’s heuristics, checking that every action a
-              person starts reaches an end they can see. Each finding became an issue with a
-              screenshot. For the larger redesign, every screen gets two proposals, one
-              evolutionary and one ambitious, built as prototypes and reviewed independently
-              before I decide screen by screen.
-            </p>
-            <p>
-              The cheap mistakes are left to machines: a hover state that cannot be told apart
-              from its rest state, text below contrast, a layout that scrolls sideways, a screen
-              that changed without anyone meaning it to.
-            </p>
+            <ul>
+              <li><strong>Audited by heuristics.</strong> Every screen and state on each platform, against Nielsen’s ten, checking that each action reaches an end the person can see.</li>
+              <li><strong>Two proposals per screen.</strong> One evolutionary, one ambitious, prototyped and reviewed independently before I decide.</li>
+              <li><strong>Cheap mistakes left to machines.</strong> Hover states, contrast, sideways scroll and screens that changed by accident.</li>
+            </ul>
           </div>
 
           <CaseFigure
@@ -561,28 +535,13 @@ usePageSeo({
           <div class="prose">
             <p>
               People describe training in sentences: “ten minutes easy, then six times 400 metres
-              hard with 90 seconds jogging”. NOW accepts that sentence, a PDF or a photo, and
-              returns a structured workout. The interesting decisions are about what
-              happens between the two.
+              hard”. NOW accepts that sentence, a PDF or a photo, and returns a structured workout.
             </p>
-            <p>
-              <strong>The model’s answer is treated as untrusted input.</strong> It must fit a
-              schema, pass the server’s parser, and then pass the same contract a hand-built
-              workout passes. The person reviews it before anything is saved.
-            </p>
-            <p>
-              <strong>Valid is not the same as faithful.</strong> An answer can be well formed and
-              still be a wrong reading of what the person wrote. So syntax and meaning are checked
-              separately, and when something has to be adapted the product reports it. It never
-              quietly swaps a range for a single value.
-            </p>
-            <p>
-              <strong>Assistants are a way in.</strong> For people who already plan their training
-              in an AI assistant, NOW exposes one bridge that several assistants can call. The
-              assistant interprets the request on the person’s own subscription. NOW owns
-              structure, validation, conversion and delivery, and returns a link that opens ready
-              for the watch. There is deliberately no NOW chat interface.
-            </p>
+            <ul>
+              <li><strong>The model’s answer is untrusted input.</strong> It passes the same contract as a workout built by hand, and the person reviews it before anything is saved.</li>
+              <li><strong>Valid is not the same as faithful.</strong> Syntax and meaning are checked separately. When something has to be adapted, the product says so.</li>
+              <li><strong>Assistants are a way in.</strong> One bridge lets several AI assistants create workouts. There is deliberately no NOW chat.</li>
+            </ul>
           </div>
 
           <CaseFigure
@@ -615,12 +574,10 @@ usePageSeo({
 
           <div class="prose">
             <p>
-              I did not want to judge the generator by impression, so I built an evaluation: a set
-              of requests in Portuguese, English and a mix of both, covering the cases that tend to
-              go wrong, such as run-walk totals, an invented warm-up, recovery by distance, decimal
-              commas. The answers are judged by deterministic checks, not by a second model.
-              Rewriting the prompt was not enough to pass it. The model and its reasoning settings
-              had to change too, and any later change requires a new run.
+              The generator is judged by an evaluation, not by impression: requests in Portuguese,
+              English and a mix of both, covering the cases that tend to go wrong, checked by
+              deterministic rules and not by a second model. Any change to the prompt or the model
+              needs a new run.
             </p>
           </div>
         </CaseChapter>
@@ -636,28 +593,15 @@ usePageSeo({
         >
           <div class="prose">
             <p>
-              Apple and Garmin describe a workout differently and can do different things. Early
-              on, NOW stored sessions in Apple’s shape. I replaced that with a
-              canonical workout that belongs to neither, and made each watch an adapter that
-              declares what it preserves, what it transforms, what it can only show as text and
-              what it cannot run. NOW does not replace the native player on either watch.
+              Apple and Garmin describe a workout differently. NOW keeps a canonical workout that
+              belongs to neither, and each watch is an adapter that declares what it preserves, what
+              it transforms and what it cannot run.
             </p>
-            <p>
-              The apps are native on every platform and share no UI code, by choice. What they
-              share is a contract: a single version number that every client sends and the server
-              answers to. An older app is served conservatively. An app that is ahead of production
-              fails a check before it can ship.
-            </p>
-            <p>
-              Interoperability is a rule with a procedure behind it. A workout or plan of any
-              sport, created on any surface, opens and works on every surface. A feature is not
-              done until a shared fixture exists for it and the server, the site, the iPhone suite
-              and the Android suite all read that same file.
-            </p>
-            <p>
-              Forward compatibility is a rule too: a client never refuses and never destroys what
-              it does not understand, so an older app keeps working when the product moves on.
-            </p>
+            <ul>
+              <li><strong>Native everywhere, one contract.</strong> The apps share no interface code. They share a version number that every client sends and the server answers to.</li>
+              <li><strong>Any sport, any surface.</strong> A feature is not done until one shared case is read the same way by the server, the site, iPhone and Android.</li>
+              <li><strong>Forward compatible.</strong> A client never refuses and never destroys what it does not understand.</li>
+            </ul>
           </div>
 
         </CaseChapter>
@@ -683,11 +627,9 @@ usePageSeo({
 
           <div class="prose mt-figure">
             <p>
-              The limits of autonomy are written down. An agent applies a decision alone only
-              when it comes with a recommendation, and records what it chose, the alternatives
-              and how to undo it. Cost, pricing, production, store submissions, security risk and
-              anything irreversible stay with me. No report may say “tested” about something that
-              was not run, and whoever validates a piece of work is never the one who wrote it.
+              The limits of autonomy are written down. An agent decides alone only when a decision
+              comes with a recommendation, and records what it chose and how to undo it. Cost,
+              production, store submissions, security risk and anything irreversible stay with me.
             </p>
           </div>
 
@@ -755,34 +697,19 @@ usePageSeo({
 
           <div class="prose">
             <p>
-              Web, iPhone and Android each carry their own pyramid, several thousand automated
-              tests in all. A feature is written on the web first, then mirrored on iPhone and
-              Android with the same function names and the same test names, so a gap between
-              platforms shows up as a missing test and not as a surprise in someone’s hands.
+              Web, iPhone and Android each carry their own pyramid, several thousand automated tests
+              in all. A feature is written on the web first, then mirrored with the same test names,
+              so a gap between platforms shows up as a missing test.
             </p>
             <ul>
-              <li>
-                <strong>Nothing is skipped.</strong> A suite that reports a skipped test fails.
-                A test that cannot run yet is not written as if it had.
-              </li>
-              <li>
-                <strong>An evidence standard.</strong> Every report separates what was observed,
-                what was inferred and what was not verified, and names the command that reproduces
-                it.
-              </li>
-              <li>
-                <strong>Three states, no percentages.</strong> A release criterion is met, not
-                met or not verified, and not verified is the default.
-              </li>
-              <li>
-                <strong>Cost is a product rule.</strong> Anything that can cost money has a
-                written limit, something that enforces it and a number someone reads. The deploy
-                stops when a limit is passed.
-              </li>
+              <li><strong>Nothing is skipped.</strong> A suite that reports a skipped test fails.</li>
+              <li><strong>An evidence standard.</strong> Reports separate observed, inferred and not verified.</li>
+              <li><strong>Three states, no percentages.</strong> Met, not met or not verified.</li>
+              <li><strong>Cost is a product rule.</strong> A written limit, something that enforces it, a number someone reads.</li>
             </ul>
             <p>
               The same thinking runs as a programme: seven initiatives, each owning one question
-              about the product, each with a method and a measure.
+              about the product.
             </p>
           </div>
 

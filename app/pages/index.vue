@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import { site } from '~/data/site'
-import { caseStudies } from '~/data/work'
+import { caseStudies, experience } from '~/data/work'
 
 const now = caseStudies.find((item) => item.slug === 'now')!
 
 const iq = caseStudies.find((item) => item.slug === 'insetiq')!
 const base = useRuntimeConfig().app.baseURL
 const asset = (file: string) => `${base}work/now/${file}`
+
+// Employers, for structured data: current ones and earlier ones.
+const employers = experience.filter((item) => item.organisation !== 'Earlier work')
+const current = employers.filter((item) => item.period.endsWith('present'))
+const past = employers.filter((item) => !item.period.endsWith('present'))
 
 const seo = usePageSeo({
   title: `${site.name} · ${site.role}`,
@@ -28,7 +33,9 @@ useHead({
         description: site.description,
         email: `mailto:${site.email}`,
         sameAs: [site.linkedin, site.github],
-        knowsAbout: ['Product leadership', 'Product design', 'Design systems', 'AI products', 'Software engineering'],
+        knowsAbout: ['Product leadership', 'Product strategy', 'Product design', 'Design systems', 'AI products', 'AI agents', 'Frontend engineering', 'iOS development'],
+        worksFor: current.map((item) => ({ '@type': 'Organization', name: item.organisation })),
+        alumniOf: past.map((item) => ({ '@type': 'Organization', name: item.organisation.replace(', through Zaga Labs', '') })),
       }),
     },
   ],
@@ -173,19 +180,16 @@ const dimensions = [
       <div class="wrap pt-[clamp(1.75rem,5svh,3.5rem)]">
         <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-b border-rule pb-4">
           <p class="label">Case study 01</p>
-          <p class="label">Founder and product lead · building since 2024</p>
+          <p class="label">{{ now.role }} · {{ now.period }}</p>
         </div>
 
         <div class="grid grid-cols-1 gap-x-gutter lg:grid-cols-12">
-          <div class="py-[clamp(1.75rem,5svh,3.5rem)] lg:col-span-5">
+          <div class="py-[clamp(1.75rem,5svh,3.5rem)] lg:col-span-5 lg:self-center">
             <img class="w-[min(56%,15rem)]" :src="asset('now-logo-two-tone-dark.svg')" width="873" height="207" alt="NOW">
-            <h2 id="featured-title" class="h2 mt-6 max-w-[14ch]">
+            <h2 id="featured-title" class="h2 mt-6 text-[clamp(2rem,1.4rem+2vw,3.25rem)] max-w-[16ch]">
               <NuxtLink class="text-ink no-underline hover:text-ink" to="/work/now">Building a connected sports ecosystem</NuxtLink>
             </h2>
             <p class="lead mt-5 max-w-[30ch] text-ink-2">A training session, carried from whoever wrote it to the watch that runs it.</p>
-            <ul class="mt-7 flex max-w-[34rem] flex-wrap gap-2" aria-label="What this case shows">
-              <li v-for="theme in now.themes" :key="theme" class="rounded-full border border-ink/35 px-3 py-1.5 font-mono text-micro tracking-label text-ink-2 uppercase">{{ theme }}</li>
-            </ul>
             <p class="mt-8">
               <NuxtLink
                 class="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#a8f41b] px-6 font-semibold text-[#0b0b0c] no-underline transition-colors hover:bg-white hover:text-[#0b0b0c]"
@@ -195,13 +199,20 @@ const dimensions = [
           </div>
 
           <CasePhoneStage
-            class="lg:col-span-7 lg:self-stretch"
+            class="lg:col-span-7 lg:min-h-[clamp(24rem,62svh,34rem)] lg:self-stretch"
             layout="stagger"
             :shots="shots.map((shot) => ({ src: asset(shot.file), alt: shot.alt }))"
           />
         </div>
 
-        <p class="border-t border-rule py-3 text-right font-mono text-micro text-muted">iPhone app, App Store screenshots, sample data</p>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-rule py-4">
+          <ul class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-micro tracking-label text-ink-2 uppercase" aria-label="What this case shows">
+            <li v-for="(theme, i) in now.themes" :key="theme" class="flex items-baseline gap-x-5">
+              <span v-if="i" class="text-muted" aria-hidden="true">/</span>{{ theme }}
+            </li>
+          </ul>
+          <p class="font-mono text-micro text-muted">iPhone app, App Store screenshots, sample data</p>
+        </div>
       </div>
     </section>
 
@@ -211,19 +222,16 @@ const dimensions = [
       <div class="wrap pt-[clamp(1.75rem,5svh,3.5rem)]">
         <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-b border-rule pb-4">
           <p class="label">Case study 02</p>
-          <p class="label">Art direction, brand and interface · 2025 to 2026</p>
+          <p class="label">For World Energy · {{ iq.period }}</p>
         </div>
 
         <div class="grid grid-cols-1 items-center gap-x-gutter lg:grid-cols-12">
-          <div class="order-last pb-[clamp(1.75rem,5svh,3.5rem)] lg:order-none lg:col-span-6 lg:py-[clamp(1.75rem,5svh,3.5rem)]">
+          <div class="order-last pb-[clamp(1.75rem,5svh,3.5rem)] lg:order-none lg:col-span-5 lg:py-[clamp(1.75rem,5svh,3.5rem)]">
             <IqLogo class="w-[min(52%,12rem)]" />
-            <h2 id="insetiq-title" class="h2 mt-6">
+            <h2 id="insetiq-title" class="h2 mt-6 text-[clamp(2rem,1.4rem+2vw,3.25rem)]">
               <NuxtLink class="text-ink no-underline hover:text-ink" to="/work/insetiq">A registry you can picture</NuxtLink>
             </h2>
             <p class="lead mt-5 max-w-[30ch] text-ink-2">One person directing, many tools executing: 3D by hand, images and code with AI.</p>
-            <ul class="mt-7 flex max-w-[34rem] flex-wrap gap-2" aria-label="What this case shows">
-              <li v-for="theme in iq.themes" :key="theme" class="rounded-full border border-ink/35 px-3 py-1.5 font-mono text-micro tracking-label text-ink-2 uppercase">{{ theme }}</li>
-            </ul>
             <p class="mt-8">
               <NuxtLink
                 class="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#02559b] px-6 font-semibold text-white no-underline transition-colors hover:bg-[#1b2233] hover:text-white"
@@ -232,12 +240,21 @@ const dimensions = [
             </p>
           </div>
           <IqLoopVideo
-            class="lg:col-span-6"
-            :zoom="1.3"
+            class="lg:col-span-7"
+            ratio="16 / 10"
+            :zoom="1.6"
             :src="`${base}work/insetiq/hub.mp4`"
             :poster="`${base}work/insetiq/hub-poster.webp`"
             label="Many small blue, orange and glass blocks rising and settling into a single cube."
           />
+        </div>
+
+        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-rule py-4">
+          <ul class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-micro tracking-label text-ink-2 uppercase" aria-label="What this case shows">
+            <li v-for="(theme, i) in iq.themes" :key="theme" class="flex items-baseline gap-x-5">
+              <span v-if="i" class="text-muted" aria-hidden="true">/</span>{{ theme }}
+            </li>
+          </ul>
         </div>
       </div>
     </section>

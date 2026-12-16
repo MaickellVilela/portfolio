@@ -185,3 +185,17 @@ export const experience: Experience[] = [
 
 // Never write "degree", "graduated" or "bachelor" about it anywhere on the site.
 export const education = 'Software Engineering'
+
+// Companies whose products this work went into as a client of an employer above.
+// Every name here also appears in an `experience` entry.
+export const clients = [
+  'Gates Ventures',
+  'the State of California',
+  'JND Legal Administration',
+  'TIM',
+  'Oi',
+  'Vivo',
+  'Claro',
+  'Unimed',
+  'RD Station',
+]
