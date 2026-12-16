@@ -167,9 +167,11 @@ usePageSeo({
 <template>
   <article class="case">
     <!-- Opening: the redesigned canvas on the product's deep violet -->
-    <header id="overview" data-ruler="Overview" class="theme-ds relative isolate overflow-hidden">
-      <div class="absolute -top-[30%] right-[-10%] -z-10 aspect-square w-[70%] rounded-full bg-[#c5267e] opacity-25 blur-[120px]" aria-hidden="true" />
-      <div class="absolute bottom-[-40%] left-[-15%] -z-10 aspect-square w-[55%] rounded-full bg-[#46217c] opacity-70 blur-[110px]" aria-hidden="true" />
+    <header
+      id="overview"
+      data-ruler="Overview"
+      class="theme-ds bg-[radial-gradient(90%_80%_at_85%_0%,rgba(197,38,126,0.34),transparent_70%),radial-gradient(70%_70%_at_0%_100%,rgba(70,33,124,0.75),transparent_72%)]"
+    >
       <div class="wrap pt-[clamp(2.5rem,2rem+3vw,5rem)] pb-[clamp(2.5rem,2rem+3vw,5rem)]">
         <p class="label">
           <NuxtLink class="text-inherit" to="/work">Work</NuxtLink> <span aria-hidden="true">/</span> Case study
