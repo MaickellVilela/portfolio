@@ -269,6 +269,55 @@
 }
 
 /* Older name, kept for the pages that still use it. */
+/* Data sources: the deep violets, fuchsia and mint of the product's brand. */
+.theme-ds {
+  --paper: #2d1f54;
+  --paper-2: #3a2970;
+  --ink: #f7f2ef;
+  --ink-2: #ddd4ea;
+  --muted: #b8abd2;
+  --rule: #51407f;
+  --accent: #f58ac2;
+  --accent-ink: #ffb3d9;
+  --focus: #66efbb;
+}
+
+.theme-ds-clay {
+  --paper: #f7f2ef;
+  --paper-2: #ede5e0;
+  --ink: #2e2e2d;
+  --ink-2: #474443;
+  --muted: #6a6462;
+  --rule: #d9cec8;
+  --accent: #a81f6b;
+  --accent-ink: #861654;
+  --focus: #46217c;
+}
+
+.theme-ds-violet {
+  --paper: #46217c;
+  --paper-2: #55309a;
+  --ink: #ffffff;
+  --ink-2: #e6dcf6;
+  --muted: #c9b9e6;
+  --rule: #6c49a6;
+  --accent: #66efbb;
+  --accent-ink: #9af5d3;
+  --focus: #66efbb;
+}
+
+.theme-ds-black {
+  --paper: #0a0a0a;
+  --paper-2: #1a1a1a;
+  --ink: #f7f2ef;
+  --ink-2: #d6cfcb;
+  --muted: #a69f9b;
+  --rule: #343231;
+  --accent: #f58ac2;
+  --accent-ink: #ffb3d9;
+  --focus: #66efbb;
+}
+
 .theme-dark {
   --paper: #07140f;
   --paper-2: #0d2019;

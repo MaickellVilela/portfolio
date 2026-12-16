@@ -7,7 +7,7 @@ const asset = (slug: string, file: string) => `${useRuntimeConfig().app.baseURL}
 usePageSeo({
   title: 'Selected work',
   description:
-    'Work by Maickell Vilela: case studies on NOW, a connected sports ecosystem, and insetIQ, a brand and product interface, with eighteen years of history behind them.',
+    'Work by Maickell Vilela: case studies on NOW, a connected sports ecosystem, insetIQ, a brand and product interface, and a data source canvas for insightsoftware, with eighteen years of history behind them.',
   path: '/work',
 })
 </script>

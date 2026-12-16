@@ -47,6 +47,18 @@ export const caseStudies: CaseStudy[] = [
     theme: 'theme-iq',
     published: true,
   },
+  {
+    slug: 'data-sources',
+    title: 'Data sources',
+    subtitle: 'A canvas you can read',
+    deck: 'A redesign for insightsoftware: the canvas where analysts join tables into a data source, rebuilt so the model shows its fields, its joins and its keys, keeps the layout you gave it, and takes work from an AI agent.',
+    role: 'Product design and frontend engineering',
+    period: '2026',
+    themes: ['Interaction design', 'Information design', 'Complex data tools', 'Design system', 'Frontend prototyping', 'AI-native product'],
+    cover: { file: 'cover.webp', width: 1200, height: 675 },
+    theme: 'theme-ds',
+    published: true,
+  },
 ]
 
 export interface Experience {
