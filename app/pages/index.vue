@@ -142,7 +142,7 @@ const dimensions = [
         <div class="grid grid-cols-1 items-end gap-x-gutter gap-y-10 lg:grid-cols-12">
           <div class="lg:col-span-4">
             <h2 id="person-title" class="h2 max-w-[13ch]">
-              I lead products <span class="voice">I know how to design and build.</span>
+              From the interface <span class="voice">to the whole product.</span>
             </h2>
             <figure class="mx-auto mt-[clamp(1.75rem,5svh,3rem)] w-[min(64vw,17rem)] lg:mx-0 lg:w-[min(100%,calc(clamp(13rem,38svh,28rem)*0.6655))] lg:pl-5">
               <div class="relative">
