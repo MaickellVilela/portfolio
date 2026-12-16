@@ -1,0 +1,128 @@
+# Maickell Vilela
+
+> Maickell Vilela works in product leadership, design and AI. He has eighteen years of experience designing and building digital products, as a product designer, a frontend and native engineer and a head of design, and since 2024 he is the founder and product lead of NOW, a connected sports product. He is based in Southern Brazil (UTC−3) and works remotely with teams in the United States and Brazil.
+
+## Track record
+
+- Companies he has worked for: insightsoftware, World Energy, Halliburton, Zaga Labs, Thinklogic, Banc of California, Kitchen United, Wing Solutions, Magrathea Labs, Beiramar Real Estate, SoftExpert, Before IT.
+- Client organisations whose products that work went into: Gates Ventures, the State of California, JND Legal Administration, TIM, Oi, Vivo, Claro, Unimed, RD Station.
+
+## What he leads
+
+- Product strategy: finding the one job a product must do first, and writing down what waits.
+- Systems thinking: designing for the whole, across platforms, incentives and loops.
+- AI-native products: natural language as an input, model output held to a contract, evaluation by deterministic checks.
+- Design leadership: research, interaction, brand and design systems, and building the teams that practise them.
+- Engineering fluency: frontend, native iOS, cross-platform contracts and automated testing.
+- AI-enabled operations: organising AI coding agents with ownership, hand-backs, limits of autonomy and quality gates.
+
+## Case studies
+
+- [NOW: Building a connected sports ecosystem](https://maickellvilela.github.io/portfolio/work/now/): Product management, design and implementation by one person: a product that carries a training session from whoever wrote it to the watch that runs it, across seven surfaces, built with AI agents under written rules. Role: Founder and product lead, 2024 to present.
+- [insetIQ: A registry you can picture](https://maickellvilela.github.io/portfolio/work/insetiq/): Art direction for a World Energy spin-off: a 3D visual language built by hand, a brand written down as guidelines and an application interface, with the execution spread across a mix of AI tools. Role: Product design and frontend engineering (contract), 2025 to 2026.
+
+The NOW case study covers: The opportunity; Vision and strategy; Ecosystem design; Design system and brand; AI as the interface; Engineering and interoperability; How the work is organised; Quality assurance; What it shows.
+
+## Experience
+
+### NOW · Founder and product lead (2024 to present)
+
+A connected sports ecosystem: athlete apps on web, iPhone, Apple Watch and Garmin, Android in closed testing, a workspace for trainers, and a bridge for AI assistants.
+
+- Set the product vision, strategy and scope, and recorded the decisions and their reversals.
+- Designed the experience, the brand and the design system across seven surfaces.
+- Organised development around AI coding agents with written limits of autonomy.
+- Set up a quality programme covering parity, reliability, security, readiness and operations.
+
+### insightsoftware · Product design and frontend engineering (2025 to present)
+
+Enterprise analytics and reporting products.
+
+### World Energy · Product design and frontend engineering (contract) (2025 to 2026)
+
+Brand, website and application interface.
+
+### Halliburton · Product Designer / Frontend Developer (2024 to 2025)
+
+Software for oil and gas operations.
+
+- Built a design system to establish a shared design practice across teams.
+- Designed and prototyped an alarm system for extraction data such as temperature, pressure, flow rate and microseismic events, including how alerts are configured and presented.
+- Refactored a legacy interface progressively, without interrupting new features or production.
+
+### Zaga Labs · Product Designer / Frontend Developer (2024)
+
+AI products in health and training.
+
+- Created a conversational interface for a stress-management platform: brand, research, wireframes and high-fidelity prototypes for mobile and desktop, then the frontend.
+- Designed the concept for an emergency-medicine training tool built around AI-generated point-of-view video and an AI instructor.
+
+### Thinklogic · Product Designer / Frontend Developer (From 2023)
+
+Websites and applications for clients including Gates Ventures, JND Legal Administration and the State of California.
+
+- Built a full website from scratch on Nuxt 3, TypeScript and a headless CMS.
+
+### Banc of California · Product Designer / Frontend Developer (From 2023)
+
+Turned complex business requirements into user stories, high-fidelity designs and system documentation, working closely with backend engineers.
+
+### Kitchen United, through Zaga Labs · Senior UX Designer (2021 to 2023)
+
+A SaaS product for food delivery operations.
+
+- Shaped the product through user research and analysis of customer needs.
+- Established design processes in line with company strategy and budget.
+- Redesigned the interface to ADA accessibility standards.
+
+### Wing Solutions · Senior Product Designer (2020 to 2021)
+
+Digital products and services for clients including the telecom operators TIM and Oi.
+
+- Raised an e-commerce site from 15 to an average of 98 points on Google Lighthouse.
+- Created five or more design systems from scratch for different companies.
+- Set up training and mentoring to build the company’s design team.
+
+### Magrathea Labs · Head of Design (2019 to 2020)
+
+Built the design function of a software studio.
+
+- Grew the design team from nothing and led it across simultaneous projects.
+- Led research, interface design and usability testing on large projects, including for Unimed and RD Station.
+- Mentored engineering and design students at hackathons held at the Ágora Tech Park innovation hub.
+
+### Beiramar Real Estate · Product Designer / Frontend Developer (2018 to 2019)
+
+Designed and built a real-estate product in Vue.js that came into use nationwide.
+
+- Introduced an agile workflow that delivered the product in a couple of months.
+- Built design-system theming from a remote configuration file, so each client could be set up without a new deployment.
+
+### SoftExpert · UX Design Researcher (2018)
+
+User research for more than four products.
+
+- Ran design sprints to unblock delayed projects.
+- Prototyped and built a chatbot to validate new product features quickly.
+
+### Before IT · UX Designer (2016 to 2018)
+
+Coordinated the design team and designed digital products and admin systems.
+
+- Built more than four design systems for telecom operators including Vivo, Claro and TIM.
+
+### Earlier work · Graphic designer, web designer, photographer, iOS developer, UI/UX designer (2008 to 2016)
+
+The years in which the design and engineering foundations were laid.
+
+## Education
+
+Software Engineering
+
+## Contact
+
+- Email: maickell@me.com
+- LinkedIn: https://www.linkedin.com/in/mvilela/
+- GitHub: https://github.com/MaickellVilela
+- Location: Southern Brazil (UTC−3)
+- Always open to a conversation about product leadership, design leadership and AI product roles.

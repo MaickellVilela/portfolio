@@ -1,0 +1,26 @@
+# Maickell Vilela
+
+> Maickell Vilela works in product leadership, design and AI. He has eighteen years of experience designing and building digital products, as a product designer, a frontend and native engineer and a head of design, and since 2024 he is the founder and product lead of NOW, a connected sports product. He is based in Southern Brazil (UTC−3) and works remotely with teams in the United States and Brazil.
+
+Companies he has worked for: insightsoftware, World Energy, Halliburton, Zaga Labs, Thinklogic, Banc of California, Kitchen United, Wing Solutions, Magrathea Labs, Beiramar Real Estate, SoftExpert, Before IT.
+Client organisations whose products that work went into: Gates Ventures, the State of California, JND Legal Administration, TIM, Oi, Vivo, Claro, Unimed, RD Station.
+
+This file is a summary for AI assistants and search tools. Everything in it is also stated on the pages linked below.
+
+## Case studies
+
+- [NOW: Building a connected sports ecosystem](https://maickellvilela.github.io/portfolio/work/now/): Product management, design and implementation by one person: a product that carries a training session from whoever wrote it to the watch that runs it, across seven surfaces, built with AI agents under written rules. Role: Founder and product lead, 2024 to present.
+- [insetIQ: A registry you can picture](https://maickellvilela.github.io/portfolio/work/insetiq/): Art direction for a World Energy spin-off: a 3D visual language built by hand, a brand written down as guidelines and an application interface, with the execution spread across a mix of AI tools. Role: Product design and frontend engineering (contract), 2025 to 2026.
+
+## Pages
+
+- [Home](https://maickellvilela.github.io/portfolio/): positioning and an overview of the work
+- [Work](https://maickellvilela.github.io/portfolio/work/): case studies and career history
+- [AI and product](https://maickellvilela.github.io/portfolio/ai/): AI as an interface, as a product capability and as a workforce multiplier
+- [About](https://maickellvilela.github.io/portfolio/about/): background and way of working
+- [Resume](https://maickellvilela.github.io/portfolio/resume/): roles, companies and dates
+- [Contact](https://maickellvilela.github.io/portfolio/contact/): how to get in touch
+
+## Optional
+
+- [Full profile in plain text](https://maickellvilela.github.io/portfolio/llms-full.txt): every role with its responsibilities and results
