@@ -73,8 +73,8 @@
   --text-mega--line-height: 1;
 
   --spacing-gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
-  --spacing-section: clamp(4.5rem, 3rem + 7vw, 9rem);
-  --spacing-section-tight: clamp(2.75rem, 2rem + 4vw, 5.5rem);
+  --spacing-section: clamp(3rem, min(2rem + 4vw, 9svh), 6rem);
+  --spacing-section-tight: clamp(2.25rem, min(1.5rem + 3vw, 6svh), 4rem);
   --spacing-figure: clamp(2rem, 1.5rem + 2vw, 3.5rem);
 
   --container-page: 90rem;

@@ -60,7 +60,7 @@ const paths = computed(() => {
     return {
       d: `${d} Z`,
       index: ring % 4 === 3,
-      opacity: props.fade ? Math.max(0.07, 1 - Math.pow(ring / (props.rings - 1), 0.62)) : 1,
+      opacity: props.fade ? Math.max(0.06, 1 - Math.pow(ring / (props.rings - 1), 0.45)) : 1,
     }
   })
 })

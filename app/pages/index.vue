@@ -4,11 +4,7 @@ import { caseStudies } from '~/data/work'
 
 const now = caseStudies.find((item) => item.slug === 'now')!
 
-const iqFacts = [
-  { value: '4', label: '3D scenes built by hand' },
-  { value: '14', label: 'pages of brand guidelines' },
-  { value: '10', label: 'lists on one table layer' },
-]
+const iq = caseStudies.find((item) => item.slug === 'insetiq')!
 const base = useRuntimeConfig().app.baseURL
 const asset = (file: string) => `${base}work/now/${file}`
 
@@ -114,19 +110,21 @@ const dimensions = [
           <p class="label hidden text-right sm:block">Southern Brazil<br>UTC−3</p>
         </div>
 
-        <h1 id="hero-title" class="mega mt-[clamp(1rem,min(1rem+3vw,5svh),4rem)] max-w-[11ch] text-[clamp(2.25rem,min(1.1rem+7vw,13.5svh),9rem)] [@media(max-height:40rem)_and_(min-width:48rem)]:max-w-[22ch] [@media(max-height:28rem)_and_(min-width:40rem)]:max-w-[26ch] [@media(max-height:28rem)_and_(min-width:40rem)]:text-[clamp(1.75rem,9.5svh,3rem)]">
+        <div class="flex flex-1 flex-col md:justify-center md:pb-[4svh]">
+        <h1 id="hero-title" class="mega mt-[clamp(1rem,min(1rem+3vw,5svh),4rem)] max-w-[11ch] text-[clamp(2.25rem,min(1.1rem+7vw,13.5svh),9rem)] md:max-w-[15ch] md:text-[clamp(2.5rem,min(1rem+4.4vw,10svh),6rem)] [@media(max-height:40rem)_and_(min-width:48rem)]:max-w-[22ch] [@media(max-height:28rem)_and_(min-width:40rem)]:max-w-[26ch] [@media(max-height:28rem)_and_(min-width:40rem)]:text-[clamp(1.75rem,9.5svh,3rem)]">
           I turn complex problems into <span class="voice text-lime">coherent</span> products.
         </h1>
 
-        <div class="grid grid-cols-1 items-end gap-x-gutter gap-y-5 max-md:mt-6 md:mt-auto md:grid-cols-12 md:pt-[clamp(1.5rem,6svh,4rem)]">
-          <p class="text-lead text-ink md:col-span-6 lg:col-span-5 [@media(max-height:28rem)]:text-body">
+        <div class="grid grid-cols-1 gap-y-5 max-md:mt-6 md:mt-[clamp(1.25rem,4svh,2.5rem)] md:gap-y-[clamp(1.25rem,4svh,2.5rem)]">
+          <p class="max-w-[34rem] text-lead text-ink [@media(max-height:28rem)]:text-body">
             Strategy, human experience, engineering and AI, decided together.
             Eighteen years in, with my hands still on the work.
           </p>
-          <div class="flex flex-wrap items-center gap-x-7 gap-y-3 md:col-span-6 md:justify-end lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
             <NuxtLink class="button" to="/work/now">See NOW, the case study</NuxtLink>
             <NuxtLink class="arrow-link" to="/contact">Contact</NuxtLink>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -134,35 +132,36 @@ const dimensions = [
     <!-- 02 · The person: portrait and eighteen years on one scale -->
     <section id="about" data-ruler="About" class="theme-racing overflow-hidden" aria-labelledby="person-title">
       <div class="wrap py-section">
-        <h2 id="person-title" class="display max-w-[14ch]">
-          Designer, engineer, founder. <span class="voice">In that order.</span>
-        </h2>
-
-        <div class="mt-[clamp(3rem,2rem+4vw,6rem)] grid grid-cols-1 items-end gap-x-gutter gap-y-14 lg:grid-cols-12">
-          <figure class="mx-auto w-[min(74vw,20rem)] lg:col-span-4 lg:mx-0 lg:w-full lg:max-w-88 lg:pl-5">
-            <div class="relative">
-              <div class="absolute -top-5 -left-5 h-3/5 w-3/5 bg-pine" aria-hidden="true" />
-              <div class="absolute -right-3 bottom-8 h-28 w-1.5 bg-lime" aria-hidden="true" />
-              <img
-                class="relative w-full"
-                :src="`${base}images/maickell-vilela-colour.webp`"
-                width="366"
-                height="550"
-                loading="lazy"
-                decoding="async"
-                alt="Maickell Vilela, in a dark leather jacket over a white T-shirt."
-              >
-            </div>
-            <figcaption class="label mt-4 text-ink-2">Maickell Vilela · Southern Brazil</figcaption>
-          </figure>
+        <div class="grid grid-cols-1 items-end gap-x-gutter gap-y-10 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <h2 id="person-title" class="h2 max-w-[12ch]">
+              Designer, engineer, founder. <span class="voice">In that order.</span>
+            </h2>
+            <figure class="mx-auto mt-[clamp(1.75rem,5svh,3rem)] w-[min(64vw,17rem)] lg:mx-0 lg:w-[min(100%,calc(clamp(13rem,38svh,28rem)*0.6655))] lg:pl-5">
+              <div class="relative">
+                <div class="absolute -top-5 -left-5 h-3/5 w-3/5 bg-pine" aria-hidden="true" />
+                <div class="absolute -right-3 bottom-8 h-28 w-1.5 bg-lime" aria-hidden="true" />
+                <img
+                  class="relative w-full"
+                  :src="`${base}images/maickell-vilela-colour.webp`"
+                  width="366"
+                  height="550"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Maickell Vilela, in a dark leather jacket over a white T-shirt."
+                >
+              </div>
+              <figcaption class="label mt-4 text-ink-2">Maickell Vilela · Southern Brazil</figcaption>
+            </figure>
+          </div>
 
           <div class="lg:col-span-8 lg:pl-[4%]">
             <p class="lead max-w-136 text-ink">
               I started in graphic design and photography, studied software engineering,
               led a design team, and now lead a product.
             </p>
-            <HomeTrajectoryChart class="mt-[clamp(2rem,1.5rem+2vw,3.5rem)]" />
-            <p class="mt-8"><NuxtLink class="arrow-link" to="/about">About me</NuxtLink></p>
+            <HomeTrajectoryChart class="mt-[clamp(1.25rem,3.5svh,2.5rem)]" />
+            <p class="mt-6"><NuxtLink class="arrow-link" to="/about">About me</NuxtLink></p>
           </div>
         </div>
       </div>
@@ -171,37 +170,22 @@ const dimensions = [
     <!-- 03 · The proof: NOW, in its own colours -->
     <!-- NOW takes the section over: its own ground, mark and lime -->
     <section id="now" data-ruler="NOW, case study" class="theme-now overflow-hidden" aria-labelledby="featured-title">
-      <div class="wrap pt-[clamp(2.5rem,2rem+3vw,5rem)]">
+      <div class="wrap pt-[clamp(1.75rem,5svh,3.5rem)]">
         <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-b border-rule pb-4">
           <p class="label">Case study 01</p>
           <p class="label">Founder and product lead · building since 2024</p>
         </div>
 
         <div class="grid grid-cols-1 gap-x-gutter lg:grid-cols-12">
-          <div class="py-[clamp(2.5rem,2rem+3vw,5rem)] lg:col-span-5">
-            <img class="w-[min(78%,24rem)]" :src="asset('now-logo-two-tone-dark.svg')" width="873" height="207" alt="NOW">
-            <h2 id="featured-title" class="h2 mt-7">
+          <div class="py-[clamp(1.75rem,5svh,3.5rem)] lg:col-span-5">
+            <img class="w-[min(56%,15rem)]" :src="asset('now-logo-two-tone-dark.svg')" width="873" height="207" alt="NOW">
+            <h2 id="featured-title" class="h2 mt-6 max-w-[14ch]">
               <NuxtLink class="text-ink no-underline hover:text-ink" to="/work/now">Building a connected sports ecosystem</NuxtLink>
             </h2>
-            <p class="lead mt-6 max-w-[26ch] text-ink-2">A training session, carried from whoever wrote it to the watch that runs it.</p>
-            <dl class="mt-9 grid grid-cols-3 gap-x-4 border-t border-rule pt-5">
-              <div class="flex flex-col-reverse justify-end">
-                <dt class="mt-1 text-small text-muted">surfaces designed</dt>
-                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">7</dd>
-              </div>
-              <div class="flex flex-col-reverse justify-end">
-                <dt class="mt-1 text-small text-muted">decisions on record</dt>
-                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">13</dd>
-              </div>
-              <div class="flex flex-col-reverse justify-end">
-                <dt class="mt-1 text-small text-muted">person directing AI agents</dt>
-                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">1</dd>
-              </div>
-            </dl>
-            <p class="mt-7 flex items-baseline gap-3 text-small text-ink-2">
-              <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-[#a8f41b]" aria-hidden="true" />
-              iPhone, Apple Watch and Garmin apps published. Stabilisation in progress.
-            </p>
+            <p class="lead mt-5 max-w-[30ch] text-ink-2">A training session, carried from whoever wrote it to the watch that runs it.</p>
+            <ul class="mt-7 flex max-w-[34rem] flex-wrap gap-2" aria-label="What this case shows">
+              <li v-for="theme in now.themes" :key="theme" class="rounded-full border border-ink/35 px-3 py-1.5 font-mono text-micro tracking-label text-ink-2 uppercase">{{ theme }}</li>
+            </ul>
             <p class="mt-8">
               <NuxtLink
                 class="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#a8f41b] px-6 font-semibold text-[#0b0b0c] no-underline transition-colors hover:bg-white hover:text-[#0b0b0c]"
@@ -217,35 +201,29 @@ const dimensions = [
           />
         </div>
 
-        <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-rule py-4 font-mono text-micro text-muted">
-          <p>Web · iPhone · Android · Apple Watch · Garmin · NOW Studio · AI assistants</p>
-          <p>iPhone app, App Store screenshots, sample data</p>
-        </div>
+        <p class="border-t border-rule py-3 text-right font-mono text-micro text-muted">iPhone app, App Store screenshots, sample data</p>
       </div>
     </section>
 
     <!-- insetIQ takes its own section: its lilac ground, its floor, one of its scenes -->
     <section id="insetiq" data-ruler="insetIQ, case study" class="theme-iq relative isolate overflow-hidden" aria-labelledby="insetiq-title">
       <IqIsoGrid class="-z-10 text-[#5d74c9]" />
-      <div class="wrap pt-[clamp(2.5rem,2rem+3vw,5rem)]">
+      <div class="wrap pt-[clamp(1.75rem,5svh,3.5rem)]">
         <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-b border-rule pb-4">
           <p class="label">Case study 02</p>
           <p class="label">Art direction, brand and interface · 2025 to 2026</p>
         </div>
 
         <div class="grid grid-cols-1 items-center gap-x-gutter lg:grid-cols-12">
-          <div class="order-last pb-[clamp(2.5rem,2rem+3vw,5rem)] lg:order-none lg:col-span-6 lg:py-[clamp(2.5rem,2rem+3vw,5rem)]">
-            <IqLogo class="w-[min(60%,14rem)]" />
-            <h2 id="insetiq-title" class="h2 mt-7">
+          <div class="order-last pb-[clamp(1.75rem,5svh,3.5rem)] lg:order-none lg:col-span-6 lg:py-[clamp(1.75rem,5svh,3.5rem)]">
+            <IqLogo class="w-[min(52%,12rem)]" />
+            <h2 id="insetiq-title" class="h2 mt-6">
               <NuxtLink class="text-ink no-underline hover:text-ink" to="/work/insetiq">A registry you can picture</NuxtLink>
             </h2>
-            <p class="lead mt-6 max-w-[30ch] text-ink-2">One person directing, many tools executing: 3D by hand, images and code with AI.</p>
-            <dl class="mt-9 grid grid-cols-3 gap-x-4 border-t border-rule pt-5">
-              <div v-for="fact in iqFacts" :key="fact.label" class="flex flex-col-reverse justify-end">
-                <dt class="mt-1 text-small text-muted">{{ fact.label }}</dt>
-                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">{{ fact.value }}</dd>
-              </div>
-            </dl>
+            <p class="lead mt-5 max-w-[30ch] text-ink-2">One person directing, many tools executing: 3D by hand, images and code with AI.</p>
+            <ul class="mt-7 flex max-w-[34rem] flex-wrap gap-2" aria-label="What this case shows">
+              <li v-for="theme in iq.themes" :key="theme" class="rounded-full border border-ink/35 px-3 py-1.5 font-mono text-micro tracking-label text-ink-2 uppercase">{{ theme }}</li>
+            </ul>
             <p class="mt-8">
               <NuxtLink
                 class="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#02559b] px-6 font-semibold text-white no-underline transition-colors hover:bg-[#1b2233] hover:text-white"
@@ -271,7 +249,7 @@ const dimensions = [
           <h2 id="capabilities-title" class="h2 max-w-[12ch]">Six capabilities. <span class="voice">One system.</span></h2>
           <p class="label max-w-56 text-right max-sm:text-left">Each one points at the evidence behind it</p>
         </div>
-        <HomeCapabilityMap class="mt-[clamp(3rem,2rem+4vw,6rem)]" :items="capabilities" />
+        <HomeCapabilityMap class="mt-[clamp(1.5rem,4svh,3rem)]" :items="capabilities" />
       </div>
     </section>
 
@@ -279,32 +257,32 @@ const dimensions = [
     <section id="ai" data-ruler="AI, three ways" aria-labelledby="ai-title">
       <h2 id="ai-title" class="sr-only">AI shows up in three places</h2>
       <div class="grid grid-cols-1 lg:grid-cols-3">
-        <article class="theme-racing flex flex-col px-gutter py-section-tight lg:min-h-[38rem]">
+        <article class="theme-racing flex flex-col px-gutter py-section-tight lg:min-h-[min(34rem,calc(100svh-8.5rem))]">
           <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] leading-[0.8] font-semibold tracking-[-0.04em] text-lime">1</p>
           <h3 class="h3 mt-5">AI as an interface</h3>
           <p class="mt-3 max-w-88 text-small text-ink-2">{{ dimensions[0]!.line }}</p>
           <!-- A sentence becomes structure -->
-          <AiDiagram class="mt-auto pt-10" kind="interface" />
+          <AiDiagram class="mt-auto pt-6" kind="interface" />
         </article>
 
-        <article class="theme-night flex flex-col px-gutter py-section-tight lg:min-h-[38rem]">
+        <article class="theme-night flex flex-col px-gutter py-section-tight lg:min-h-[min(34rem,calc(100svh-8.5rem))]">
           <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] leading-[0.8] font-semibold tracking-[-0.04em] text-signal">2</p>
           <h3 class="h3 mt-5">AI as a product capability</h3>
           <p class="mt-3 max-w-88 text-small text-ink-2">{{ dimensions[1]!.line }}</p>
           <!-- A model's answer passes three gates before it is kept -->
-          <AiDiagram class="mt-auto pt-10" kind="capability" />
+          <AiDiagram class="mt-auto pt-6" kind="capability" />
         </article>
 
-        <article class="theme-wine flex flex-col px-gutter py-section-tight lg:min-h-[38rem]">
+        <article class="theme-wine flex flex-col px-gutter py-section-tight lg:min-h-[min(34rem,calc(100svh-8.5rem))]">
           <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] leading-[0.8] font-semibold tracking-[-0.04em] text-signal">3</p>
           <h3 class="h3 mt-5">AI as a workforce multiplier</h3>
           <p class="mt-3 max-w-88 text-small text-ink-2">{{ dimensions[2]!.line }}</p>
           <!-- One person, parallel lanes, one gate -->
-          <AiDiagram class="mt-auto pt-10" kind="workforce" />
+          <AiDiagram class="mt-auto pt-6" kind="workforce" />
         </article>
       </div>
       <div class="theme-pine">
-        <p class="wrap py-6 text-right"><NuxtLink class="arrow-link" to="/ai">How I work with AI</NuxtLink></p>
+        <p class="wrap py-4 text-right"><NuxtLink class="arrow-link" to="/ai">How I work with AI</NuxtLink></p>
       </div>
     </section>
   </div>

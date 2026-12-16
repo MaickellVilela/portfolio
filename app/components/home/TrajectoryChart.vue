@@ -92,10 +92,10 @@ const ridges = tracks.map((track) => {
       </div>
 
       <ol class="mt-3 grid">
-        <li v-for="track in ridges" :key="track.name" class="border-b border-ink/15 pt-7">
+        <li v-for="track in ridges" :key="track.name" class="border-b border-ink/15 pt-[clamp(1.125rem,2.3svh,1.75rem)]">
           <div class="relative">
             <svg
-              class="block h-10 w-full md:h-12"
+              class="block h-10 w-full md:h-[clamp(2rem,4.6svh,3rem)]"
               viewBox="0 0 1000 100"
               preserveAspectRatio="none"
               aria-hidden="true"

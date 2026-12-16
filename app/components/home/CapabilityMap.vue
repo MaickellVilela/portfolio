@@ -38,11 +38,12 @@ const ends = [43, 50, 57]
       />
     </svg>
 
-    <ul class="relative grid gap-y-8 lg:order-1 lg:grid-rows-3 lg:pr-[22%]">
+    <ul class="relative grid gap-y-[clamp(1.25rem,3.5svh,2rem)] lg:order-1 lg:grid-rows-3 lg:pr-[22%]">
       <li
         v-for="(item, index) in items.slice(0, 3)"
         :key="item.name"
-        class="flex flex-col justify-center lg:text-right"
+        class="flex flex-col justify-center lg:text-right relative isolate before:pointer-events-none before:absolute before:-inset-x-7 before:-inset-y-4 before:-z-10 before:rounded-[2rem] before:bg-paper before:opacity-0 before:blur-[14px] before:transition-opacity before:duration-200"
+        :class="{ 'before:opacity-100': active === index }"
         @pointerenter="active = index"
         @pointerleave="active = -1"
         @focusin="active = index"
@@ -58,7 +59,7 @@ const ends = [43, 50, 57]
     <!-- The result every capability serves -->
     <div class="relative order-first flex items-center justify-center lg:order-2">
       <TerrainContours
-        class="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[640%] max-w-none -translate-x-1/2 -translate-y-1/2 text-emerald/80 max-lg:w-[500%]"
+        class="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[640%] max-w-none -translate-x-1/2 -translate-y-1/2 text-emerald/45 max-lg:w-[500%]"
         :seed="7"
         :rings="32"
         :inner="74"
@@ -75,11 +76,12 @@ const ends = [43, 50, 57]
       </div>
     </div>
 
-    <ul class="relative grid gap-y-8 lg:order-3 lg:grid-rows-3 lg:pl-[22%]">
+    <ul class="relative grid gap-y-[clamp(1.25rem,3.5svh,2rem)] lg:order-3 lg:grid-rows-3 lg:pl-[22%]">
       <li
         v-for="(item, index) in items.slice(3)"
         :key="item.name"
-        class="flex flex-col justify-center"
+        class="flex flex-col justify-center relative isolate before:pointer-events-none before:absolute before:-inset-x-7 before:-inset-y-4 before:-z-10 before:rounded-[2rem] before:bg-paper before:opacity-0 before:blur-[14px] before:transition-opacity before:duration-200"
+        :class="{ 'before:opacity-100': active === index + 3 }"
         @pointerenter="active = index + 3"
         @pointerleave="active = -1"
         @focusin="active = index + 3"

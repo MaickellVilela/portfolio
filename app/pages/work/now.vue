@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { chapters, decisions, ladder, program, surfaces } from '~/data/now'
+import { chapters, ladder, program, surfaces } from '~/data/now'
+
+const total = chapters.length
 import { caseStudies } from '~/data/work'
 
 const study = caseStudies.find((item) => item.slug === 'now')!
+const appStore = 'https://apps.apple.com/app/id6839010931'
 const asset = (file: string) => `${useRuntimeConfig().app.baseURL}work/now/${file}`
 
 // Shared class strings for the diagrams: flat line art in ink, labelled directly.
@@ -48,6 +51,66 @@ const paths = [
   },
 ]
 
+const tokenTargets = ['Web', 'iPhone', 'Android']
+
+const designPractices = [
+  {
+    name: 'A brand manual built from rules',
+    text: 'Every rule has an id, and the manual and its kit of files are generated from them. It covers the mark, colour, type, sport pictograms and each medium, and ends on one instruction: when a case is not covered, do not invent, record the gap.',
+  },
+  {
+    name: 'Interface rules that name their place',
+    text: 'A short numbered list for each platform, each rule pointing at the one place in code that holds it. Showing and editing a workout is a single component. Semantic colours are kept for meaning, sport colours for sport.',
+  },
+  {
+    name: 'Words under the same control',
+    text: 'A writing guide asks whether a sentence is about the person and whether they would say that word. The vocabulary it settles is checked by tests on every platform, so a term cannot change on one of them.',
+  },
+]
+
+const practices = [
+  {
+    label: 'Memory',
+    name: 'Documentation',
+    items: [
+      'One map of everything written, by product, architecture, release and platform.',
+      'Every platform keeps the same four pages: what it is, requirements, roadmap, status.',
+      'A change updates its documents in the same commit.',
+      'Pages that describe the code are generated from it, and a check fails when they go stale.',
+    ],
+  },
+  {
+    label: 'History',
+    name: 'Version control',
+    items: [
+      'The main branch means decided. Nothing reaches it unbuilt or untested.',
+      'One permanent working copy per platform, so parallel work never collides.',
+      'A checkpoint is tagged before any risky change, and every release that goes out.',
+      'One contract number, raised in one place. iPhone and Android share a version per feature set.',
+    ],
+  },
+  {
+    label: 'People',
+    name: 'Ownership',
+    items: [
+      'One platform per issue. Work across platforms is a parent with one child each.',
+      'The server and the contract belong to the web copy. Others ask in writing.',
+      'Every task ends with a hand-back: verified, not verified, needed from others.',
+      'Decisions reach me as numbered questions, recommended option first.',
+    ],
+  },
+]
+
+// From the top of the pyramid to its base.
+const pyramid = [
+  { name: 'Physical device', text: 'Counts as verified only after it runs on a real device' },
+  { name: 'End to end', text: 'Whole journeys in the browser, on iPhone and on Android' },
+  { name: 'Conformance', text: 'Shared cases every platform must read the same way' },
+  { name: 'Component', text: 'One screen or control, in isolation' },
+  { name: 'Logic', text: 'Rules with no interface: parsing, conversion, validation' },
+]
+const pyramidWidths = ['md:w-[46%]', 'md:w-[59%]', 'md:w-[72%]', 'md:w-[86%]', 'md:w-full']
+
 const lanes = [
   { name: 'Web', text: 'Server, shared model, contract' },
   { name: 'iPhone', text: 'Reference surface' },
@@ -73,10 +136,6 @@ const lessons = [
     title: 'The scarce resource moves to validation.',
     text: 'Building stopped being the constraint. The limit became how much one person can verify on a real device. Planning has to start from that capacity and not from how much can be built.',
   },
-  {
-    title: 'Decided is not done, and built is not proven.',
-    text: 'The discipline I value most is the labelling: built, tested on a device, released, measured. Each word means something different, and a product is led well only when nobody confuses them.',
-  },
 ]
 
 // The opening image is the largest thing on first paint: fetch it early, at the size the screen needs.
@@ -89,7 +148,7 @@ useHead({
 usePageSeo({
   title: 'NOW: building a connected sports ecosystem',
   description:
-    'Case study: founding and leading NOW, which carries a training session from its author to the watch that runs it, across seven surfaces, built with AI agents.',
+    'Case study: product management, design and implementation of NOW by one person. Seven surfaces, a design system and brand manual held by tests, and development run with AI agents.',
   path: '/work/now',
   imageAlt: 'The NOW mark beside a Garmin watch and an Apple Watch.',
   image: 'og/now.png',
@@ -157,23 +216,26 @@ usePageSeo({
             </p>
           </div>
           <div>
-            <h3 class="label">What I decided</h3>
+            <h3 class="label">What I did</h3>
             <p class="h3 mt-2.5 font-normal">
-              To treat the workout as an object that belongs to no vendor, and NOW as the road it
-              travels: one contract, native apps, an adapter per watch, and AI assistants as a way
-              in rather than a rival.
+              Ran product, design and engineering alone, with AI coding agents doing most of the
+              implementation under written rules: one contract for every surface, a design system
+              and a brand manual held by tests, documentation as the team’s memory and a test
+              pyramid on each platform.
             </p>
           </div>
           <div>
             <h3 class="label">What it shows</h3>
             <p class="h3 mt-2.5 font-normal">
-              Product strategy, ecosystem design, brand and experience, AI as an interface, and a
-              way of running development with AI agents. The iPhone, Apple Watch and Garmin apps
-              are published, and trainers plan for their groups on the web.
+              Product management, design and implementation by one person with few resources,
+              and the processes that make that possible without the product falling apart.
             </p>
           </div>
-          <p class="print:hidden">
-            <a class="arrow-link" href="#decisions">Jump to the decisions</a>
+          <p class="flex flex-wrap items-center gap-x-8 gap-y-4 print:hidden">
+            <a class="inline-flex rounded-lg" :href="appStore" rel="noopener" data-external>
+              <img class="h-12 w-auto" :src="asset('app-store-en.svg')" width="120" height="40" alt="Download NOW on the App Store">
+            </a>
+            <a class="arrow-link" href="https://trainwith.now" rel="noopener" data-external>Open NOW on the web</a>
           </p>
         </div>
       </div>
@@ -181,7 +243,7 @@ usePageSeo({
 
     <!-- Index: every chapter on one plate -->
     <div class="theme-racing print:hidden">
-      <CaseChapterRail class="wrap py-section-tight" :chapters="chapters" />
+      <CaseChapterRail class="wrap py-section-tight" :chapters="chapters" label="Nine chapters" />
     </div>
 
     <div>
@@ -191,6 +253,7 @@ usePageSeo({
           id="opportunity"
           theme="theme-pine"
           number="01"
+          :total="total"
           title="The opportunity"
           claim="Recording a workout is a solved habit. Running the session someone else wrote for you is not."
         >
@@ -215,8 +278,7 @@ usePageSeo({
             </p>
             <p>
               I wrote the first-release job in one line: <em>I already have a training
-              plan. I want it on my Apple Watch without rebuilding every session.</em> Every
-              assumption under it was written down as a hypothesis to disprove.
+              plan. I want it on my watch without rebuilding every session.</em>
             </p>
           </div>
 
@@ -252,39 +314,51 @@ usePageSeo({
 
         <!-- 02 -->
         <CaseChapter
-          id="vision"
-          theme="theme-forest"
+          id="strategy"
+          theme="theme-racing"
           number="02"
-          title="Product vision"
-          claim="NOW is not the training plan. It is the common road training moves on."
+          :total="total"
+          title="Vision and strategy"
+          claim="NOW is not the training plan. It is the road training travels on, and the strategy is mostly a way of saying no."
         >
           <div class="prose">
             <p>
               The vision fits in a sentence someone might say out loud: <em>“Send me the workout
               through NOW.”</em> The product should become the ordinary way a session travels
               between the person who wrote it and the watch that runs it, whoever those two are and
-              whatever they wear.
-            </p>
-            <p>
-              That makes NOW infrastructure for a relationship: athlete, trainer, watch and
-              assistant, each keeping what is theirs. It also rules things out, and the vision page
-              says so in plain words. NOW is not an AI personal trainer. It does not replace Apple
-              Fitness or Garmin Connect. It does not sell health data. Joining a trainer is never
+              whatever they wear. That also rules things out. NOW is not an AI personal trainer, it
+              does not replace Apple Fitness or Garmin Connect, and joining a trainer is never
               required.
             </p>
             <p>
-              I wrote twelve principles to hold the product to when a tempting
-              opportunity appears. A few of them: workouts circulate freely; personalisation is the
-              product and access is infrastructure; the athlete is the main beneficiary and not
-              necessarily the payer; no technological lock-in; a new vertical opens on evidence,
-              never on speculation.
+              I drew the strategy as a ladder, from individual utility to a social protocol. A
+              third watch brand, a marketplace, a social feed and paid billing were all proposed at
+              some point. All of them wait, because the step they belong to has not been earned.
+            </p>
+            <p>
+              Every piece of work states a goal, a method and a measure, and any proposal faces
+              three questions: does it strengthen a growth loop or remove a limit, does it have a
+              measure, and does it answer the current horizon? Three yeses and it enters. One no
+              and it waits, written down.
             </p>
           </div>
 
-          <blockquote class="mt-10 max-w-measure border-l-2 border-accent pl-6">
-            <p class="h2 italic">Translate, do not prescribe.</p>
-            <footer class="small mt-3.5">One of the product’s values, and the reason several features were never built.</footer>
-          </blockquote>
+          <CaseFigure
+            number="2"
+            caption="The ladder is a rule for investment, not a roadmap. Nothing higher is funded before the step below it holds."
+          >
+            <ol class="border-t border-ink">
+              <li
+                v-for="step in ladder"
+                :key="step.rung"
+                class="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-0.5 border-b border-rule px-3.5 py-3.5 text-small md:grid-cols-[2rem_14rem_minmax(0,1fr)] md:items-baseline"
+              >
+                <span class="row-span-2 pt-0.5 font-mono text-micro text-muted md:row-span-1">{{ step.rung }}</span>
+                <span :class="titleSmall">{{ step.name }}</span>
+                <span class="text-ink-2">{{ step.line }}</span>
+              </li>
+            </ol>
+          </CaseFigure>
         </CaseChapter>
 
         <!-- 03 -->
@@ -292,6 +366,7 @@ usePageSeo({
           id="ecosystem"
           theme="theme-night"
           number="03"
+          :total="total"
           title="Ecosystem design"
           claim="One product with several surfaces. A new app is a surface and a new watch is an adapter; neither gets its own model."
         >
@@ -311,7 +386,7 @@ usePageSeo({
           </div>
 
           <CaseFigure
-            number="2"
+            number="3"
             caption="Everything passes through one workout object and one contract. That is what lets a session written anywhere run on any supported watch."
            
           >
@@ -363,104 +438,93 @@ usePageSeo({
               </tr>
             </tbody>
           </table>
-        </CaseChapter>
 
-        <!-- 04 -->
-        <CaseChapter
-          id="strategy"
-          theme="theme-racing"
-          number="04"
-          title="Product strategy"
-          claim="Each step gets serious investment only when the step before it already happens without being pushed."
-        >
-          <div class="prose">
+          <div class="prose mt-figure">
             <p>
-              I drew the strategy as a ladder, from individual utility to a social protocol. It is
-              mainly a tool for saying no. A third watch brand, a marketplace, a social feed and
-              paid billing were all proposed at some point. All of them wait, because the step they
-              belong to has not been earned.
-            </p>
-            <p>
-              Every piece of work has to state a goal, a method and a measure. Any proposal faces
-              three questions: does it strengthen a growth loop or remove a limit, does it have a
-              measure, and does it answer the current horizon? Three yeses and it enters. One no
-              and it waits, written down.
-            </p>
-          </div>
-
-          <CaseFigure
-            number="3"
-            caption="The ladder is a rule for investment, not a roadmap. Nothing higher is funded before the step below it holds."
-          >
-            <ol class="border-t border-ink">
-              <li
-                v-for="step in ladder"
-                :key="step.rung"
-                class="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-0.5 border-b border-rule px-3.5 py-3.5 text-small md:grid-cols-[2rem_14rem_minmax(0,1fr)] md:items-baseline"
-              >
-                <span class="row-span-2 pt-0.5 font-mono text-micro text-muted md:row-span-1">{{ step.rung }}</span>
-                <span :class="titleSmall">{{ step.name }}</span>
-                <span class="text-ink-2">{{ step.line }}</span>
-              </li>
-            </ol>
-          </CaseFigure>
-        </CaseChapter>
-
-        <!-- 05 -->
-        <CaseChapter
-          id="experience"
-          theme="theme-now"
-          number="05"
-          title="Experience design"
-          claim="Consistency across seven surfaces is not a styling problem. It is a set of rules about what a workout is and who may change it."
-        >
-          <div class="prose">
-            <p>
-              The visible design is deliberately quiet: a dark ground, one action colour, a bar
-              chart that shows the shape of a session at a glance. The harder design work is in
-              rules of behaviour, each written after a real inconsistency appeared.
-            </p>
-            <ul>
-              <li>
-                <strong>One workout component.</strong> Showing and editing a workout is a single
-                shared component. A defect is fixed there, never in a copy on one screen.
-              </li>
-              <li>
-                <strong>No silent effects.</strong> Nothing changes for an athlete without the
-                trainer knowing, and the reverse. Every change answers with its effect.
-              </li>
-              <li>
-                <strong>Editing edits that workout.</strong> An athlete who edits a session a
-                trainer sent is editing that session, not a copy. The trainer is told and can adopt
-                the change.
-              </li>
-              <li>
-                <strong>Actions end where the result is.</strong> After an action the product goes
-                to the result and marks it. No screen opens on a question.
-              </li>
-              <li>
-                <strong>Limits are said, not enforced by refusing.</strong> If a watch cannot run
-                part of a session, the product says which part and delivers the rest.
-              </li>
-            </ul>
-            <p>
-              Words are part of the interface. A writing guide asks three questions of every
-              sentence: is it about the person, would they say this word, is it true for them right
-              now? It came from a loading message that was accurate about the system and said
-              nothing about the person’s workout. The same care decided vocabulary. In Brazil, the
-              first market, the product avoids the English loanword for a trainer, because there it
-              carries the wrong meaning.
-            </p>
-            <p>
-              The brand follows the same discipline. Its manual gives every element a job: the
-              mark is never redrawn, the step chart appears only where a workout exists, a sport
-              pictogram names a sport and is never decoration. Colour tokens are tested for drift
-              across web, iPhone and Android.
+              The trainer’s surface, NOW Studio, has a deliberately narrow scope: build a week,
+              send it to a group, personalise for one athlete, see what was done. It stops where
+              established tools are already strong, such as billing and client management, so a
+              trainer can use it beside what they have.
             </p>
           </div>
 
           <CaseFigure
             number="4"
+            caption="The trainer’s promise in one image: the workout you prescribe, on every athlete’s watch."
+            note="Public share image for NOW Studio, in Brazilian Portuguese, the product’s first market. Sample names and data."
+          >
+            <img :src="asset('studio-share.webp')" :srcset="`${asset('studio-share-800.webp')} 800w, ${asset('studio-share.webp')} 1200w`" sizes="(min-width: 76rem) 62rem, 92vw" width="1200" height="630" loading="lazy" alt="NOW Studio share image. A headline in Portuguese above a weekly planning grid for a running group, with an Apple Watch, a Garmin watch and a phone showing the trainer’s dashboard.">
+          </CaseFigure>
+        </CaseChapter>
+
+        <!-- 04 -->
+        <CaseChapter
+          id="design"
+          theme="theme-now"
+          number="04"
+          :total="total"
+          title="Design system and brand"
+          claim="Consistency across seven surfaces is not a styling problem. It had to become something a test can fail."
+        >
+          <CaseProblem
+            problem="Every platform is native code, and agents write most of the screens. Left alone, each surface drifts a little: a shade of its own, a button with its own padding, a word nobody chose."
+            answer="One source for every visual decision, generated into each platform and checked by tests. A brand manual and a short set of interface rules cover what a token cannot."
+          />
+
+          <CaseFigure
+            number="5"
+            caption="A colour is decided once. Each platform receives it from a script, and a test fails when a platform no longer matches."
+          >
+            <div
+              :class="[box, 'grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1fr)]']"
+              role="img"
+              aria-label="Diagram. On the left, one token file holds colour roles and the type scale. In the middle, a script generates each platform’s values, which are never copied by hand. On the right, the web, the iPhone app and the Android app each receive them, and a test on each fails when a value drifts."
+            >
+              <div class="p-6" aria-hidden="true">
+                <p class="label">One source</p>
+                <p :class="[titleSmall, 'mt-3.5']">The token file</p>
+                <p class="mt-1 text-small text-ink-2">Colour by role, not by shade. A named type scale.</p>
+              </div>
+              <div :class="[inverse, 'grid content-center gap-2 p-6']" aria-hidden="true">
+                <p :class="['label', onInverse]">Generated</p>
+                <p class="font-display text-h3">Never copied by hand</p>
+                <p :class="['text-small', onInverse]">A script writes each platform’s values</p>
+              </div>
+              <div class="p-6" aria-hidden="true">
+                <p class="label">Held by a test</p>
+                <ul :class="[titleSmall, 'mt-3.5 grid gap-2']">
+                  <li v-for="item in tokenTargets" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+            </div>
+          </CaseFigure>
+
+          <div class="grid grid-cols-1 gap-x-gutter gap-y-9 md:grid-cols-3">
+            <div v-for="item in designPractices" :key="item.name">
+              <h3 :class="titleSmall">{{ item.name }}</h3>
+              <p class="mt-2 text-small text-pretty text-ink-2">{{ item.text }}</p>
+            </div>
+          </div>
+
+          <div class="prose mt-figure">
+            <h3 class="h3">How a screen is reviewed</h3>
+            <p>
+              Review is a procedure, not an opinion. Each platform has been audited screen by
+              screen and state by state against Nielsen’s heuristics, checking that every action a
+              person starts reaches an end they can see. Each finding became an issue with a
+              screenshot. For the larger redesign, every screen gets two proposals, one
+              evolutionary and one ambitious, built as prototypes and reviewed independently
+              before I decide screen by screen.
+            </p>
+            <p>
+              The cheap mistakes are left to machines: a hover state that cannot be told apart
+              from its rest state, text below contrast, a layout that scrolls sideways, a screen
+              that changed without anyone meaning it to.
+            </p>
+          </div>
+
+          <CaseFigure
+            number="6"
             caption="One object, three views. The same six-by-400-metre session on the home screen, as a workout and in the editor."
             note="iPhone app, App Store screenshots, sample data."
           >
@@ -474,7 +538,7 @@ usePageSeo({
           </CaseFigure>
 
           <CaseFigure
-            number="5"
+            number="7"
             caption="On the wrist NOW shows what is next and hands over. The maker’s own player runs the session."
             note="Apple Watch: App Store screenshot. Garmin: Connect IQ simulator capture from the store submission, with sample data in Portuguese."
           >
@@ -485,12 +549,13 @@ usePageSeo({
           </CaseFigure>
         </CaseChapter>
 
-        <!-- 06 -->
+        <!-- 05 -->
         <CaseChapter
           id="conversation"
           theme="theme-navy"
-          number="06"
-          title="Conversational interfaces"
+          number="05"
+          :total="total"
+          title="AI as the interface"
           claim="Language is the input. A validated structure is the only output that counts."
         >
           <div class="prose">
@@ -521,7 +586,7 @@ usePageSeo({
           </div>
 
           <CaseFigure
-            number="6"
+            number="8"
             caption="Two entrances, one door. Whether the sentence is read by NOW’s generator or by someone’s assistant, the result faces the same validation as a workout built by hand."
            
           >
@@ -560,11 +625,12 @@ usePageSeo({
           </div>
         </CaseChapter>
 
-        <!-- 07 -->
+        <!-- 06 -->
         <CaseChapter
           id="engineering"
           theme="theme-pine"
-          number="07"
+          number="06"
+          :total="total"
           title="Engineering and interoperability"
           claim="“Created, but does not open” is a defect. The architecture exists to make that sentence impossible."
         >
@@ -596,51 +662,37 @@ usePageSeo({
 
         </CaseChapter>
 
-        <!-- 08 -->
+        <!-- 07 -->
         <CaseChapter
           id="agents"
           theme="theme-wine"
-          number="08"
-          title="AI-enabled product development"
-          claim="I am the only person on the team. The agents do most of the implementation. The work that stayed mine is deciding, validating and publishing."
+          number="07"
+          :total="total"
+          title="How the work is organised"
+          claim="I am the only person on the team, and agents do most of the implementation. What keeps it coherent is ordinary management, applied without exceptions."
         >
-          <div class="prose">
+          <div class="grid grid-cols-1 gap-x-gutter gap-y-10 md:grid-cols-3">
+            <div v-for="group in practices" :key="group.name">
+              <p class="label text-accent">{{ group.label }}</p>
+              <h3 class="h3 mt-2">{{ group.name }}</h3>
+              <ul class="mt-4 border-t border-rule">
+                <li v-for="item in group.items" :key="item" class="border-b border-rule py-3 text-small text-pretty text-ink-2">{{ item }}</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="prose mt-figure">
             <p>
-              NOW is built by one person directing AI coding agents across five platforms. The
-              useful question is how the work is organised so that it stays coherent.
-            </p>
-            <ul>
-              <li>
-                <strong>One working copy per platform.</strong> Web, iPhone, Android, Apple Watch
-                and Garmin each have their own, with one agent context at a time. The main branch
-                means “decided” and is the single home of the documentation.
-              </li>
-              <li>
-                <strong>Clear ownership.</strong> The server, the shared model and the contract
-                number belong to the web copy. A native agent that needs a server change writes it
-                in its hand-back.
-              </li>
-              <li>
-                <strong>A hand-back at the end of every task.</strong> What was verified, what was
-                not, and what the next person needs to know.
-              </li>
-              <li>
-                <strong>Documentation as memory.</strong> Agents start each conversation with no
-                memory, so the rules, decisions and status live in dated documents. Generated pages
-                are marked “do not edit by hand”, and superseded pages say so.
-              </li>
-            </ul>
-            <p>
-              The limits of autonomy are written down. An agent does not submit to a store, spend
-              money or accept a risk on its own authority. It never writes “tested” for
-              something that was not run. Anything that depends on a device counts as verified only
-              after I have run it on a physical device with the store build. Decisions reach me as
-              numbered questions with the recommended option first, and my answers are recorded.
+              The limits of autonomy are written down. An agent applies a decision alone only
+              when it comes with a recommendation, and records what it chose, the alternatives
+              and how to undo it. Cost, pricing, production, store submissions, security risk and
+              anything irreversible stay with me. No report may say “tested” about something that
+              was not run, and whoever validates a piece of work is never the one who wrote it.
             </p>
           </div>
 
           <CaseFigure
-            number="7"
+            number="9"
             caption="The agents work in parallel and stay in their lane. Everything that is irreversible or outward-facing goes through one person."
            
           >
@@ -670,24 +722,72 @@ usePageSeo({
           </CaseFigure>
         </CaseChapter>
 
-        <!-- 09 -->
+        <!-- 08 -->
         <CaseChapter
           id="quality"
           theme="theme-night"
-          number="09"
-          title="Quality and governance"
+          number="08"
+          :total="total"
+          title="Quality assurance"
           claim="When code is cheap to produce, quality stops being a craft problem and becomes a management one."
         >
+          <CaseProblem
+            problem="Agents can produce a feature on five surfaces in a day. They can also produce five slightly different features, each one passing its own tests."
+            answer="A test pyramid on every platform, a layer of shared cases all of them must read the same way, and one command that has to pass before anything is deployed."
+          />
+
+          <CaseFigure
+            number="10"
+            caption="Each check sits on the cheapest layer that can actually observe the thing. The higher the layer, the fewer the tests and the more each one costs."
+          >
+            <ol class="grid justify-items-center gap-1.5" aria-label="The test pyramid, from the top layer to the base">
+              <li
+                v-for="(layer, i) in pyramid"
+                :key="layer.name"
+                class="grid w-full gap-0.5 border border-ink px-4 py-3 text-center text-small leading-snug"
+                :class="[i === 0 ? inverse : '', pyramidWidths[i]]"
+              >
+                <strong class="font-display text-title-s font-semibold">{{ layer.name }}</strong>
+                <span :class="i === 0 ? onInverse : 'text-ink-2'">{{ layer.text }}</span>
+              </li>
+            </ol>
+          </CaseFigure>
+
           <div class="prose">
             <p>
-              Agents can produce a feature on five surfaces in a day. They can also produce five
-              slightly different features. So quality is managed as a programme: seven initiatives,
-              each owning one question, with a method and a measure.
+              Web, iPhone and Android each carry their own pyramid, several thousand automated
+              tests in all. A feature is written on the web first, then mirrored on iPhone and
+              Android with the same function names and the same test names, so a gap between
+              platforms shows up as a missing test and not as a surprise in someone’s hands.
+            </p>
+            <ul>
+              <li>
+                <strong>Nothing is skipped.</strong> A suite that reports a skipped test fails.
+                A test that cannot run yet is not written as if it had.
+              </li>
+              <li>
+                <strong>An evidence standard.</strong> Every report separates what was observed,
+                what was inferred and what was not verified, and names the command that reproduces
+                it.
+              </li>
+              <li>
+                <strong>Three states, no percentages.</strong> A release criterion is met, not
+                met or not verified, and not verified is the default.
+              </li>
+              <li>
+                <strong>Cost is a product rule.</strong> Anything that can cost money has a
+                written limit, something that enforces it and a number someone reads. The deploy
+                stops when a limit is passed.
+              </li>
+            </ul>
+            <p>
+              The same thinking runs as a programme: seven initiatives, each owning one question
+              about the product, each with a method and a measure.
             </p>
           </div>
 
           <CaseFigure
-            number="8"
+            number="11"
             caption="Seven initiatives, each owning one question about the product."
           >
             <ol class="border-t border-ink">
@@ -703,109 +803,16 @@ usePageSeo({
             </ol>
           </CaseFigure>
 
-          <div class="prose">
-            <p>A few mechanisms matter more than the list.</p>
-            <ul>
-              <li>
-                <strong>An evidence standard.</strong> Every report separates what was observed,
-                what was inferred and what was not verified, and names the command that reproduces
-                it.
-              </li>
-              <li>
-                <strong>Three states, no percentages.</strong> A readiness criterion is met, not
-                met or not verified, and not verified is the default.
-              </li>
-              <li>
-                <strong>Metrics that are allowed to go down.</strong> A score is audited like
-                anything else, and corrected when the audit disagrees with it.
-              </li>
-              <li>
-                <strong>Cost and capacity as product rules.</strong> Anything that can cost money
-                has a written limit, something that enforces it and a number someone reads.
-                Sign-ups and AI usage can be paused or capped without a deploy.
-              </li>
-              <li>
-                <strong>Operation without the founder.</strong> Administration, support and
-                moderation are designed as a guarded area with its own identity and a log of every
-                action, so the product does not depend on one person at a terminal.
-              </li>
-            </ul>
-            <p>
-              The definition of launch is one sentence: a stranger, with nobody helping, goes from
-              hearing about NOW to running a workout on their watch, and can leave, without meeting
-              a dead end or a promise the product does not keep.
-            </p>
-          </div>
         </CaseChapter>
 
-        <!-- 10 -->
-        <CaseChapter
-          id="growth"
-          theme="theme-forest"
-          number="10"
-          title="Growth and community"
-          claim="Growth should come from loops that feed themselves, and from trainers who have their own reason for NOW to continue."
-        >
-          <div class="prose">
-            <p>
-              I planned growth with the vocabulary of systems thinking: stocks, flows, reinforcing
-              and balancing loops. Five loops are named in the product: the link someone shares,
-              the image that travels with it, the assistant that hands over a workout, the trainer
-              who brings a group, and the public library. Each has a stated measure.
-            </p>
-            <p>
-              The trainer loop matters most, because one trainer brings a group. NOW Studio exists
-              for it, with a deliberately narrow scope: build a week, send it to a group,
-              personalise for one athlete, see what was done. It stops where established tools are
-              already strong, such as billing and client management, so a trainer can use it
-              beside what they have.
-            </p>
-            <p>
-              The community plan is a sequence. Trainers first try the product as
-              <strong>pioneers</strong>, and nothing is asked of them: no followers, no publicity.
-              Those who adopt it with their own athletes may become
-              <strong>ambassadors</strong>. The invitation promises nothing the product does not
-              already do.
-            </p>
-            <p>
-              The principle behind it: NOW should help people
-              grow through it, and not simply use them to grow.
-            </p>
-          </div>
-
-          <CaseFigure
-            number="9"
-            caption="The trainer’s promise in one image: the workout you prescribe, on every athlete’s watch."
-            note="Public share image for NOW Studio, in Brazilian Portuguese, the product’s first market. Sample names and data."
-          >
-            <img :src="asset('studio-share.webp')" :srcset="`${asset('studio-share-800.webp')} 800w, ${asset('studio-share.webp')} 1200w`" sizes="(min-width: 76rem) 62rem, 92vw" width="1200" height="630" loading="lazy" alt="NOW Studio share image. A headline in Portuguese above a weekly planning grid for a running group, with an Apple Watch, a Garmin watch and a phone showing the trainer’s dashboard.">
-          </CaseFigure>
-        </CaseChapter>
-
-        <!-- 11 -->
-        <CaseChapter
-          id="decisions"
-          theme="theme-bone"
-          number="11"
-          title="Decisions and trade-offs"
-          claim="Most of these are decisions not to build, to wait, or to change my mind in writing."
-        >
-          <CaseDecisionLog :decisions="decisions" />
-          <div class="prose mt-8">
-            <p>
-              Two of these entries are reversals. I keep them in the log on purpose. A decision
-              record that only shows the decisions that held is not a record.
-            </p>
-          </div>
-        </CaseChapter>
-
-        <!-- 12 -->
+        <!-- 09 -->
         <CaseChapter
           id="lessons"
           theme="theme-racing"
-          number="12"
-          title="Lessons learned"
-          claim="Five things this project taught me about leading a product."
+          number="09"
+          :total="total"
+          title="What it shows"
+          claim="Four things this project taught me about leading a product."
         >
           <ol class="grid max-w-176 gap-9">
             <li v-for="(lesson, i) in lessons" :key="lesson.title" class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2 gap-y-2.5">
@@ -818,6 +825,8 @@ usePageSeo({
 
         <nav class="theme-night print:hidden" aria-label="Continue">
           <div class="wrap flex flex-wrap gap-x-12 gap-y-6 py-12">
+            <a class="arrow-link" href="https://trainwith.now" rel="noopener" data-external>Visit trainwith.now</a>
+            <a class="arrow-link" :href="appStore" rel="noopener" data-external>NOW on the App Store</a>
             <NuxtLink class="arrow-link" to="/ai">How I work with AI across products</NuxtLink>
             <NuxtLink class="arrow-link" to="/contact">Talk about this work</NuxtLink>
           </div>

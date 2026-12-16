@@ -97,10 +97,11 @@ const mockups = [
   { file: 'mock-lanyards.webp', alt: 'The single-colour insetIQ logo printed along dark blue lanyards.', note: 'Stencil, one colour' },
 ]
 
+// Three reasons a cell can have nothing in it, and what each one is to the data.
 const values = [
-  { glyph: '0', name: 'Zero', text: 'A measured value that is zero. Never 0.00.' },
-  { glyph: '–', name: 'Missing', text: 'The value exists but was not provided.' },
-  { glyph: 'N/A', name: 'Not applicable', text: 'The value makes no sense for this record.' },
+  { glyph: '0', name: 'Zero', field: 'Feedstock cultivation emission', truth: 'Measured, and the result is zero', loose: '0.0000' },
+  { glyph: '–', name: 'Missing', field: 'Mass', truth: 'Expected, and not provided yet', loose: '' },
+  { glyph: 'N/A', name: 'Not applicable', field: 'Third party contribution', truth: 'Makes no sense for this record', loose: '' },
 ]
 
 const screens = [
@@ -298,6 +299,11 @@ usePageSeo({
       title="A language of blocks"
       claim="One block is one certificate. Everything the product does is something that happens to a block."
     >
+      <CaseProblem
+        class="mb-10"
+        problem="A certificate for an emission reduction has no physical form. There is nothing to photograph, and a diagram of arrows explains it only to people who already know the market."
+        answer="Give the certificate a body. One block is one unit, and issuing, holding, transferring and retiring become things you can watch happen to it."
+      />
       <div class="prose">
         <p>
           The whole visual language follows from that sentence. Blue and orange are the two sides
@@ -361,6 +367,10 @@ usePageSeo({
       title="The mark, formalised"
       claim="A logo becomes a brand when someone else can apply it without asking. That takes rules."
     >
+      <CaseProblem
+        problem="A logo file answers none of the questions that come up in use: how small it can go, how much room it needs, which version belongs on a dark ground or in one colour."
+        answer="Fourteen pages that answer them once: construction, clear space, four versions, minimum sizes and how much of each colour a layout should carry."
+      />
       <CaseFigure number="5" caption="Construction and clear space. Everything is measured in X, half the height of the symbol.">
         <div class="rounded-xl bg-white p-[clamp(1rem,0.5rem+3vw,3rem)] ring-1 ring-rule">
           <svg class="block w-full" viewBox="-48 -48 308 160" role="img" aria-label="The insetIQ logo on its construction grid, with one X of clear space on every side." focusable="false">
@@ -441,11 +451,15 @@ usePageSeo({
       title="The product interface"
       claim="Behind the landing page is a working tool, dense with contracts, batches and registries. There the brand steps back and the data leads."
     >
-      <div class="prose">
+      <CaseProblem
+        problem="The product is made of lists: contracts, batches, transfers, proofs of sustainability. They did not behave alike. Filtering changed from page to page, and row actions and column settings sat in different places."
+        answer="One table layer under all ten lists. The same search and quick filters, row actions and column settings in a single pinned column, columns that flex to the window, and no sideways scroll."
+      />
+      <div class="prose mt-10">
         <p>
-          I redesigned the application as a prototype that runs: a compact layout, one way to
-          filter a list, one way to preview a record, and a single table layer under every list in
-          the product. The names and figures in these screens are sample data.
+          I redesigned the application as a prototype that runs, with a compact layout that uses
+          the whole screen and one way to preview a record beside its list. The names and figures
+          in these screens are sample data.
         </p>
       </div>
 
@@ -481,26 +495,67 @@ usePageSeo({
         </div>
       </CaseFigure>
 
-      <div class="mt-figure grid grid-cols-1 gap-x-gutter gap-y-10 lg:grid-cols-9">
-        <div class="lg:col-span-5">
-          <p class="label">A rule small enough to remember</p>
-          <dl class="mt-4 grid grid-cols-3 gap-3">
-            <div v-for="value in values" :key="value.name" class="flex flex-col rounded-lg bg-[#f7f8fc] p-4">
-              <dd class="order-first font-display text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-none font-semibold tracking-[-0.04em] text-accent">{{ value.glyph }}</dd>
-              <dt class="mt-3 font-display text-title-s">{{ value.name }}</dt>
-              <dd class="mt-1 text-small text-ink-2">{{ value.text }}</dd>
-            </div>
-          </dl>
+      <div class="mt-figure">
+        <h3 class="h3">Three kinds of nothing</h3>
+        <div class="prose mt-5">
+          <p>
+            This is where an engineering habit shaped the design. A cell can have nothing in it
+            for three different reasons, and to the data they are three different things: a
+            measurement that came out as zero, a value that is expected and has not arrived, and
+            a field that does not apply to the record. In a registry the difference matters,
+            because a figure on screen ends up in a sustainability claim. A missing emission
+            value read as zero is a claim nobody measured.
+          </p>
+          <p>
+            So I named the three cases, gave each one a single way to appear, and put the
+            formatting in one small module that every table cell, preview and form reads from.
+            A zero is written <strong>0</strong>, never padded to 0.0000, because decimals
+            suggest a precision the number does not have.
+          </p>
         </div>
-        <div class="lg:col-span-4">
-          <p class="label">Handed over as a kit</p>
-          <ul class="mt-4 border-t border-ink">
-            <li v-for="item in kit" :key="item.name" class="border-b border-rule py-3">
-              <span class="block font-display text-title-s">{{ item.name }}</span>
-              <span class="block text-small text-ink-2">{{ item.text }}</span>
-            </li>
-          </ul>
+      </div>
+
+      <CaseFigure number="8" caption="The same three records, drawn loosely and drawn by the rule. On the left a reader has to guess; on the right the cell says which kind of nothing it is.">
+        <div class="overflow-hidden rounded-xl bg-[#f7f8fc] ring-1 ring-rule">
+          <table class="w-full border-collapse text-left text-small">
+            <caption class="sr-only">How a zero, a missing value and a value that does not apply are displayed, without the rule and with it</caption>
+            <thead>
+              <tr class="border-b border-rule">
+                <th scope="col" class="label px-4 py-3 max-sm:hidden">Field</th>
+                <th scope="col" class="label px-4 py-3">What is true</th>
+                <th scope="col" class="label px-4 py-3 text-right">Drawn loosely</th>
+                <th scope="col" class="label px-4 py-3 text-right text-accent">By the rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="value in values" :key="value.name" class="border-b border-rule align-middle last:border-b-0">
+                <td class="px-4 py-4 text-ink-2 max-sm:hidden">{{ value.field }}</td>
+                <th scope="row" class="px-4 py-4 font-normal">
+                  <span class="block font-display text-title-s">{{ value.name }}</span>
+                  <span class="block text-ink-2">{{ value.truth }}</span>
+                </th>
+                <td class="px-4 py-4 text-right font-mono text-muted">
+                  <template v-if="value.loose">{{ value.loose }}</template>
+                  <span v-else class="inline-block rounded border border-dashed border-ink/35 px-2 py-0.5 text-micro">empty</span>
+                </td>
+                <td class="px-4 py-4 text-right font-display text-[clamp(1.5rem,1.2rem+1.4vw,2.5rem)] leading-none font-semibold tracking-[-0.03em] text-accent">{{ value.glyph }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </CaseFigure>
+
+      <div class="mt-figure">
+        <CaseProblem
+          problem="A prototype that works on my machine changes nothing in the product. The team maintaining the application had to be able to rebuild every list the same way, without me in the room."
+          answer="The table layer left the prototype as a kit, with its documents, a working example and a prompt an AI assistant can follow to migrate an existing table."
+        />
+        <ul class="mt-8 grid grid-cols-1 gap-x-gutter border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
+          <li v-for="item in kit" :key="item.name" class="border-b border-rule py-3 lg:border-b-0">
+            <span class="block font-display text-title-s">{{ item.name }}</span>
+            <span class="block text-small text-ink-2">{{ item.text }}</span>
+          </li>
+        </ul>
       </div>
     </CaseChapter>
 
