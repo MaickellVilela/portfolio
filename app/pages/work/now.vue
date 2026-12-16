@@ -433,7 +433,6 @@ usePageSeo({
           <CaseFigure
             number="4"
             caption="The trainer’s promise in one image: the workout you prescribe, on every athlete’s watch."
-            note="Public share image for NOW Studio, in Brazilian Portuguese, the product’s first market. Sample names and data."
           >
             <img :src="asset('studio-share.webp')" :srcset="`${asset('studio-share-800.webp')} 800w, ${asset('studio-share.webp')} 1200w`" sizes="(min-width: 76rem) 62rem, 92vw" width="1200" height="630" loading="lazy" alt="NOW Studio share image. A headline in Portuguese above a weekly planning grid for a running group, with an Apple Watch, a Garmin watch and a phone showing the trainer’s dashboard.">
           </CaseFigure>
@@ -500,7 +499,6 @@ usePageSeo({
           <CaseFigure
             number="6"
             caption="One object, three views. The same six-by-400-metre session on the home screen, as a workout and in the editor."
-            note="iPhone app, App Store screenshots, sample data."
           >
             <CasePhoneStage
               :shots="[
@@ -514,7 +512,6 @@ usePageSeo({
           <CaseFigure
             number="7"
             caption="On the wrist NOW shows what is next and hands over. The maker’s own player runs the session."
-            note="Apple Watch: App Store screenshot. Garmin: Connect IQ simulator capture from the store submission, with sample data in Portuguese."
           >
             <CaseWatchStage
               :apple="{ src: asset('watch-workouts.webp'), alt: 'NOW on Apple Watch, listing today’s interval session and a strength session.' }"

@@ -241,7 +241,7 @@ usePageSeo({
           need to believe a claim before they read how it works.
         </p>
       </div>
-      <CaseFigure number="1" caption="The landing page as it runs today. The hero is a live 3D scene that answers the pointer.">
+      <CaseFigure number="1" caption="The hero is a live 3D scene that answers the pointer, so the first thing a visitor does is handle a certificate.">
         <IqBrowserFrame address="insetiq.com">
           <img
             class="block w-full"
@@ -458,8 +458,7 @@ usePageSeo({
       <div class="prose mt-10">
         <p>
           I redesigned the application as a prototype that runs, with a compact layout that uses
-          the whole screen and one way to preview a record beside its list. The names and figures
-          in these screens are sample data.
+          the whole screen and one way to preview a record beside its list.
         </p>
       </div>
 

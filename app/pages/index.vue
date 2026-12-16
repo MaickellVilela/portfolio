@@ -211,7 +211,6 @@ const dimensions = [
               <span v-if="i" class="text-muted" aria-hidden="true">/</span>{{ theme }}
             </li>
           </ul>
-          <p class="font-mono text-micro text-muted">iPhone app, App Store screenshots, sample data</p>
         </div>
       </div>
     </section>
