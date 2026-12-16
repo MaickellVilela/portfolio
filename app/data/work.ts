@@ -15,6 +15,8 @@ export interface CaseStudy {
   role: string
   period: string
   themes: string[]
+  /** Image for the work index, in public/work/<slug>/, with its size. */
+  cover: { file: string; width: number; height: number }
   published: boolean
 }
 
@@ -27,6 +29,18 @@ export const caseStudies: CaseStudy[] = [
     role: 'Founder and product lead',
     period: '2024 to present',
     themes: ['Product strategy', 'Ecosystem design', 'AI-native product', 'AI-enabled operations'],
+    cover: { file: 'now-share.webp', width: 1200, height: 630 },
+    published: true,
+  },
+  {
+    slug: 'insetiq',
+    title: 'insetIQ',
+    subtitle: 'A registry you can picture',
+    deck: 'Art direction for a World Energy spin-off: a 3D visual language built by hand, a brand written down as guidelines and an application interface, with the execution spread across a mix of AI tools.',
+    role: 'Product design and frontend engineering (contract)',
+    period: '2025 to 2026',
+    themes: ['Art direction', '3D and motion', 'Brand', 'Product interface', 'AI-enabled operations'],
+    cover: { file: 'site-hero-1200.webp', width: 1200, height: 675 },
     published: true,
   },
 ]

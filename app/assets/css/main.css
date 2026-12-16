@@ -219,6 +219,55 @@
   --focus: #9db8ff;
 }
 
+/* insetIQ: the lilac ground of its 3D scenes, its blues, and warm accents. */
+.theme-iq {
+  --paper: #d6def5;
+  --paper-2: #c7d1f0;
+  --ink: #1b2233;
+  --ink-2: #333c52;
+  --muted: #475069;
+  --rule: #aebbe4;
+  --accent: #02559b;
+  --accent-ink: #013f78;
+  --focus: #02559b;
+}
+
+.theme-iq-white {
+  --paper: #f7f8fc;
+  --paper-2: #eceff8;
+  --ink: #1b2233;
+  --ink-2: #333c52;
+  --muted: #556079;
+  --rule: #d5dbec;
+  --accent: #0265b5;
+  --accent-ink: #014c8a;
+  --focus: #0265b5;
+}
+
+.theme-iq-deep {
+  --paper: #042b56;
+  --paper-2: #073767;
+  --ink: #eef3ff;
+  --ink-2: #d3e0f7;
+  --muted: #a9c2ea;
+  --rule: #1d4f85;
+  --accent: #fcd34d;
+  --accent-ink: #fde68a;
+  --focus: #fcd34d;
+}
+
+.theme-iq-slate {
+  --paper: #232833;
+  --paper-2: #2e3441;
+  --ink: #f1f3f8;
+  --ink-2: #d6dbe7;
+  --muted: #a8b1c4;
+  --rule: #434b5c;
+  --accent: #ffa62a;
+  --accent-ink: #fcd34d;
+  --focus: #ffa62a;
+}
+
 /* Older name, kept for the pages that still use it. */
 .theme-dark {
   --paper: #07140f;

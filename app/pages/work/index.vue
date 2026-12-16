@@ -7,7 +7,7 @@ const asset = (slug: string, file: string) => `${useRuntimeConfig().app.baseURL}
 usePageSeo({
   title: 'Selected work',
   description:
-    'Work by Maickell Vilela: the NOW case study, a connected sports ecosystem, and eighteen years across design, research, engineering and leadership.',
+    'Work by Maickell Vilela: case studies on NOW, a connected sports ecosystem, and insetIQ, a brand and product interface, with eighteen years of history behind them.',
   path: '/work',
 })
 </script>
@@ -16,8 +16,8 @@ usePageSeo({
   <div>
     <PageHead
       label="Selected work"
-      title="One case in depth, and the history behind it."
-      deck="I would rather show one product thoroughly than ten in thumbnails. NOW is the first full case study. Others will follow as their material is cleared for publication."
+      title="A few cases in depth, and the history behind them."
+      deck="I would rather show a few products thoroughly than ten in thumbnails. Others will follow as their material is cleared for publication."
     />
 
     <section class="wrap" aria-labelledby="cases-title">
@@ -31,7 +31,7 @@ usePageSeo({
           <p class="font-mono text-micro text-muted">{{ String(i + 1).padStart(2, '0') }}</p>
           <h3 class="h2 mt-3">
             <NuxtLink class="no-underline hover:underline hover:decoration-2" :to="`/work/${item.slug}`">
-              {{ item.title }}: {{ item.subtitle.toLowerCase() }}
+              {{ item.title }}: {{ item.subtitle.charAt(0).toLowerCase() + item.subtitle.slice(1) }}
             </NuxtLink>
           </h3>
           <p class="mt-5 max-w-136 text-ink-2">{{ item.deck }}</p>
@@ -43,7 +43,7 @@ usePageSeo({
           <NuxtLink class="arrow-link" :to="`/work/${item.slug}`">Read the case study</NuxtLink>
         </div>
         <NuxtLink class="block self-center lg:col-span-7" :to="`/work/${item.slug}`" tabindex="-1" aria-hidden="true">
-          <img class="w-full" :src="asset(item.slug, 'now-share.webp')" width="1200" height="630" alt="">
+          <img class="w-full" :class="item.slug !== 'now' && 'rounded-xl'" :src="asset(item.slug, item.cover.file)" :width="item.cover.width" :height="item.cover.height" alt="">
         </NuxtLink>
       </article>
     </section>

@@ -3,6 +3,12 @@ import { site } from '~/data/site'
 import { caseStudies } from '~/data/work'
 
 const now = caseStudies.find((item) => item.slug === 'now')!
+
+const iqFacts = [
+  { value: '4', label: '3D scenes built by hand' },
+  { value: '14', label: 'pages of brand guidelines' },
+  { value: '10', label: 'lists on one table layer' },
+]
 const base = useRuntimeConfig().app.baseURL
 const asset = (file: string) => `${base}work/now/${file}`
 
@@ -214,6 +220,46 @@ const dimensions = [
         <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-rule py-4 font-mono text-micro text-muted">
           <p>Web · iPhone · Android · Apple Watch · Garmin · NOW Studio · AI assistants</p>
           <p>iPhone app, App Store screenshots, sample data</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- insetIQ takes its own section: its lilac ground, its floor, one of its scenes -->
+    <section id="insetiq" data-ruler="insetIQ, case study" class="theme-iq relative isolate overflow-hidden" aria-labelledby="insetiq-title">
+      <IqIsoGrid class="-z-10 text-[#5d74c9]" />
+      <div class="wrap pt-[clamp(2.5rem,2rem+3vw,5rem)]">
+        <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-b border-rule pb-4">
+          <p class="label">Case study 02</p>
+          <p class="label">Art direction, brand and interface · 2025 to 2026</p>
+        </div>
+
+        <div class="grid grid-cols-1 items-center gap-x-gutter lg:grid-cols-12">
+          <div class="order-last pb-[clamp(2.5rem,2rem+3vw,5rem)] lg:order-none lg:col-span-6 lg:py-[clamp(2.5rem,2rem+3vw,5rem)]">
+            <IqLogo class="w-[min(60%,14rem)]" />
+            <h2 id="insetiq-title" class="h2 mt-7">
+              <NuxtLink class="text-ink no-underline hover:text-ink" to="/work/insetiq">A registry you can picture</NuxtLink>
+            </h2>
+            <p class="lead mt-6 max-w-[30ch] text-ink-2">One person directing, many tools executing: 3D by hand, images and code with AI.</p>
+            <dl class="mt-9 grid grid-cols-3 gap-x-4 border-t border-rule pt-5">
+              <div v-for="fact in iqFacts" :key="fact.label" class="flex flex-col-reverse justify-end">
+                <dt class="mt-1 text-small text-muted">{{ fact.label }}</dt>
+                <dd class="font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">{{ fact.value }}</dd>
+              </div>
+            </dl>
+            <p class="mt-8">
+              <NuxtLink
+                class="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#02559b] px-6 font-semibold text-white no-underline transition-colors hover:bg-[#1b2233] hover:text-white"
+                to="/work/insetiq"
+              >Read the case study <span aria-hidden="true">→</span></NuxtLink>
+            </p>
+          </div>
+          <IqLoopVideo
+            class="lg:col-span-6"
+            :zoom="1.3"
+            :src="`${base}work/insetiq/hub.mp4`"
+            :poster="`${base}work/insetiq/hub-poster.webp`"
+            label="Many small blue, orange and glass blocks rising and settling into a single cube."
+          />
         </div>
       </div>
     </section>
