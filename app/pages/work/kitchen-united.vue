@@ -92,7 +92,7 @@ usePageSeo({
     <!-- Opening: the kiosk itself, on the product's warm paper -->
     <header id="overview" data-ruler="Overview" class="theme-ku overflow-hidden">
       <div class="wrap grid grid-cols-1 items-end gap-x-gutter pt-[clamp(2.5rem,2rem+3vw,5rem)] lg:grid-cols-12">
-        <div class="pb-[clamp(2.5rem,2rem+3vw,5rem)] lg:col-span-7">
+        <div class="pb-[clamp(2.5rem,2rem+3vw,5rem)] lg:col-span-6 lg:self-center">
           <p class="label">
             <NuxtLink class="text-inherit" to="/work">Work</NuxtLink> <span aria-hidden="true">/</span> Case study
           </p>
@@ -100,10 +100,10 @@ usePageSeo({
           <p class="lead mt-7 max-w-measure">{{ study.deck }}</p>
         </div>
         <img
-          class="mx-auto block h-auto w-[min(86%,26rem)] self-end mix-blend-multiply lg:col-span-5 lg:mb-[-10%] lg:w-[min(100%,36rem)]"
+          class="mx-auto block h-auto w-[min(96%,30rem)] self-end lg:col-span-6 lg:h-[min(54rem,calc(100svh-6.5rem))] lg:w-auto lg:max-w-full"
           :src="asset('kiosk-stand.webp')"
-          width="906"
-          height="1400"
+          width="841"
+          height="1226"
           fetchpriority="high"
           alt="A free-standing self-service kiosk with a tall touchscreen and a card reader. The screen reads Order and Pay Here, with a button to continue."
         >
