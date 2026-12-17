@@ -219,6 +219,44 @@
   --focus: #9db8ff;
 }
 
+/* NOW: its neutrals and its Ultraviolet, so the case opens in the product's
+   own colours before it joins the portfolio's. */
+.theme-now-graphite {
+  --paper: #1c1c1e;
+  --paper-2: #2a2a2d;
+  --ink: #f4f4f5;
+  --ink-2: #d4d4d8;
+  --muted: #a1a1aa;
+  --rule: #3f3f46;
+  --accent: #c4ed43;
+  --accent-ink: #d6f47a;
+  --focus: #9db8ff;
+}
+
+.theme-now-paper {
+  --paper: #f4f4f5;
+  --paper-2: #e4e4e7;
+  --ink: #0b0b0c;
+  --ink-2: #2a2a2d;
+  --muted: #5b5b63;
+  --rule: #d4d4d8;
+  --accent: #5a3fd0;
+  --accent-ink: #4530a8;
+  --focus: #5a3fd0;
+}
+
+.theme-now-violet {
+  --paper: #23154f;
+  --paper-2: #2f1d68;
+  --ink: #f4f4f5;
+  --ink-2: #dcd6f3;
+  --muted: #b3a8dd;
+  --rule: #46338a;
+  --accent: #c4ed43;
+  --accent-ink: #d6f47a;
+  --focus: #c4ed43;
+}
+
 /* insetIQ: the lilac ground of its 3D scenes, its blues, and warm accents. */
 .theme-iq {
   --paper: #d6def5;

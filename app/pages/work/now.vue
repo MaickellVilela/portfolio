@@ -180,6 +180,7 @@ usePageSeo({
     </header>
 
     <!-- Executive brief: the whole case in under a minute -->
+    <div class="theme-now-graphite">
     <section class="wrap py-[clamp(3rem,2.5rem+3vw,5.5rem)]" aria-labelledby="brief-title">
       <div class="grid grid-cols-1 gap-x-gutter gap-y-10 lg:grid-cols-12">
         <div class="lg:col-span-4">
@@ -242,8 +243,9 @@ usePageSeo({
     </section>
 
     <!-- Index: every chapter on one plate -->
-    <div class="theme-racing print:hidden">
-      <CaseChapterRail class="wrap py-section-tight" :chapters="chapters" label="Nine chapters" />
+    <div class="print:hidden">
+      <CaseChapterRail class="wrap pb-section-tight" :chapters="chapters" label="Nine chapters" />
+    </div>
     </div>
 
     <div>
@@ -251,7 +253,7 @@ usePageSeo({
         <!-- 01 -->
         <CaseChapter
           id="opportunity"
-          theme="theme-pine"
+          theme="theme-now-paper"
           number="01"
           :total="total"
           title="The opportunity"
@@ -306,7 +308,7 @@ usePageSeo({
         <!-- 02 -->
         <CaseChapter
           id="strategy"
-          theme="theme-racing"
+          theme="theme-now-violet"
           number="02"
           :total="total"
           title="Vision and strategy"
@@ -351,7 +353,7 @@ usePageSeo({
         <!-- 03 -->
         <CaseChapter
           id="ecosystem"
-          theme="theme-night"
+          theme="theme-navy"
           number="03"
           :total="total"
           title="Ecosystem design"
@@ -521,8 +523,8 @@ usePageSeo({
             caption="On the wrist NOW shows what is next and hands over. The maker’s own player runs the session."
           >
             <CaseWatchStage
-              :apple="{ src: asset('watch-workouts.webp'), alt: 'NOW on Apple Watch, listing today’s interval session and a strength session.' }"
-              :garmin="{ src: asset('garmin-list-today.webp'), alt: 'NOW on a round Garmin watch, showing today’s easy run as the first of six items.' }"
+              :apple="{ src: asset('watch-apple.webp'), alt: 'NOW on an Apple Watch Ultra, listing a custom swim interval session.' }"
+              :garmin="{ src: asset('watch-garmin.webp'), alt: 'NOW on a Garmin Fenix, showing today’s easy run as the first of six items.' }"
             />
           </CaseFigure>
         </CaseChapter>
@@ -530,7 +532,7 @@ usePageSeo({
         <!-- 05 -->
         <CaseChapter
           id="conversation"
-          theme="theme-navy"
+          theme="theme-wine"
           number="05"
           :total="total"
           title="AI as the interface"
@@ -613,7 +615,7 @@ usePageSeo({
         <!-- 07 -->
         <CaseChapter
           id="agents"
-          theme="theme-wine"
+          theme="theme-navy"
           number="07"
           :total="total"
           title="How the work is organised"
