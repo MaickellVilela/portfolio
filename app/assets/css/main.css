@@ -331,6 +331,43 @@
   --focus: #f5e400;
 }
 
+/* Gates Ventures study site: its grey, navy, blue and red. */
+.theme-gv {
+  --paper: #eff2f3;
+  --paper-2: #e2e6e8;
+  --ink: #282835;
+  --ink-2: #3f3f42;
+  --muted: #5f6068;
+  --rule: #cdced6;
+  --accent: #b71d2a;
+  --accent-ink: #951521;
+  --focus: #2f5894;
+}
+
+.theme-gv-white {
+  --paper: #ffffff;
+  --paper-2: #eff2f3;
+  --ink: #282835;
+  --ink-2: #3f3f42;
+  --muted: #5f6068;
+  --rule: #dcdde3;
+  --accent: #b71d2a;
+  --accent-ink: #951521;
+  --focus: #2f5894;
+}
+
+.theme-gv-ink {
+  --paper: #282835;
+  --paper-2: #33334a;
+  --ink: #ffffff;
+  --ink-2: #dfe0e6;
+  --muted: #b4b5c0;
+  --rule: #4b4c5e;
+  --accent: #f0a3a9;
+  --accent-ink: #f6bfc3;
+  --focus: #ffffff;
+}
+
 /* insetIQ: the lilac ground of its 3D scenes, its blues, and warm accents. */
 .theme-iq {
   --paper: #d6def5;

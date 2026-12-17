@@ -83,6 +83,18 @@ export const caseStudies: CaseStudy[] = [
     theme: 'theme-oi',
     published: true,
   },
+  {
+    slug: 'gates-ventures',
+    title: 'Gates Ventures',
+    subtitle: 'A study built to be read',
+    deck: 'Front-end for a long scientific study commissioned by Gates Ventures: four page templates, content its editors can change, and access limited to the people it was written for.',
+    role: 'Frontend Developer, at Thinklogic',
+    period: '2023',
+    themes: ['Front-end engineering', 'Nuxt 3 and TypeScript', 'Headless CMS', 'Authentication', 'Responsive build', 'Automated tests'],
+    cover: { file: 'cover.webp', width: 1600, height: 900 },
+    theme: 'theme-gv',
+    published: true,
+  },
 ]
 
 export interface Experience {
@@ -113,12 +125,22 @@ export const experience: Experience[] = [
     organisation: 'insightsoftware',
     title: 'Product design and frontend engineering',
     summary: 'Enterprise analytics and reporting products.',
+    points: [
+      'Led the redesign of the data-source editor, starting from the part users criticised most in research.',
+      'Rebuilt the modelling canvas so a model shows its fields, joins and keys, and keeps the layout a person gives it.',
+      'Delivered the redesign as a working prototype on the design system being created for the product’s new brand.',
+    ],
   },
   {
     period: '2025 to 2026',
     organisation: 'World Energy',
     title: 'Product design and frontend engineering (contract)',
-    summary: 'Brand, website and application interface.',
+    summary: 'Brand, website and application interface for insetIQ, a World Energy spin-off.',
+    points: [
+      'Directed the visual identity and a 3D visual language built by hand, and wrote the brand guidelines.',
+      'Designed and built the website, with the execution spread across a mix of AI tools under one art direction.',
+      'Put the application’s ten lists on one table layer, handed to the product team as a documented kit.',
+    ],
   },
   {
     period: '2024 to 2025',
