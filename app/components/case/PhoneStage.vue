@@ -22,10 +22,6 @@ const pose = computed(() => (props.layout === 'stagger' ? stagger : turned))
     class="relative isolate overflow-hidden bg-now-ink"
     :class="layout === 'stagger' ? 'max-lg:h-[clamp(16rem,10rem+40vw,30rem)]' : 'pb-[clamp(1.5rem,1rem+3vw,4rem)]'"
   >
-    <!-- Light from behind the devices -->
-    <div class="pointer-events-none absolute top-[18%] left-1/2 -z-10 h-[70%] w-[62%] -translate-x-1/2 rounded-[50%] bg-lime/35 blur-[clamp(3rem,8vw,7rem)]" aria-hidden="true" />
-    <div class="pointer-events-none absolute top-[30%] left-1/2 -z-10 h-[45%] w-[28%] -translate-x-1/2 rounded-[50%] bg-lime/40 blur-[clamp(2rem,5vw,4rem)]" aria-hidden="true" />
-
     <div
       class="mx-auto grid grid-cols-3 items-start gap-[clamp(0.25rem,1.5vw,1.5rem)] pt-[clamp(1.5rem,1rem+3vw,4rem)] [perspective:1800px]"
       :class="layout === 'stagger' ? 'w-full lg:absolute lg:inset-x-0 lg:top-0' : 'w-[min(92%,54rem)]'"

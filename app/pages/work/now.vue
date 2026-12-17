@@ -523,7 +523,7 @@ usePageSeo({
             caption="On the wrist NOW shows what is next and hands over. The maker’s own player runs the session."
           >
             <CaseWatchStage
-              :apple="{ src: asset('watch-apple.webp'), alt: 'NOW on an Apple Watch Ultra, listing a custom swim interval session.' }"
+              :apple="{ src: asset('watch-apple.webp'), alt: 'NOW on an Apple Watch Ultra, listing a pool swim and an outdoor run.' }"
               :garmin="{ src: asset('watch-garmin.webp'), alt: 'NOW on a Garmin Fenix, showing today’s easy run as the first of six items.' }"
             />
           </CaseFigure>

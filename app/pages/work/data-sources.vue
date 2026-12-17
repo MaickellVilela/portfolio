@@ -113,7 +113,7 @@ usePageSeo({
     <header
       id="overview"
       data-ruler="Overview"
-      class="theme-ds bg-[radial-gradient(90%_80%_at_85%_0%,rgba(197,38,126,0.34),transparent_70%),radial-gradient(70%_70%_at_0%_100%,rgba(70,33,124,0.75),transparent_72%)]"
+      class="theme-ds"
     >
       <div class="wrap pt-[clamp(2.5rem,2rem+3vw,5rem)] pb-[clamp(2.5rem,2rem+3vw,5rem)]">
         <p class="label">
