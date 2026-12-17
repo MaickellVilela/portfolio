@@ -43,7 +43,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Product design and frontend engineering (contract)',
     period: '2025 to 2026',
     themes: ['Art direction', '3D and motion', 'Brand guidelines', 'Product interface', 'Frontend engineering', 'AI-assisted execution'],
-    cover: { file: 'site-hero-1200.webp', width: 1200, height: 675 },
+    cover: { file: 'cover.webp', width: 1600, height: 900 },
     theme: 'theme-iq',
     published: true,
   },
