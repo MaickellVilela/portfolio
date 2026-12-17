@@ -276,7 +276,7 @@ usePageSeo({
       claim="The software was offered to other operators as MixOS, a family of eight products. A product built for one brand had to become something another brand could wear."
     >
       <CaseFigure number="4" caption="The operator’s console. One store sells through several ordering platforms; each can be paused with a reason and comes back on its own at a set time.">
-        <img class="block w-full rounded-xl ring-1 ring-rule" :src="asset('platform-status.webp')" width="2000" height="853" loading="lazy" alt="The operator’s console, MyMix, on the Platform Status page of a store. A table lists six ordering platforms with a status of active, paused or closed, the reason, and when each will be activated again.">
+        <img class="block w-full rounded-xl ring-1 ring-rule" :src="asset('platform-status.webp')" width="2000" height="1125" loading="lazy" alt="The operator’s console, MyMix, on the Platform Status page of a store. A table lists six ordering platforms with a status of active, paused or closed, the reason, and when each will be activated again.">
       </CaseFigure>
 
       <ul class="grid grid-cols-2 gap-x-gutter border-t border-ink sm:grid-cols-4">
