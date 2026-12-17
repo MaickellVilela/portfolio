@@ -40,6 +40,7 @@ Sitemap: https://maickellvilela.github.io/portfolio/sitemap.xml
 # - insetIQ: A registry you can picture. Product design and frontend engineering (contract), 2025 to 2026. https://maickellvilela.github.io/portfolio/work/insetiq/
 # - Data sources: A canvas you can read. Product design and frontend engineering, 2026. https://maickellvilela.github.io/portfolio/work/data-sources/
 # - Kitchen United MIX: One bag, many kitchens. Senior UX Designer, through Zaga Labs, 2021 to 2023. https://maickellvilela.github.io/portfolio/work/kitchen-united/
+# - Oi Fibra: A page for a slow phone. Senior Product Designer, at Wing Solutions, 2020 to 2021. https://maickellvilela.github.io/portfolio/work/oi/
 #
 # Pages
 # - Home: https://maickellvilela.github.io/portfolio/
