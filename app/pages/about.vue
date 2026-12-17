@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { careerYears } from '~/data/site'
+
+const years = careerYears()
 import { experience } from '~/data/work'
 
 const portrait = `${useRuntimeConfig().app.baseURL}images/maickell-vilela-colour.webp`
@@ -7,7 +10,7 @@ useHead({ link: [{ rel: 'preload', as: 'image', href: portrait, fetchpriority: '
 usePageSeo({
   title: 'About',
   description:
-    'Maickell Vilela leads products, with eighteen years of design, engineering and team leadership behind each decision. The path, and how he thinks about strategy.',
+    `Maickell Vilela leads products, with ${years.word} years of design, engineering and team leadership behind each decision. The path, and how he thinks about strategy.',
   path: '/about',
   type: 'profile',
 })
@@ -67,7 +70,7 @@ const milestones = [
     <PageHead
       theme="theme-forest"
       label="About"
-      title="I lead products, with eighteen years of design and engineering behind each decision."
+      :title="`I lead products, with ${years.word} years of design and engineering behind each decision.`"
     />
 
     <section class="wrap" aria-label="Biography">
@@ -192,7 +195,7 @@ const milestones = [
       <div class="grid grid-cols-1 gap-x-gutter gap-y-8 lg:grid-cols-12">
         <div class="lg:col-span-4">
           <p class="label">Trajectory</p>
-          <h2 id="trajectory-title" class="h2 mt-4 max-w-[12ch]">Eighteen years, briefly.</h2>
+          <h2 id="trajectory-title" class="h2 mt-4 max-w-[12ch]">{{ years.Word }} years, briefly.</h2>
           <p class="small mt-5 max-w-88">
             {{ experience.length - 1 }} organisations are listed in full on the
             <NuxtLink to="/resume">resume</NuxtLink>.

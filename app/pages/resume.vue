@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import { careerYears } from '~/data/site'
+
+const years = careerYears()
 import { site } from '~/data/site'
 import { education, experience } from '~/data/work'
 
 usePageSeo({
   title: 'Resume',
   description:
-    'Resume of Maickell Vilela: founder and product lead of NOW, with eighteen years in product design, research, engineering and design leadership.',
+    `Resume of Maickell Vilela: founder and product lead of NOW, with ${years.word} years in product design, research, engineering and design leadership.`,
   path: '/resume',
   type: 'profile',
 })
@@ -47,7 +50,7 @@ function print() {
       <h2 id="summary-title" class="label lg:col-span-3">Summary</h2>
       <div class="lg:col-span-9">
         <p class="max-w-176 font-display text-lead text-ink print:text-[11pt]">
-          Design and product leader with eighteen years across design, research, engineering and
+          Design and product leader with {{ years.word }} years across design, research, engineering and
           team leadership. Founder and product lead of NOW, a connected sports ecosystem designed
           across seven surfaces, built with AI agents under a written system of governance. Previously head
           of design, senior product designer and frontend developer for products in telecom,

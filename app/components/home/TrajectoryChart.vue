@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Eighteen years on one scale. Each discipline is a ridge: high in the years
+// The whole career on one scale. Each discipline is a ridge: high in the years
 // it was the job, lower where it stayed part of the work.
 const FROM = 2008
 const TO = 2027 // right edge: the end of 2026

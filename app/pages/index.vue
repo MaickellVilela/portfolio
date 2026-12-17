@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { careerYears } from '~/data/site'
+
+const years = careerYears()
 import { site } from '~/data/site'
 import { caseStudies, experience } from '~/data/work'
 
@@ -125,7 +128,7 @@ const dimensions = [
         <div class="grid grid-cols-1 gap-y-5 max-md:mt-6 md:mt-[clamp(1.25rem,4svh,2.5rem)] md:gap-y-[clamp(1.25rem,4svh,2.5rem)]">
           <p class="max-w-[34rem] text-lead text-ink [@media(max-height:28rem)]:text-body">
             Strategy, human experience, engineering and AI, decided together.
-            Eighteen years in, with my hands still on the work.
+            {{ years.Word }} years in, with my hands still on the work.
           </p>
           <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
             <NuxtLink class="button" to="/work/now">See NOW, the case study</NuxtLink>
@@ -136,7 +139,7 @@ const dimensions = [
       </div>
     </section>
 
-    <!-- 02 · The person: portrait and eighteen years on one scale -->
+    <!-- 02 · The person: portrait and the years on one scale -->
     <section id="about" data-ruler="About" class="theme-racing overflow-hidden" aria-labelledby="person-title">
       <div class="wrap py-section">
         <div class="grid grid-cols-1 items-end gap-x-gutter gap-y-10 lg:grid-cols-12">
@@ -164,7 +167,7 @@ const dimensions = [
 
           <div class="lg:col-span-8 lg:pl-[4%]">
             <p class="lead max-w-136 text-ink">
-              Eighteen years of design, engineering and team leadership now go into one job:
+              {{ years.Word }} years of design, engineering and team leadership now go into one job:
               deciding what a product should be, and getting it built.
             </p>
             <HomeTrajectoryChart class="mt-[clamp(1.25rem,3.5svh,2.5rem)]" />

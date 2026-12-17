@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { careerYears } from '~/data/site'
+
+const years = careerYears()
 import { caseStudies, experience } from '~/data/work'
 
 const published = caseStudies.filter((item) => item.published)
@@ -7,7 +10,7 @@ const asset = (slug: string, file: string) => `${useRuntimeConfig().app.baseURL}
 usePageSeo({
   title: 'Selected work',
   description:
-    'Work by Maickell Vilela: case studies on NOW, a connected sports ecosystem, insetIQ, a brand and product interface, and a data source canvas for insightsoftware, with eighteen years of history behind them.',
+    `Work by Maickell Vilela: case studies on NOW, a connected sports ecosystem, insetIQ, a brand and product interface, and a data source canvas for insightsoftware, with ${years.word} years of history behind them.`,
   path: '/work',
 })
 </script>

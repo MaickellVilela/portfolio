@@ -1,6 +1,6 @@
 // A plain-text profile for AI assistants and crawlers (llms.txt), written from
 // the same data the pages use, so the two cannot disagree.
-import { site } from '../../app/data/site'
+import { careerYears, site } from '../../app/data/site'
 import { caseStudies, clients, education, experience } from '../../app/data/work'
 import { chapters as nowChapters } from '../../app/data/now'
 
@@ -11,7 +11,7 @@ const employers = experience.filter((item) => !['NOW', 'Earlier work'].includes(
 const published = caseStudies.filter((item) => item.published)
 
 const summary = [
-  `${site.name} works in product leadership, design and AI. He has eighteen years of experience designing and building digital products, as a product designer, a frontend and native engineer and a head of design, and since 2024 he is the founder and product lead of NOW, a connected sports product.`,
+  `${site.name} works in product leadership, design and AI. He has ${careerYears().word} years of experience designing and building digital products, as a product designer, a frontend and native engineer and a head of design, and since 2024 he is the founder and product lead of NOW, a connected sports product.`,
   `He is based in ${site.location} and works remotely with teams in the United States and Brazil.`,
 ].join(' ')
 
