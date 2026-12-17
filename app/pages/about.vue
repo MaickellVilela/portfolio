@@ -22,6 +22,36 @@ const practice = [
   { name: 'The system before the screen.', text: 'What a thing is, who owns it and who may change it come before how it looks.' },
 ]
 
+// Teaching and mentoring outside the day job.
+const photo = (file: string) => `${useRuntimeConfig().app.baseURL}about/${file}`
+const community = [
+  {
+    file: 'figma-course.webp', width: 385, height: 514, shape: 'aspect-[3/4]', drop: '',
+    name: 'Figma course',
+    text: 'Invited by Crehana to record its Figma course when the company opened in Brazil.',
+    alt: 'Maickell at a desk in a recording studio, lit in blue and violet.',
+  },
+  {
+    file: 'hackathon-mentor.webp', width: 836, height: 628, shape: 'aspect-[4/3]', drop: 'lg:mt-24',
+    name: 'Hackathon mentor',
+    text: 'Mentored teams at HackVision, on eye health, and at the UDESC hackathon, on water and sanitation. The winning teams were among them.',
+    alt: 'Maickell at night in front of the lit HackVision sign.',
+  },
+  {
+    file: 'workshop.webp', width: 494, height: 471, shape: 'aspect-square', drop: 'lg:mt-8',
+    name: 'Workshops and talks',
+    text: 'Sessions on user experience, front-end and design, inside the companies I worked at and as a guest in others.',
+    alt: 'Maickell speaking beside a projected slide that reads UX, User Experience.',
+  },
+  {
+    file: 'startup-weekend.webp', width: 678, height: 452, shape: 'aspect-[3/2]', drop: 'lg:mt-32',
+    name: 'Startup Weekend',
+    text: 'Finalist with my team at Startup Weekend Joinville, a 54-hour Techstars event.',
+    alt: 'Maickell pitching on stage with a microphone, the other teams lined up behind him.',
+    credit: 'Photo: Max Schwoelk',
+  },
+]
+
 const milestones = [
   { year: '2008', text: 'Starts working in graphic and web design.' },
   { year: '2016', text: 'UX designer at Before IT, coordinating the design team and building design systems for telecom operators.' },
@@ -111,6 +141,25 @@ const milestones = [
           </div>
         </dl>
       </div>
+    </section>
+
+    <section id="community" class="wrap pt-section" aria-labelledby="community-title">
+      <div class="grid grid-cols-1 gap-x-gutter gap-y-3 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="label">Community</p>
+          <h2 id="community-title" class="h2 mt-4 max-w-[12ch]">Teaching and mentoring.</h2>
+        </div>
+      </div>
+      <!-- Four stops, set at different heights like marks along a route -->
+      <ul class="mt-10 grid grid-cols-1 items-start gap-x-gutter gap-y-10 sm:grid-cols-2 lg:mt-4 lg:grid-cols-4">
+        <li v-for="(item, index) in community" :key="item.name" :class="item.drop">
+          <img class="block w-full rounded-lg object-cover" :class="item.shape" :src="photo(item.file)" :width="item.width" :height="item.height" loading="lazy" :alt="item.alt">
+          <p class="label mt-4 text-accent">{{ String(index + 1).padStart(2, '0') }}</p>
+          <h3 class="h3 mt-2">{{ item.name }}</h3>
+          <p class="mt-2 text-ink-2">{{ item.text }}</p>
+          <p v-if="item.credit" class="mt-2 text-small text-muted">{{ item.credit }}</p>
+        </li>
+      </ul>
     </section>
 
     <section id="trajectory" class="wrap pt-section" aria-labelledby="trajectory-title">
