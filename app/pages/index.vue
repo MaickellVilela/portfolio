@@ -9,6 +9,9 @@ const now = caseStudies.find((item) => item.slug === 'now')!
 
 const iq = caseStudies.find((item) => item.slug === 'insetiq')!
 const base = useRuntimeConfig().app.baseURL
+// The mosaic leads with the two widest pictures; the cases with their own section stay out.
+const mosaicOrder = ['kitchen-united', 'wing', 'oi', 'data-sources', 'gates-ventures']
+const more = mosaicOrder.map((slug) => caseStudies.find((item) => item.slug === slug && item.published)).filter((item) => !!item)
 const asset = (file: string) => `${base}work/now/${file}`
 
 // Employers, for structured data: current ones and earlier ones.
@@ -258,6 +261,17 @@ const dimensions = [
             </li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- More work: a mosaic of the other case studies -->
+    <section id="more-work" data-ruler="More work" class="theme-night" aria-labelledby="more-work-title">
+      <div class="wrap py-[clamp(2.5rem,7svh,5rem)]">
+        <div class="flex flex-wrap items-end justify-between gap-x-gutter gap-y-3">
+          <h2 id="more-work-title" class="h2">More work</h2>
+          <NuxtLink class="label text-ink-2 no-underline hover:text-accent" to="/work">All case studies <span aria-hidden="true">→</span></NuxtLink>
+        </div>
+        <HomeWorkMosaic class="mt-[clamp(1.25rem,3svh,2rem)]" :items="more" />
       </div>
     </section>
 

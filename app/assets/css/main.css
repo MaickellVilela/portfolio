@@ -12,6 +12,9 @@
    colours point at runtime variables. Green is structure and light,
    orange is the single signal, bone is the paper moment.
 ---------------------------------------------------------------- */
+/* Devices with no hover (touch): what a hover would reveal is shown from the start. */
+@custom-variant touch (@media (hover: none));
+
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
