@@ -67,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Senior UX Designer, through Zaga Labs',
     period: '2021 to 2023',
     themes: ['Product design', 'Self-service kiosk', 'Service flows', 'Loyalty and checkout', 'White-label platform', 'Accessibility'],
-    cover: { file: 'cover.webp', width: 1200, height: 675 },
+    cover: { file: 'cover.webp', width: 1600, height: 900 },
     theme: 'theme-ku',
     published: true,
   },

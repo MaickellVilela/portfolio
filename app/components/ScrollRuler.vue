@@ -67,6 +67,16 @@ function draw() {
   // How close the pointer is to the ruler, 0 to 1, eased.
   const raw = pointer ? Math.min(1, Math.max(0, 1 - (window.innerWidth - pointer.x) / NEAR)) : 0
   const near = raw * raw * (3 - 2 * raw)
+  // Only one mark is named at a time: the one nearest the pointer.
+  let nearest = -1
+  let least = SPREAD
+  const at = pointer?.y
+  if (at !== undefined) {
+    marks.value.forEach((mark, index) => {
+      const away = Math.abs(at - (box.top + mark.at * box.height))
+      if (away < least) { least = away; nearest = index }
+    })
+  }
   marks.value.forEach((mark, index) => {
     const y = box.top + mark.at * box.height
     const beside = pointer ? Math.exp(-Math.pow((pointer.y - y) / SPREAD, 2)) : 0
@@ -74,8 +84,8 @@ function draw() {
     const link = links.value[index]
     const label = labels.value[index]
     if (link) link.style.transform = `translateY(-50%) scale(${(1 + grow * 1.1).toFixed(3)})`
-    // Only the mark under the pointer, or the one with keyboard focus, is named.
-    if (label) label.style.opacity = focused.value === index ? '1' : Math.pow(grow, 4).toFixed(3)
+    // The nearest mark, or the one with keyboard focus, is named.
+    if (label) label.style.opacity = focused.value === index ? '1' : index === nearest ? (near * near).toFixed(3) : '0'
   })
 }
 
@@ -131,11 +141,13 @@ watch(() => route.path, () => nextTick(measure))
 <template>
   <nav
     v-show="marks.length > 1"
-    class="pointer-events-none fixed top-20 right-0 bottom-4 z-30 hidden w-11 lg:block print:hidden"
+    class="pointer-events-none fixed top-20 right-0 bottom-4 z-30 hidden w-11 text-white mix-blend-difference lg:block print:hidden"
     aria-label="Sections of this page"
   >
-    <!-- Scale and numbers take the inverse of whatever ground is behind them -->
-    <div ref="rail" class="absolute inset-0 text-white mix-blend-difference">
+    <!-- Scale and numbers take the inverse of whatever ground is behind them.
+         The blend sits on the fixed element itself: on a child it would only
+         blend inside this element and stay white on a light page. -->
+    <div ref="rail" class="absolute inset-0">
       <div class="absolute inset-y-0 right-0 w-2 bg-[linear-gradient(currentColor_1px,transparent_1px)] bg-[length:100%_10px] opacity-50" aria-hidden="true" />
       <a
         v-for="(mark, index) in marks"
@@ -153,9 +165,15 @@ watch(() => route.path, () => nextTick(measure))
         <span class="block h-px w-4 bg-current" aria-hidden="true" />
       </a>
     </div>
+  </nav>
 
-    <!-- Names, on their own plate so they read on any ground -->
-    <div class="absolute inset-0" aria-hidden="true">
+  <!-- Names and the reading marker, outside the blend so they keep their own colours -->
+  <div
+    v-show="marks.length > 1"
+    class="pointer-events-none fixed top-20 right-0 bottom-4 z-30 hidden w-11 lg:block print:hidden"
+    aria-hidden="true"
+  >
+    <div class="absolute inset-0">
       <span
         v-for="mark in marks"
         :key="mark.number"
@@ -165,5 +183,5 @@ watch(() => route.path, () => nextTick(measure))
       >{{ mark.label }}</span>
       <span ref="marker" class="absolute top-0 right-0 -mt-[1.5px] block h-[3px] w-4 bg-signal" />
     </div>
-  </nav>
+  </div>
 </template>

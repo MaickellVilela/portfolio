@@ -81,7 +81,7 @@ usePageSeo({
   description:
     'Case study: product design for a multi-restaurant food hall. A self-service kiosk, four ways to receive an order, a white-label platform with its customization manual, and a proposed redesign.',
   path: '/work/kitchen-united',
-  imageAlt: 'A free-standing self-service kiosk beside two of its screens: the menu and the choice of how to receive the order.',
+  imageAlt: 'The proposed home page of the food hall shown in perspective, with three phone screens of the rewards programme in front of it.',
   image: 'og/kitchen-united.jpg',
   type: 'article',
 })
@@ -99,14 +99,17 @@ usePageSeo({
           <h1 class="display mt-[clamp(1.75rem,1.25rem+2.5vw,3.5rem)] max-w-[9ch]">One bag, many kitchens</h1>
           <p class="lead mt-7 max-w-measure">{{ study.deck }}</p>
         </div>
-        <img
-          class="mx-auto block h-auto w-[min(96%,30rem)] self-end lg:col-span-6 lg:h-[min(54rem,calc(100svh-6.5rem))] lg:w-auto lg:max-w-full"
-          :src="asset('kiosk-stand.webp')"
-          width="841"
-          height="1226"
-          fetchpriority="high"
-          alt="A free-standing self-service kiosk with a tall touchscreen and a card reader. The screen reads Order and Pay Here, with a button to continue."
-        >
+        <!-- Framed on the screen: the stand runs off the bottom of the section -->
+        <div class="mx-auto aspect-[10/9] max-h-[calc(100svh-6.5rem)] w-[min(100%,28rem)] self-end overflow-hidden lg:col-span-6 lg:w-[min(100%,48rem)]">
+          <img
+            class="block h-auto w-full"
+            :src="asset('kiosk-stand.webp')"
+            width="841"
+            height="1226"
+            fetchpriority="high"
+            alt="A free-standing self-service kiosk with a tall touchscreen and a card reader. The screen reads Order and Pay Here, with a button to continue."
+          >
+        </div>
       </div>
     </header>
 
@@ -215,8 +218,8 @@ usePageSeo({
       </ul>
 
       <div class="mt-figure grid grid-cols-1 items-center gap-x-gutter gap-y-8 md:grid-cols-12">
-        <img class="mx-auto block h-auto w-[min(60%,16rem)] md:col-span-4" :src="asset('kiosk-wall.webp')" width="611" height="1100" loading="lazy" alt="The same kiosk screen in a wall-mounted housing with a card reader beside it.">
-        <div class="prose md:col-span-8">
+        <img class="mx-auto block h-auto w-[min(92%,32rem)] md:col-span-5" :src="asset('kiosk-wall.webp')" width="611" height="1100" loading="lazy" alt="The same kiosk screen in a wall-mounted housing with a card reader beside it.">
+        <div class="prose md:col-span-6 md:col-start-7">
           <p>
             The kiosk was planned for two housings, free-standing and wall-mounted, and the
             interface was drawn to work at the height of each.
