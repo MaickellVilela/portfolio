@@ -119,18 +119,20 @@ usePageSeo({
         <p class="label">
           <NuxtLink class="text-inherit" to="/work">Work</NuxtLink> <span aria-hidden="true">/</span> Case study
         </p>
-        <div class="mt-[clamp(1.75rem,1.25rem+2.5vw,3.5rem)] grid grid-cols-1 items-end gap-x-gutter gap-y-6 lg:grid-cols-12">
-          <h1 class="display max-w-[10ch] lg:col-span-6">A brand a company wears</h1>
-          <p class="lead max-w-measure lg:col-span-6">{{ study.deck }}</p>
+        <div class="mt-[clamp(1.5rem,1rem+2vw,3rem)] grid grid-cols-1 items-center gap-x-gutter gap-y-6 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <h1 class="display max-w-[10ch]">A brand a company wears</h1>
+            <p class="lead mt-[clamp(1.25rem,1rem+1vw,2rem)] max-w-measure">{{ study.deck }}</p>
+          </div>
+          <img
+            class="mx-auto block h-auto max-h-[min(56svh,36rem)] w-auto max-w-full lg:col-span-6"
+            :src="asset('wing-glow.webp')"
+            width="1259"
+            height="1111"
+            fetchpriority="high"
+            alt="The Wing mark: a wing of three feathers, green, blue and pink, each fading to cyan, glowing against navy."
+          >
         </div>
-        <img
-          class="mt-[clamp(2rem,1.5rem+2.5vw,4rem)] block h-auto w-full rounded-xl"
-          :src="asset('hero.webp')"
-          width="2000"
-          height="1125"
-          fetchpriority="high"
-          alt="The Wing mark in three dimensions: a wing of three feathers, green, blue and pink, lit against navy."
-        >
       </div>
     </header>
 
@@ -191,7 +193,16 @@ usePageSeo({
         answer="The founders come from Mato Grosso do Sul, the state of the Pantanal. The mark pays homage to its red-and-green macaw, drawn with the lines of an aircraft: three feathers, leaning forward."
       />
 
-      <CaseFigure number="1" caption="Two lockups, horizontal and stacked, each in colour on navy, in colour on white and in one colour.">
+      <CaseFigure number="1" caption="The red-and-green macaw in flight over Mato Grosso do Sul, and the wing drawn from it. Photograph: Pete Oxford / Minden Pictures.">
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <img class="block h-full w-full rounded-lg object-cover" :src="asset('macaw.webp')" width="1400" height="1111" loading="lazy" alt="A red-and-green macaw seen from above in flight, wings spread: red shoulders, a band of green, then blue feathers out to the tips.">
+          <div class="theme-wing-deep grid place-items-center rounded-lg p-[8%]">
+            <img class="block h-auto w-full" :src="asset('wing.webp')" width="1259" height="1111" loading="lazy" alt="The Wing mark: three overlapping feathers in green, blue and pink, each fading to cyan at the trailing edge.">
+          </div>
+        </div>
+      </CaseFigure>
+
+      <CaseFigure number="2" caption="Two lockups, horizontal and stacked, each in colour on navy, in colour on white and in one colour.">
         <ul class="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <li v-for="lockup in lockups" :key="lockup.file">
             <img class="block h-auto w-full rounded-lg border border-rule" :src="asset(lockup.file)" width="1200" height="675" loading="lazy" :alt="lockup.alt">
@@ -209,7 +220,7 @@ usePageSeo({
       claim="Red, green and blue mean three things at once. All the colour lives inside the mark; around it there is navy, white and one typeface."
     >
       <div class="grid grid-cols-1 items-center gap-x-gutter gap-y-10 lg:grid-cols-12">
-        <img class="mx-auto block h-auto w-[min(80%,26rem)] lg:col-span-5" :src="asset('mark.webp')" width="900" height="900" loading="lazy" alt="The mark alone: three feathers, the first green to cyan, the second blue to cyan, the third pink to purple.">
+        <img class="mx-auto block h-auto w-[min(80%,26rem)] lg:col-span-5" :src="asset('wing.webp')" width="1259" height="1111" loading="lazy" alt="The mark alone: three feathers, the first green to cyan, the second blue to cyan, the third pink to purple.">
 
         <div class="lg:col-span-7">
           <ul class="grid gap-3">
@@ -237,7 +248,7 @@ usePageSeo({
         </li>
       </ul>
 
-      <CaseFigure number="2" caption="Every gradient runs at the same angle, square to the right edge of the wing, and ends in the same cyan.">
+      <CaseFigure number="3" caption="Every gradient runs at the same angle, square to the right edge of the wing, and ends in the same cyan.">
         <img class="block h-auto w-full rounded-xl" :src="asset('gradient-angle.webp')" width="1400" height="895" loading="lazy" alt="The wing enlarged, with a red line along its right edge and a second line square to it showing the direction of the gradients.">
       </CaseFigure>
 
@@ -306,11 +317,11 @@ usePageSeo({
       title="Worn and handed over"
       claim="The first people to use a company’s brand are the ones who work there. The kit is where it had to hold."
     >
-      <CaseFigure number="3" caption="The welcome kit: bottle, pen, notebooks, cards, a sticker and the letterhead.">
+      <CaseFigure number="4" caption="The welcome kit: bottle, pen, notebooks, cards, a sticker and the letterhead.">
         <img class="block h-auto w-full rounded-xl" :src="asset('kit.webp')" width="1800" height="1410" loading="lazy" alt="A black bottle, a pen, two notebooks, business cards, a wing sticker and a sheet of letterhead, all carrying the Wing logo.">
       </CaseFigure>
 
-      <CaseFigure number="4" caption="Shirts. The name gave the lines: “Trust me, I can fly!” and “You can fly!”">
+      <CaseFigure number="5" caption="Shirts. The name gave the lines: “Trust me, I can fly!” and “You can fly!”">
         <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <li v-for="shirt in shirts" :key="shirt.file">
             <img class="block h-auto w-full rounded-lg" :src="asset(shirt.file)" width="900" height="956" loading="lazy" :alt="shirt.alt">
@@ -327,7 +338,7 @@ usePageSeo({
       title="One template, three subjects"
       claim="Engineering, design and hiring, posted in the same month and recognisable as one company."
     >
-      <CaseFigure number="5" caption="A week on the SOLID principles, a series on UX writing and an invitation to join the team.">
+      <CaseFigure number="6" caption="A week on the SOLID principles, a series on UX writing and an invitation to join the team.">
         <ul class="grid grid-cols-2 gap-3 md:grid-cols-3">
           <li v-for="post in posts" :key="post.file">
             <img class="block h-auto w-full rounded-lg" :src="asset(post.file)" width="800" height="800" loading="lazy" :alt="post.alt">
@@ -345,7 +356,7 @@ usePageSeo({
       title="The site"
       claim="One line, one button and the mark. I designed the page and built it."
     >
-      <CaseFigure number="6" caption="The opening of the site, in its English version.">
+      <CaseFigure number="7" caption="The opening of the site, in its English version.">
         <img class="block h-auto w-full rounded-xl border border-rule" :src="asset('site.webp')" width="1800" height="1012" loading="lazy" alt="The site’s opening on navy: the line Let your business fly!, a green outlined button and the wing in three dimensions.">
       </CaseFigure>
 
