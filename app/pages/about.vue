@@ -10,7 +10,7 @@ useHead({ link: [{ rel: 'preload', as: 'image', href: portrait, fetchpriority: '
 usePageSeo({
   title: 'About',
   description:
-    `Maickell Vilela leads products, with ${years.word} years of design, engineering and team leadership behind each decision. The path, and how he thinks about strategy.',
+    `Maickell Vilela leads products, with ${years.word} years of design, engineering and team leadership behind each decision. The path, and how he thinks about strategy.`,
   path: '/about',
   type: 'profile',
 })
