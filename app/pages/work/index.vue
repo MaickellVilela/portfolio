@@ -46,7 +46,7 @@ usePageSeo({
           <NuxtLink class="arrow-link" :to="`/work/${item.slug}`">Read the case study</NuxtLink>
         </div>
         <NuxtLink class="block self-center lg:col-span-7" :to="`/work/${item.slug}`" tabindex="-1" aria-hidden="true">
-          <img class="w-full" :class="item.slug !== 'now' && 'rounded-xl'" :src="asset(item.slug, item.cover.file)" :width="item.cover.width" :height="item.cover.height" alt="">
+          <img class="w-full rounded-xl" :src="asset(item.slug, item.cover.file)" :width="item.cover.width" :height="item.cover.height" alt="">
         </NuxtLink>
       </article>
     </section>

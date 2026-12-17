@@ -31,7 +31,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Founder and product lead',
     period: '2024 to present',
     themes: ['Product strategy', 'Product management', 'Design system and brand', 'Multi-platform engineering', 'AI-native product', 'Quality management'],
-    cover: { file: 'now-share.webp', width: 1200, height: 630 },
+    cover: { file: 'cover.webp', width: 1600, height: 900 },
     theme: 'theme-now',
     published: true,
   },
