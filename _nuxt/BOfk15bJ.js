@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{B as e,L as t,P as n,Z as r,et as i}from"#entry";import{a,i as o,n as s,t as c}from"./_iXq7dTZ.js";var l={},u={class:`flex min-h-screen flex-col`},d={id:`main`,tabindex:`-1`,class:`flex-1 focus:outline-none`};function f(a,l){return r(),t(`div`,u,[l[0]||=n(`a`,{class:`skip-link`,href:`#main`},`Skip to content`,-1),e(o),n(`main`,d,[i(a.$slots,`default`)]),e(s),e(c)])}var p=a(l,[[`render`,f]]);export{p as default};
