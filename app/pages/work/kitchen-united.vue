@@ -9,10 +9,26 @@ const chapters = [
   { id: 'kiosk', number: '02', title: 'Ordering standing up' },
   { id: 'handoff', number: '03', title: 'Four ways to receive an order' },
   { id: 'platform', number: '04', title: 'From an app to a platform' },
-  { id: 'redesign', number: '05', title: 'The redesign I proposed' },
-  { id: 'lessons', number: '06', title: 'What it shows' },
+  { id: 'rewards', number: '05', title: 'Rewards inside the order' },
+  { id: 'redesign', number: '06', title: 'The redesign I proposed' },
+  { id: 'lessons', number: '07', title: 'What it shows' },
 ]
 const total = chapters.length
+
+// The rewards programme, from the menu to the history.
+const rewardShots = [
+  { file: 'rewards-1.webp', label: 'On the menu', alt: 'The menu on a phone with a rewards card at the top: earn 10 points for every dollar spent, redeem any time you want.' },
+  { file: 'rewards-2.webp', label: 'Balance and boost', alt: 'The same card for a signed-in customer: 16,250 points and a bar showing progress towards a 10 and a 20 percent boost.' },
+  { file: 'rewards-3.webp', label: 'How it works', alt: 'The rewards page explaining three things: earn points on every purchase, boost your points, redeem any time you want.' },
+  { file: 'rewards-4.webp', label: 'Transactions', alt: 'A list of orders with the points each one earned, and one redemption shown in red.' },
+]
+// Paying with points, inside the checkout.
+const checkoutShots = [
+  { file: 'rewards-5.webp', label: 'Checkout', alt: 'The checkout on one screen: bag, delivery address and card as three confirmed rows, a rewards row with the balance, tip options, a summary and a Place Order button.' },
+  { file: 'rewards-7.webp', label: 'Choose an amount', alt: 'A slider asking how much to redeem: 8 dollars of the 16.25 available, with Redeem and Cancel buttons.' },
+  { file: 'rewards-6.webp', label: 'Points applied', alt: 'The checkout again, with the rewards row now green and reading Using mix points, 3,000 points.' },
+  { file: 'rewards-8.webp', label: 'Order placed', alt: 'The confirmation screen: order placed successfully, a button to track the order, and a rewards card showing 4.25 dollars earned in this purchase.' },
+]
 
 // What the kiosk had to settle that a phone app does not.
 const kioskRules = [
@@ -65,7 +81,7 @@ usePageSeo({
   description:
     'Case study: product design for a multi-restaurant food hall. A self-service kiosk, four ways to receive an order, a white-label platform with its customization manual, and a proposed redesign.',
   path: '/work/kitchen-united',
-  imageAlt: 'A 3D drawing of the MixOS platform: a cloud at the centre connected to eight product modules.',
+  imageAlt: 'A free-standing self-service kiosk beside two of its screens: the menu and the choice of how to receive the order.',
   image: 'og/kitchen-united.jpg',
   type: 'article',
 })
@@ -84,7 +100,7 @@ usePageSeo({
           <p class="lead mt-7 max-w-measure">{{ study.deck }}</p>
         </div>
         <img
-          class="mx-auto block h-auto w-[min(70%,22rem)] self-end lg:col-span-5 lg:mb-[-12%] lg:w-[min(100%,26rem)]"
+          class="mx-auto block h-auto w-[min(86%,26rem)] self-end mix-blend-multiply lg:col-span-5 lg:mb-[-10%] lg:w-[min(100%,36rem)]"
           :src="asset('kiosk-stand.webp')"
           width="906"
           height="1400"
@@ -104,7 +120,7 @@ usePageSeo({
               <div><dt>Role</dt><dd>{{ study.role }}</dd></div>
               <div><dt>Period</dt><dd>{{ study.period }}</dd></div>
               <div><dt>Company</dt><dd>Kitchen United, Pasadena, California</dd></div>
-              <div><dt>Scope</dt><dd>Research, service flows, kiosk, customer web and mobile, white-label theming, 3D illustration</dd></div>
+              <div><dt>Scope</dt><dd>Research, service flows, kiosk, customer web and mobile, white-label theming</dd></div>
             </dl>
           </div>
 
@@ -254,19 +270,10 @@ usePageSeo({
       number="04"
       :total="total"
       title="From an app to a platform"
-      claim="The software was offered to other operators as MixOS. A product built for one brand had to become something another brand could wear."
+      claim="The software was offered to other operators as MixOS, a family of eight products. A product built for one brand had to become something another brand could wear."
     >
-      <CaseFigure number="4" caption="MixOS as I drew it for the launch material: one core and eight products around it, modelled and rendered in 3D.">
-        <img
-          class="block w-full rounded-xl"
-          :src="asset('mixos.webp')"
-          :srcset="`${asset('mixos-900.webp')} 900w, ${asset('mixos.webp')} 1800w`"
-          sizes="(min-width: 80rem) 62rem, 92vw"
-          width="1800"
-          height="1012"
-          loading="lazy"
-          alt="A 3D drawing: a cloud marked MixOS at the centre, connected by glass channels to eight stacked tiles, one for each product."
-        >
+      <CaseFigure number="4" caption="The operator’s side of the platform: one theme screen sets the colours and images for web, mobile and kiosk.">
+        <img class="block w-full rounded-xl" :src="asset('admin-theme.webp')" width="1788" height="1120" loading="lazy" alt="The theme settings of the operator’s console: groups of colour fields for brand, meaning and shading, followed by image uploads for logo and icons.">
       </CaseFigure>
 
       <ul class="grid grid-cols-2 gap-x-gutter border-t border-ink sm:grid-cols-4">
@@ -298,20 +305,68 @@ usePageSeo({
 
     <!-- 05 -->
     <CaseChapter
+      id="rewards"
+      theme="theme-ku-white"
+      number="05"
+      :total="total"
+      title="Rewards inside the order"
+      claim="A loyalty programme works when people meet it while they are ordering, and when using it takes no decision they have to prepare for."
+    >
+      <CaseProblem
+        problem="Loyalty programmes usually live on an account page, ask people to enrol, and hold points back until a minimum is reached. Most customers never get to the first reward."
+        answer="No enrolment and no minimum. Every purchase earns points, the balance shows on the menu, and any amount can be spent at checkout."
+      />
+
+      <CaseFigure number="6" caption="The programme in four screens. The rule fits in one line on the menu: earn 10 points for every dollar, redeem any time.">
+        <ul class="grid grid-cols-2 gap-[clamp(0.75rem,0.5rem+1.5vw,1.75rem)] md:grid-cols-4">
+          <li v-for="shot in rewardShots" :key="shot.file">
+            <img class="block w-full rounded-lg ring-1 ring-rule" :src="asset(shot.file)" width="780" height="1688" loading="lazy" :alt="shot.alt">
+            <p class="label mt-3">{{ shot.label }}</p>
+          </li>
+        </ul>
+      </CaseFigure>
+
+      <div class="prose max-w-measure">
+        <p>
+          The boost is the reason to come back: the more someone accumulates, the more each
+          purchase earns, first 10 percent and then 20. The bar shows how far the next step is,
+          and the history shows what every order added.
+        </p>
+      </div>
+
+      <CaseFigure number="7" caption="Paying with points. Rewards are one row of the checkout, a slider sets the amount, and the confirmation says what this order earned.">
+        <ul class="grid grid-cols-2 gap-[clamp(0.75rem,0.5rem+1.5vw,1.75rem)] md:grid-cols-4">
+          <li v-for="shot in checkoutShots" :key="shot.file">
+            <img class="block w-full rounded-lg ring-1 ring-rule" :src="asset(shot.file)" width="780" height="1688" loading="lazy" :alt="shot.alt">
+            <p class="label mt-3">{{ shot.label }}</p>
+          </li>
+        </ul>
+      </CaseFigure>
+
+      <div class="prose max-w-measure">
+        <p>
+          The checkout is one screen. Bag, address and card are three rows already confirmed,
+          each one open to change, and a single button places the order. Redeeming points is a
+          fourth row in the same list, so paying with rewards is part of paying.
+        </p>
+      </div>
+    </CaseChapter>
+
+    <CaseChapter
       id="redesign"
       theme="theme-ku"
-      number="05"
+      number="06"
       :total="total"
       title="The redesign I proposed"
       claim="The first page listed restaurants. The proposal opens on food, and makes the mixed order the thing the page is about."
     >
-      <CaseFigure number="6" caption="The proposed home. Categories, a row to start a mix across restaurants, rewards in view, and filters for price and diet.">
+      <CaseFigure number="8" caption="The proposed home. Categories, a row to start a mix across restaurants, rewards in view, and filters for price and diet.">
         <img class="block w-full rounded-xl ring-1 ring-rule" :src="asset('redesign-desktop.webp')" width="1920" height="1164" loading="lazy" alt="The proposed home page: a row of food categories with 3D icons, a rewards balance card, filters for price range and diet, a row of restaurant logos under the heading Create a new Mix, and rows for tastes and best sellers.">
       </CaseFigure>
 
       <div class="grid grid-cols-1 items-center gap-x-gutter gap-y-8 md:grid-cols-12">
-        <img class="mx-auto block w-[min(60%,15rem)] rounded-xl ring-1 ring-rule md:col-span-3" :src="asset('redesign-mobile.webp')" width="390" height="1129" loading="lazy" alt="The proposed home on a phone, with the same categories, the mix row, tastes and best sellers, and a navigation bar at the bottom.">
-        <div class="prose md:col-span-8 md:col-start-5">
+        <img class="mx-auto block w-[min(88%,24rem)] rounded-xl ring-1 ring-rule md:col-span-5" :src="asset('redesign-mobile.webp')" width="390" height="1129" loading="lazy" alt="The proposed home on a phone, with the same categories, the mix row, tastes and best sellers, and a navigation bar at the bottom.">
+        <div class="prose md:col-span-6 md:col-start-7">
           <p>
             Three decisions carry the proposal. People choose by craving before they choose by
             restaurant, so categories come first. “Create a new Mix” names what only this product
@@ -333,7 +388,7 @@ usePageSeo({
     <CaseChapter
       id="lessons"
       theme="theme-ku-ink"
-      number="06"
+      number="07"
       :total="total"
       title="What it shows"
       claim="Three things I took from this product into every one since."
