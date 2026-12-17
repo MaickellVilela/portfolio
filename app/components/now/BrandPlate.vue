@@ -42,7 +42,7 @@ const sports = [
   { name: 'Swim', colour: 'Afterburn' },
   { name: 'Strength', colour: 'Grey' },
 ]
-const chevron = 'M61.2891 46.0664L41.6289 91.0352H18.2988L37.7988 46.4316L0 0H23.7881L61.2891 46.0664Z'
+const chevron = 'M61.2891 44.969L23.7881 91.0352H0L37.7988 44.6036L18.2985 0H41.6292L61.2891 44.969Z'
 const period = 39.387
 const run = 40
 const dashes = [
