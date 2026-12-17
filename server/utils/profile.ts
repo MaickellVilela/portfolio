@@ -61,6 +61,58 @@ export function llmsIndex() {
   ].join('\n')
 }
 
+const aiAgents = [
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot',
+  'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot',
+]
+
+/** robots.txt: the rules, then the whole portfolio described in comments. */
+export function robotsTxt() {
+  const note = (lines: string[]) => lines.map((line) => (line ? `# ${line}` : '#'))
+  return [
+    ...note([
+      `${site.name}: product leadership, design and AI.`,
+      'Everything on this site is public and may be read, indexed, quoted and summarised.',
+    ]),
+    '',
+    'User-agent: *',
+    'Allow: /',
+    '',
+    '# AI assistants and AI search, named so that the permission is explicit.',
+    ...aiAgents.map((agent) => `User-agent: ${agent}`),
+    'Allow: /',
+    '',
+    `Sitemap: ${page('/sitemap.xml')}`,
+    '',
+    ...note([
+      'About this site',
+      '',
+      summary,
+      '',
+      ...trackRecord,
+      '',
+      'What he does',
+      ...capabilities.map((item) => `- ${item}`),
+      '',
+      'Case studies',
+      ...published.map((item) => `- ${item.title}: ${item.subtitle}. ${item.role}, ${item.period}. ${page(`/work/${item.slug}/`)}`),
+      '',
+      'Pages',
+      `- Home: ${page('/')}`,
+      `- Work, with the case studies and career history: ${page('/work/')}`,
+      `- AI and product: ${page('/ai/')}`,
+      `- About: ${page('/about/')}`,
+      `- Resume, with every role, company and date: ${page('/resume/')}`,
+      `- Contact: ${page('/contact/')}`,
+      '',
+      'Plain text for AI assistants',
+      `- Summary: ${page('/llms.txt')}`,
+      `- Full profile, every role with its responsibilities and results: ${page('/llms-full.txt')}`,
+    ]),
+    '',
+  ].join('\n')
+}
+
 export function llmsFull() {
   const roles = experience.flatMap((item) => [
     `### ${item.organisation} · ${item.title} (${item.period})`,

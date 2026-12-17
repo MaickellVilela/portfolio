@@ -54,7 +54,7 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       failOnError: true,
-      routes: ['/', '/404', '/llms.txt', '/llms-full.txt'],
+      routes: ['/', '/404', '/llms.txt', '/llms-full.txt', '/robots.txt'],
       ignore: hasPublishedArticles ? [] : ['/thinking'],
     },
   },
