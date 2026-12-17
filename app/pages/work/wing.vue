@@ -15,10 +15,11 @@ useHead({
 const chapters = [
   { id: 'mark', number: '01', title: 'A name you can draw' },
   { id: 'system', number: '02', title: 'Colour and type' },
-  { id: 'kit', number: '03', title: 'Worn, mailed and handed over' },
-  { id: 'social', number: '04', title: 'One template, three subjects' },
-  { id: 'site', number: '05', title: 'The site' },
-  { id: 'lessons', number: '06', title: 'What it shows' },
+  { id: 'rules', number: '03', title: 'Rules someone else can follow' },
+  { id: 'kit', number: '04', title: 'Worn and handed over' },
+  { id: 'social', number: '05', title: 'One template, three subjects' },
+  { id: 'site', number: '06', title: 'The site' },
+  { id: 'lessons', number: '07', title: 'What it shows' },
 ]
 const total = chapters.length
 
@@ -31,12 +32,28 @@ const lockups = [
   { file: 'logo-v-mono.webp', alt: 'The stacked logo in white on black.' },
 ]
 
-// The three feathers of the mark, each a run between two colours.
+// The three feathers of the mark. Each runs from its key colour, through a
+// balancing colour, to the cyan all three share.
 const feathers = [
-  { name: 'First feather', from: '#00ff6e', to: '#17e4bb', end: '#00e9fd' },
-  { name: 'Second feather', from: '#3228f7', to: '#4297ff', end: '#00e9fd' },
-  { name: 'Third feather', from: '#ff1773', to: '#a91da8', end: '#00e9fd' },
+  { name: 'Green feather', key: '#00ff6e', balance: '#17e4bb' },
+  { name: 'Blue feather', key: '#3228f7', balance: '#4297ff' },
+  { name: 'Red feather', key: '#ff1773', balance: '#a91da8' },
 ]
+const cyan = '#00e9fd'
+
+const meanings = [
+  { name: 'A macaw, not an eagle', text: 'Its red, green and blue come from the red-and-green macaw of the Pantanal.' },
+  { name: 'Three founders', text: 'One colour for each of the three friends who started the company.' },
+  { name: 'RGB', text: 'The three colours every screen is made of, for a company that works in technology.' },
+]
+
+const rules = [
+  { file: 'flat', rule: 'Where a gradient cannot be reproduced, use the one-colour version on black. Never fill the feathers with flat colour.' },
+  { file: 'colour', rule: 'The brand is bright. The black version on white is a last resort.' },
+  { file: 'hue', rule: 'No colours from outside the palette, unless a campaign has a strong reason.' },
+  { file: 'symbol', rule: 'The wordmark never appears without the wing.' },
+]
+
 const grounds = [
   { name: 'Navy', hex: '#0f192d', dark: true },
   { name: 'White', hex: '#ffffff', dark: false },
@@ -72,7 +89,7 @@ const siteFacts = [
 const lessons = [
   {
     title: 'A name is a brief',
-    text: 'A name that can be drawn gives the mark, the lines on a shirt and the mascot the same idea to work from.',
+    text: 'A name chosen for what the company does gave the mark, the tagline and the lines on a shirt the same idea to work from.',
   },
   {
     title: 'A brand is used by its own people first',
@@ -87,7 +104,7 @@ const lessons = [
 usePageSeo({
   title: 'Wing Solutions: a brand a company wears',
   description:
-    'Case study: naming and brand identity for the software company Wing Solutions. The mark, its colours and typeface, a welcome kit, social templates and a site in two languages, designed and built by Maickell Vilela.',
+    'Case study: naming and brand identity for the software company Wing Solutions. The reasoning behind the name and the mark, its colours and typeface, the rules of use, a welcome kit, social templates and a site in two languages, designed and built by Maickell Vilela.',
   path: '/work/wing',
   imageAlt: 'The Wing Solutions mark in three dimensions: a wing of three feathers in green, blue and pink on navy.',
   image: 'og/wing.jpg',
@@ -135,15 +152,15 @@ usePageSeo({
             <div>
               <h3 class="label">The situation</h3>
               <p class="h3 mt-2.5 font-normal">
-                A software company building digital products for clients, telecom operators among
-                them, needed a name and a face of its own.
+                Three friends were starting a software company on four principles: agility,
+                robustness, trust and prosperity for both sides. It needed a name and a face.
               </p>
             </div>
             <div>
               <h3 class="label">What I did</h3>
               <p class="h3 mt-2.5 font-normal">
-                Named it, drew the mark, set its colours and type, and carried them onto everything
-                the company puts in front of people.
+                Named it, drew the mark, set its colours and type, wrote the rules down, and carried
+                them onto everything the company puts in front of people.
               </p>
             </div>
             <div>
@@ -158,7 +175,7 @@ usePageSeo({
     </section>
 
     <div class="theme-wing-ink">
-      <CaseChapterRail class="wrap py-section-tight" :chapters="chapters" label="Six chapters" />
+      <CaseChapterRail class="wrap py-section-tight" :chapters="chapters" label="Seven chapters" />
     </div>
 
     <CaseChapter
@@ -167,8 +184,13 @@ usePageSeo({
       number="01"
       :total="total"
       title="A name you can draw"
-      claim="Wing is one syllable, and the mark draws it: a wing in three feathers, leaning forward."
+      claim="The name had to be short, easy to say and pronounced alike across Latin languages. A wing is what lets animals and aircraft fly, and the company exists to get businesses off the ground."
     >
+      <CaseProblem
+        problem="Agility meant more than speed: the ability to change direction fast. The animals that say so, eagles, hawks and falcons, were already on everybody else’s logo."
+        answer="The founders come from Mato Grosso do Sul, the state of the Pantanal. The mark pays homage to its red-and-green macaw, drawn with the lines of an aircraft: three feathers, leaning forward."
+      />
+
       <CaseFigure number="1" caption="Two lockups, horizontal and stacked, each in colour on navy, in colour on white and in one colour.">
         <ul class="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <li v-for="lockup in lockups" :key="lockup.file">
@@ -184,7 +206,7 @@ usePageSeo({
       number="02"
       :total="total"
       title="Colour and type"
-      claim="All the colour lives inside the mark. Around it there is navy, white and one typeface."
+      claim="Red, green and blue mean three things at once. All the colour lives inside the mark; around it there is navy, white and one typeface."
     >
       <div class="grid grid-cols-1 items-center gap-x-gutter gap-y-10 lg:grid-cols-12">
         <img class="mx-auto block h-auto w-[min(80%,26rem)] lg:col-span-5" :src="asset('mark.webp')" width="900" height="900" loading="lazy" alt="The mark alone: three feathers, the first green to cyan, the second blue to cyan, the third pink to purple.">
@@ -192,14 +214,10 @@ usePageSeo({
         <div class="lg:col-span-7">
           <ul class="grid gap-3">
             <li v-for="feather in feathers" :key="feather.name" class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-              <span class="flex h-14 overflow-hidden rounded-lg" aria-hidden="true">
-                <span class="flex-1" :style="{ background: feather.from }" />
-                <span class="flex-1" :style="{ background: feather.to }" />
-                <span class="flex-1" :style="{ background: feather.end }" />
-              </span>
+              <span class="h-14 rounded-lg" aria-hidden="true" :style="{ background: `linear-gradient(90deg, ${feather.key}, ${feather.balance} 50%, ${cyan})` }" />
               <span class="w-44 font-mono text-micro uppercase tracking-[0.06em] text-muted">
                 <span class="block text-ink">{{ feather.name }}</span>
-                {{ feather.from }} {{ feather.to }}
+                {{ feather.key }} to {{ cyan }}
               </span>
             </li>
           </ul>
@@ -211,6 +229,17 @@ usePageSeo({
           </ul>
         </div>
       </div>
+
+      <ul class="mt-figure grid grid-cols-1 gap-x-gutter border-t border-ink md:grid-cols-3">
+        <li v-for="meaning in meanings" :key="meaning.name" class="border-b border-rule py-5 md:border-b-0">
+          <span class="block font-display text-title-s">{{ meaning.name }}</span>
+          <span class="mt-1 block text-small text-ink-2">{{ meaning.text }}</span>
+        </li>
+      </ul>
+
+      <CaseFigure number="2" caption="Every gradient runs at the same angle, square to the right edge of the wing, and ends in the same cyan.">
+        <img class="block h-auto w-full rounded-xl" :src="asset('gradient-angle.webp')" width="1400" height="895" loading="lazy" alt="The wing enlarged, with a red line along its right edge and a second line square to it showing the direction of the gradients.">
+      </CaseFigure>
 
       <div class="mt-figure grid grid-cols-1 gap-x-gutter gap-y-6 border-t border-ink pt-8 lg:grid-cols-12" style="font-family: 'Signika Wing', sans-serif">
         <p class="text-[clamp(4rem,3rem+6vw,9rem)] font-bold leading-[0.9] lg:col-span-5" aria-hidden="true">Aa</p>
@@ -226,37 +255,74 @@ usePageSeo({
     </CaseChapter>
 
     <CaseChapter
-      id="kit"
+      id="rules"
       theme="theme-wing"
       number="03"
       :total="total"
-      title="Worn, mailed and handed over"
+      title="Rules someone else can follow"
+      claim="The mark is full of optical corrections that look misaligned on a ruler. The manual says which decisions are on purpose, so nobody tidies them away."
+    >
+      <ul class="grid grid-cols-1 gap-x-gutter gap-y-10 md:grid-cols-2">
+        <li v-for="item in rules" :key="item.file">
+          <div class="grid grid-cols-2 gap-3">
+            <figure>
+              <img class="block h-auto w-full rounded-lg border border-rule" :src="asset(`rule-${item.file}-do.webp`)" width="800" height="637" loading="lazy" alt="">
+              <figcaption class="label mt-2 text-accent">Do</figcaption>
+            </figure>
+            <figure>
+              <img class="block h-auto w-full rounded-lg border border-rule" :src="asset(`rule-${item.file}-dont.webp`)" width="800" height="637" loading="lazy" alt="">
+              <figcaption class="label mt-2">Don’t</figcaption>
+            </figure>
+          </div>
+          <p class="mt-3 max-w-measure text-ink-2">{{ item.rule }}</p>
+        </li>
+      </ul>
+
+      <ul class="mt-figure grid grid-cols-1 gap-x-gutter border-t border-ink sm:grid-cols-3">
+        <li class="border-b border-rule py-4 sm:border-b-0">
+          <span class="block font-display text-title-s">Horizontal first</span>
+          <span class="mt-1 block text-small text-ink-2">Stacked only where the space is square or upright.</span>
+        </li>
+        <li class="border-b border-rule py-4 sm:border-b-0">
+          <span class="block font-display text-title-s">Dark ground on screen</span>
+          <span class="mt-1 block text-small text-ink-2">The white version is for print that cannot carry a full navy ground.</span>
+        </li>
+        <li class="border-b border-rule py-4 sm:border-b-0">
+          <span class="block font-display text-title-s">Room to breathe</span>
+          <span class="mt-1 block text-small text-ink-2">Clear space of at least half the height of the wordmark, on every side.</span>
+        </li>
+      </ul>
+
+      <p class="mt-8">
+        <a class="arrow-link" href="https://zeroheight.com/09aa56363/p/95b957-wing-solutions" rel="noopener">The brand manual, in Portuguese</a>
+      </p>
+    </CaseChapter>
+
+    <CaseChapter
+      id="kit"
+      theme="theme-wing"
+      number="04"
+      :total="total"
+      title="Worn and handed over"
       claim="The first people to use a company’s brand are the ones who work there. The kit is where it had to hold."
     >
-      <CaseFigure number="2" caption="The welcome kit: bottle, pen, notebooks, cards, a sticker and the letterhead.">
+      <CaseFigure number="3" caption="The welcome kit: bottle, pen, notebooks, cards, a sticker and the letterhead.">
         <img class="block h-auto w-full rounded-xl" :src="asset('kit.webp')" width="1800" height="1410" loading="lazy" alt="A black bottle, a pen, two notebooks, business cards, a wing sticker and a sheet of letterhead, all carrying the Wing logo.">
       </CaseFigure>
 
-      <CaseFigure number="3" caption="Shirts. The name gave the lines: “Trust me, I can fly!” and “You can fly!”">
+      <CaseFigure number="4" caption="Shirts. The name gave the lines: “Trust me, I can fly!” and “You can fly!”">
         <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <li v-for="shirt in shirts" :key="shirt.file">
             <img class="block h-auto w-full rounded-lg" :src="asset(shirt.file)" width="900" height="956" loading="lazy" :alt="shirt.alt">
           </li>
         </ul>
       </CaseFigure>
-
-      <CaseFigure number="4" caption="The mascot, a pig that flies on the brand’s wing, and the box the kit is mailed in.">
-        <div class="grid grid-cols-1 items-center gap-x-gutter gap-y-8 md:grid-cols-12">
-          <img class="mx-auto block h-auto w-[min(86%,30rem)] md:col-span-7" :src="asset('mascot.webp')" width="900" height="804" loading="lazy" alt="A smiling pink pig in flight, with the Wing mark as its wing.">
-          <img class="mx-auto block h-auto w-[min(70%,20rem)] md:col-span-5" :src="asset('box.webp')" width="1000" height="1374" loading="lazy" alt="The flat pattern of a navy mailing box with the Wing logo on the lid and the sides.">
-        </div>
-      </CaseFigure>
     </CaseChapter>
 
     <CaseChapter
       id="social"
       theme="theme-wing-ink"
-      number="04"
+      number="05"
       :total="total"
       title="One template, three subjects"
       claim="Engineering, design and hiring, posted in the same month and recognisable as one company."
@@ -274,7 +340,7 @@ usePageSeo({
     <CaseChapter
       id="site"
       theme="theme-wing-deep"
-      number="05"
+      number="06"
       :total="total"
       title="The site"
       claim="One line, one button and the mark. I designed the page and built it."
@@ -294,7 +360,7 @@ usePageSeo({
     <CaseChapter
       id="lessons"
       theme="theme-wing"
-      number="06"
+      number="07"
       :total="total"
       title="What it shows"
       claim="Three things this brand made plain."
