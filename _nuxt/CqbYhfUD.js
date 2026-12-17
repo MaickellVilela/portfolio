@@ -1,5 +1,5 @@
 //# allFunctionsCalledOnLoad
-import{$ as e,B as t,D as n,H as r,I as i,J as a,L as o,P as s,R as c,Y as l,Z as u,_t as d,a as f,bt as p,ft as m,g as h,j as g,ot as _,r as v,s as y,st as b,vt as x,yt as S,z as C}from"#entry";import{t as w}from"./0mjZ6Isg.js";import{t as T}from"./CU28wVzt.js";import{n as E,r as D,t as O}from"./B455GkYh.js";import{o as k,r as A,s as j}from"./BEav-umm.js";import{t as M}from"./HqVWH_xQ.js";import{r as N,t as P}from"./CdCrRySP.js";var F={class:`relative h-full w-full`,"aria-hidden":`true`},I=17,L=`
+import{$ as e,B as t,D as n,H as r,I as i,J as a,L as o,P as s,R as c,Y as l,Z as u,_t as d,a as f,bt as p,ft as m,g as h,j as g,ot as _,r as v,s as y,st as b,vt as x,yt as S,z as C}from"#entry";import{t as w}from"./0mjZ6Isg.js";import{t as T}from"./CU28wVzt.js";import{n as E,r as D,t as O}from"./B455GkYh.js";import{o as k,r as A,s as j}from"./BEav-umm.js";import{t as M}from"./HqVWH_xQ.js";import{r as N,t as P}from"./UiNeIcpu.js";var F={class:`relative h-full w-full`,"aria-hidden":`true`},I=17,L=`
 attribute vec2 position;
 void main() { gl_Position = vec4(position, 0.0, 1.0); }
 `,R=Object.assign(r({__name:`TerrainCanvas`,setup(e){let t=m(null),r=m(null),i=m(!1),c=e=>{let t=Math.sin(e*127.1+311.7)*43758.5453;return t-Math.floor(t)},f=Array.from({length:I},(e,t)=>[c(t)*9,c(t+50)*9,c(t+99)*9]),p=`
