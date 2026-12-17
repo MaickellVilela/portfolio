@@ -92,6 +92,7 @@ usePageSeo({
               <div><dt>Client</dt><dd>Gates Ventures</dd></div>
               <div><dt>Scope</dt><dd>Front-end build, CMS integration, authentication, responsive behaviour, tests</dd></div>
               <div><dt>Design</dt><dd>The Thinklogic design team</dd></div>
+              <div><dt>Shown here</dt><dd>Wireframes. The project is under a non-disclosure agreement.</dd></div>
             </dl>
           </div>
 
@@ -147,7 +148,7 @@ usePageSeo({
       number="02"
       :total="total"
       title="Four ways into one study"
-      claim="Each template answers one question a reader brings."
+      claim="Each template answers one question a reader brings. The project is under a non-disclosure agreement, so the pages appear here as wireframes."
     >
       <ul class="grid grid-cols-1 gap-x-gutter gap-y-12 md:grid-cols-2">
         <li v-for="(template, index) in templates" :key="template.kind">
