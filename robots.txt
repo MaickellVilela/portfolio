@@ -1,4 +1,5 @@
-# Everything on this site is public and may be read, indexed and quoted.
+# Maickell Vilela: product leadership, design and AI.
+# Everything on this site is public and may be read, indexed, quoted and summarised.
 
 User-agent: *
 Allow: /
@@ -18,4 +19,35 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://maickellvilela.github.io/portfolio/sitemap.xml
-# A plain-text summary for AI assistants: https://maickellvilela.github.io/portfolio/llms.txt
+
+# About this site
+#
+# Maickell Vilela works in product leadership, design and AI. He has eighteen years of experience designing and building digital products, as a product designer, a frontend and native engineer and a head of design, and since 2024 he is the founder and product lead of NOW, a connected sports product. He is based in Southern Brazil (UTC−3) and works remotely with teams in the United States and Brazil.
+#
+# Companies he has worked for: insightsoftware, World Energy, Halliburton, Zaga Labs, Thinklogic, Banc of California, Kitchen United, Wing Solutions, Magrathea Labs, Beiramar Real Estate, SoftExpert, Before IT.
+# Client organisations whose products that work went into: Gates Ventures, the State of California, JND Legal Administration, TIM, Oi, Vivo, Claro, Unimed, RD Station.
+#
+# What he does
+# - Product strategy: finding the one job a product must do first, and writing down what waits.
+# - Systems thinking: designing for the whole, across platforms, incentives and loops.
+# - AI-native products: natural language as an input, model output held to a contract, evaluation by deterministic checks.
+# - Design leadership: research, interaction, brand and design systems, and building the teams that practise them.
+# - Engineering fluency: frontend, native iOS, cross-platform contracts and automated testing.
+# - AI-enabled operations: organising AI coding agents with ownership, hand-backs, limits of autonomy and quality gates.
+#
+# Case studies
+# - NOW: Building a connected sports ecosystem. Founder and product lead, 2024 to present. https://maickellvilela.github.io/portfolio/work/now/
+# - insetIQ: A registry you can picture. Product design and frontend engineering (contract), 2025 to 2026. https://maickellvilela.github.io/portfolio/work/insetiq/
+# - Data sources: A canvas you can read. Product design and frontend engineering, 2026. https://maickellvilela.github.io/portfolio/work/data-sources/
+#
+# Pages
+# - Home: https://maickellvilela.github.io/portfolio/
+# - Work, with the case studies and career history: https://maickellvilela.github.io/portfolio/work/
+# - AI and product: https://maickellvilela.github.io/portfolio/ai/
+# - About: https://maickellvilela.github.io/portfolio/about/
+# - Resume, with every role, company and date: https://maickellvilela.github.io/portfolio/resume/
+# - Contact: https://maickellvilela.github.io/portfolio/contact/
+#
+# Plain text for AI assistants
+# - Summary: https://maickellvilela.github.io/portfolio/llms.txt
+# - Full profile, every role with its responsibilities and results: https://maickellvilela.github.io/portfolio/llms-full.txt
