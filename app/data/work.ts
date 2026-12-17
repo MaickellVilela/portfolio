@@ -71,6 +71,18 @@ export const caseStudies: CaseStudy[] = [
     theme: 'theme-ku',
     published: true,
   },
+  {
+    slug: 'oi',
+    title: 'Oi Fibra',
+    subtitle: 'A page for a slow phone',
+    deck: 'Research, design and front-end for a dealer of the telecom operator Oi: a landing page made to open fast on small phones and mobile data, and a checkout built on the same system.',
+    role: 'Senior Product Designer, at Wing Solutions',
+    period: '2020 to 2021',
+    themes: ['User research', 'Competitor analysis', 'Web performance', 'Front-end build', 'Design system', 'Testing in production'],
+    cover: { file: 'cover.webp', width: 1600, height: 900 },
+    theme: 'theme-oi',
+    published: true,
+  },
 ]
 
 export interface Experience {

@@ -294,6 +294,43 @@
   --focus: #ffd200;
 }
 
+/* Oi: the white and grey of its isometric scenes, the brand green, a dark ground. */
+.theme-oi {
+  --paper: #f1f2ef;
+  --paper-2: #e6e8e3;
+  --ink: #111411;
+  --ink-2: #333a33;
+  --muted: #5d665d;
+  --rule: #d3d7cf;
+  --accent: #0a7a2a;
+  --accent-ink: #086322;
+  --focus: #0a7a2a;
+}
+
+.theme-oi-white {
+  --paper: #ffffff;
+  --paper-2: #f1f2ef;
+  --ink: #111411;
+  --ink-2: #333a33;
+  --muted: #5d665d;
+  --rule: #dcdfd8;
+  --accent: #0a7a2a;
+  --accent-ink: #086322;
+  --focus: #0a7a2a;
+}
+
+.theme-oi-ink {
+  --paper: #0f140f;
+  --paper-2: #1a221a;
+  --ink: #f4f5f3;
+  --ink-2: #d5dbd3;
+  --muted: #a3ada1;
+  --rule: #344034;
+  --accent: #5cf25c;
+  --accent-ink: #86f786;
+  --focus: #f5e400;
+}
+
 /* insetIQ: the lilac ground of its 3D scenes, its blues, and warm accents. */
 .theme-iq {
   --paper: #d6def5;

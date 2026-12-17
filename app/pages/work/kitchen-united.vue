@@ -157,7 +157,7 @@ usePageSeo({
     </section>
 
     <div class="theme-ku">
-      <CaseChapterRail class="wrap py-section-tight" :chapters="chapters" label="Six chapters" />
+      <CaseChapterRail class="wrap py-section-tight" :chapters="chapters" label="Seven chapters" />
     </div>
 
     <!-- 01 -->
