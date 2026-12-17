@@ -41,6 +41,7 @@ Sitemap: https://maickellvilela.github.io/portfolio/sitemap.xml
 # - Data sources: A canvas you can read. Product design and frontend engineering, 2026. https://maickellvilela.github.io/portfolio/work/data-sources/
 # - Kitchen United MIX: One bag, many kitchens. Senior UX Designer, through Zaga Labs, 2021 to 2023. https://maickellvilela.github.io/portfolio/work/kitchen-united/
 # - Oi Fibra: A page for a slow phone. Senior Product Designer, at Wing Solutions, 2020 to 2021. https://maickellvilela.github.io/portfolio/work/oi/
+# - Gates Ventures: A study built to be read. Frontend Developer, at Thinklogic, 2023. https://maickellvilela.github.io/portfolio/work/gates-ventures/
 #
 # Pages
 # - Home: https://maickellvilela.github.io/portfolio/

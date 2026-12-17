@@ -23,6 +23,7 @@
 - [Data sources: A canvas you can read](https://maickellvilela.github.io/portfolio/work/data-sources/): A redesign for insightsoftware: the canvas where analysts join tables into a data source, the part of the product users criticised most, rebuilt so the model shows its fields, its joins and its keys, and keeps the layout you gave it. Role: Product design and frontend engineering, 2026.
 - [Kitchen United MIX: One bag, many kitchens](https://maickellvilela.github.io/portfolio/work/kitchen-united/): Product design for a food hall where one order holds dishes from several restaurants: a self-service kiosk, four ways to receive an order, and the step from one company’s app to a platform other brands could dress as their own. Role: Senior UX Designer, through Zaga Labs, 2021 to 2023.
 - [Oi Fibra: A page for a slow phone](https://maickellvilela.github.io/portfolio/work/oi/): Research, design and front-end for a dealer of the telecom operator Oi: a landing page made to open fast on small phones and mobile data, and a checkout built on the same system. Role: Senior Product Designer, at Wing Solutions, 2020 to 2021.
+- [Gates Ventures: A study built to be read](https://maickellvilela.github.io/portfolio/work/gates-ventures/): Front-end for a long scientific study commissioned by Gates Ventures: four page templates, content its editors can change, and access limited to the people it was written for. Role: Frontend Developer, at Thinklogic, 2023.
 
 The NOW case study covers: The opportunity; Vision and strategy; Ecosystem design; Design system and brand; AI as the interface; Engineering and interoperability; How the work is organised; Quality assurance; What it shows.
 
@@ -41,9 +42,17 @@ A connected sports ecosystem: athlete apps on web, iPhone, Apple Watch and Garmi
 
 Enterprise analytics and reporting products.
 
+- Led the redesign of the data-source editor, starting from the part users criticised most in research.
+- Rebuilt the modelling canvas so a model shows its fields, joins and keys, and keeps the layout a person gives it.
+- Delivered the redesign as a working prototype on the design system being created for the product’s new brand.
+
 ### World Energy · Product design and frontend engineering (contract) (2025 to 2026)
 
-Brand, website and application interface.
+Brand, website and application interface for insetIQ, a World Energy spin-off.
+
+- Directed the visual identity and a 3D visual language built by hand, and wrote the brand guidelines.
+- Designed and built the website, with the execution spread across a mix of AI tools under one art direction.
+- Put the application’s ten lists on one table layer, handed to the product team as a documented kit.
 
 ### Halliburton · Product Designer / Frontend Developer (2024 to 2025)
 
