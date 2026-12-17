@@ -138,13 +138,6 @@ const lessons = [
   },
 ]
 
-// The opening image is the largest thing on first paint: fetch it early, at the size the screen needs.
-const shareSet = `${asset('now-share-800.webp')} 800w, ${asset('now-share.webp')} 1200w`
-const shareSizes = '(min-width: 76rem) 70rem, 92vw'
-useHead({
-  link: [{ rel: 'preload', as: 'image', href: asset('now-share.webp'), imagesrcset: shareSet, imagesizes: shareSizes, fetchpriority: 'high' }],
-})
-
 usePageSeo({
   title: 'NOW: building a connected sports ecosystem',
   description:
@@ -166,16 +159,7 @@ usePageSeo({
         </p>
         <h1 class="display mt-[clamp(2rem,1.5rem+2.5vw,4rem)] max-w-[14ch]">Building a connected sports ecosystem</h1>
         <p class="lead mt-7 max-w-measure">{{ study.deck }}</p>
-        <img
-          class="mx-auto mt-[clamp(2rem,1.5rem+3vw,4rem)] w-full max-w-280"
-          :src="asset('now-share.webp')"
-          :srcset="shareSet"
-          :sizes="shareSizes"
-          width="1200"
-          height="630"
-          alt="The NOW mark beside a Garmin watch and an Apple Watch, each showing today’s workout in the NOW app."
-          fetchpriority="high"
-        >
+        <NowHero class="mt-[clamp(2.5rem,2rem+3vw,4.5rem)]" />
       </div>
     </header>
 
