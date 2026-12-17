@@ -59,6 +59,18 @@ export const caseStudies: CaseStudy[] = [
     theme: 'theme-ds',
     published: true,
   },
+  {
+    slug: 'kitchen-united',
+    title: 'Kitchen United MIX',
+    subtitle: 'One bag, many kitchens',
+    deck: 'Product design for a food hall where one order holds dishes from several restaurants: a self-service kiosk, four ways to receive an order, and the step from one company’s app to a platform other brands could dress as their own.',
+    role: 'Senior UX Designer, through Zaga Labs',
+    period: '2021 to 2023',
+    themes: ['Product design', 'Self-service kiosk', 'Service flows', 'White-label platform', 'Accessibility', '3D illustration'],
+    cover: { file: 'mixos-900.webp', width: 900, height: 506 },
+    theme: 'theme-ku',
+    published: true,
+  },
 ]
 
 export interface Experience {

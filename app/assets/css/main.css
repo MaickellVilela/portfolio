@@ -257,6 +257,43 @@
   --focus: #c4ed43;
 }
 
+/* Kitchen United MIX: warm paper, the brand's orange-red, and a dark ground. */
+.theme-ku {
+  --paper: #fbf5ee;
+  --paper-2: #f3e9dd;
+  --ink: #221c18;
+  --ink-2: #453b34;
+  --muted: #6e6259;
+  --rule: #e2d5c6;
+  --accent: #c2390f;
+  --accent-ink: #9f2d0a;
+  --focus: #c2390f;
+}
+
+.theme-ku-white {
+  --paper: #ffffff;
+  --paper-2: #f6f1ec;
+  --ink: #221c18;
+  --ink-2: #453b34;
+  --muted: #6e6259;
+  --rule: #e6ddd3;
+  --accent: #c2390f;
+  --accent-ink: #9f2d0a;
+  --focus: #c2390f;
+}
+
+.theme-ku-ink {
+  --paper: #1f1a17;
+  --paper-2: #2c2521;
+  --ink: #fbf5ee;
+  --ink-2: #e0d5c9;
+  --muted: #b3a597;
+  --rule: #4a3f37;
+  --accent: #ff8a5c;
+  --accent-ink: #ffa682;
+  --focus: #ffd200;
+}
+
 /* insetIQ: the lilac ground of its 3D scenes, its blues, and warm accents. */
 .theme-iq {
   --paper: #d6def5;
