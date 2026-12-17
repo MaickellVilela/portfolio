@@ -95,6 +95,18 @@ export const caseStudies: CaseStudy[] = [
     theme: 'theme-gv',
     published: true,
   },
+  {
+    slug: 'wing',
+    title: 'Wing Solutions',
+    subtitle: 'A brand a company wears',
+    deck: 'Name, mark and visual system for a software company, and the things that put them to work: a site in two languages, a welcome kit and the templates behind its social posts.',
+    role: 'Senior Product Designer',
+    period: '2020 to 2021',
+    themes: ['Naming', 'Brand identity', 'Visual system', 'Brand applications', 'Social templates', 'Website design and build'],
+    cover: { file: 'cover.webp', width: 1600, height: 900 },
+    theme: 'theme-wing-ink',
+    published: true,
+  },
 ]
 
 export interface Experience {

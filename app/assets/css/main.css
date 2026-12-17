@@ -331,6 +331,43 @@
   --focus: #f5e400;
 }
 
+/* Wing Solutions: the navy of its grounds and the colours inside the mark. */
+.theme-wing {
+  --paper: #f2f4f8;
+  --paper-2: #e4e8f0;
+  --ink: #0f192d;
+  --ink-2: #2f3b55;
+  --muted: #5a667f;
+  --rule: #ccd3e0;
+  --accent: #3228f7;
+  --accent-ink: #2a20d0;
+  --focus: #3228f7;
+}
+
+.theme-wing-ink {
+  --paper: #0f192d;
+  --paper-2: #16233d;
+  --ink: #ffffff;
+  --ink-2: #d3dbea;
+  --muted: #9aa7c0;
+  --rule: #2b3a5a;
+  --accent: #00ff6e;
+  --accent-ink: #6bffa8;
+  --focus: #00e9fd;
+}
+
+.theme-wing-deep {
+  --paper: #09101d;
+  --paper-2: #0f192d;
+  --ink: #ffffff;
+  --ink-2: #d3dbea;
+  --muted: #9aa7c0;
+  --rule: #26324e;
+  --accent: #00e9fd;
+  --accent-ink: #7ff4fe;
+  --focus: #00ff6e;
+}
+
 /* Gates Ventures study site: its grey, navy, blue and red. */
 .theme-gv {
   --paper: #eff2f3;
