@@ -22,35 +22,32 @@ const practice = [
   { name: 'The system before the screen.', text: 'What a thing is, who owns it and who may change it come before how it looks.' },
 ]
 
-// Teaching and mentoring outside the day job.
+// Teaching and mentoring outside the day job: four entries, and the photographs
+// that belong to each. Pointing at an entry or a photograph brings its set forward.
 const photo = (file: string) => `${useRuntimeConfig().app.baseURL}about/${file}`
 const community = [
-  {
-    file: 'figma-course.webp', width: 385, height: 514, shape: 'aspect-[3/4]', drop: '',
-    name: 'Figma course',
-    text: 'Invited by Crehana to record its Figma course when the company opened in Brazil.',
-    alt: 'Maickell at a desk in a recording studio, lit in blue and violet.',
-  },
-  {
-    file: 'hackathon-mentor.webp', width: 836, height: 628, shape: 'aspect-[4/3]', drop: 'lg:mt-24',
-    name: 'Hackathon mentor',
-    text: 'Mentored teams at HackVision, on eye health, and at the UDESC hackathon, on water and sanitation. The winning teams were among them.',
-    alt: 'Maickell at night in front of the lit HackVision sign.',
-  },
-  {
-    file: 'workshop.webp', width: 494, height: 471, shape: 'aspect-square', drop: 'lg:mt-8',
-    name: 'Workshops and talks',
-    text: 'Sessions on user experience, front-end and design, inside the companies I worked at and as a guest in others.',
-    alt: 'Maickell speaking beside a projected slide that reads UX, User Experience.',
-  },
-  {
-    file: 'startup-weekend.webp', width: 678, height: 452, shape: 'aspect-[3/2]', drop: 'lg:mt-32',
-    name: 'Startup Weekend',
-    text: 'Finalist with my team at Startup Weekend Joinville, a 54-hour Techstars event.',
-    alt: 'Maickell pitching on stage with a microphone, the other teams lined up behind him.',
-    credit: 'Photo: Max Schwoelk',
-  },
+  { name: 'Figma course', text: 'Invited by Crehana to record its Figma course when the company opened in Brazil.' },
+  { name: 'Hackathon mentor', text: 'Mentored teams at HackVision, on eye health, and at the UDESC hackathon, on water and sanitation. The winning teams were among them.' },
+  { name: 'Workshops and talks', text: 'Sessions on user experience, front-end and design, inside the companies I worked at and as a guest in others.' },
+  { name: 'Startup Weekend', text: 'Finalist with my team at Startup Weekend Joinville, a 54-hour Techstars event.' },
 ]
+type Shot = { file: string; entry: number; width: number; height: number; alt: string; credit?: string }
+const mosaic: Shot[][] = [
+  [
+    { file: 'figma-course.webp', entry: 0, width: 1000, height: 1333, alt: 'Maickell at a desk in a recording studio, lit in blue and violet.' },
+    { file: 'workshop-board.webp', entry: 2, width: 884, height: 663, alt: 'Maickell pointing at sheets pinned to a wall while two colleagues look on.' },
+  ],
+  [
+    { file: 'hackathon-mentor.webp', entry: 1, width: 1000, height: 750, alt: 'Maickell at night in front of the lit HackVision sign.' },
+    { file: 'course-clapper.webp', entry: 0, width: 900, height: 1200, alt: 'Maickell holding a film clapperboard marked with the class and take numbers.' },
+  ],
+  [
+    { file: 'workshop.webp', entry: 2, width: 1000, height: 1000, alt: 'Maickell speaking beside a projected slide that reads UX, User Experience.' },
+    { file: 'startup-weekend.webp', entry: 3, width: 1000, height: 666, alt: 'Maickell pitching on stage with a microphone, the other teams lined up behind him.', credit: 'Photo: Max Schwoelk' },
+    { file: 'course-camera.webp', entry: 0, width: 900, height: 675, alt: 'A camera monitor showing Maickell at the studio desk while the course is recorded.' },
+  ],
+]
+const active = ref<number | null>(null)
 
 const milestones = [
   { year: '2008', text: 'Starts working in graphic and web design.' },
@@ -144,22 +141,51 @@ const milestones = [
     </section>
 
     <section id="community" class="wrap pt-section" aria-labelledby="community-title">
-      <div class="grid grid-cols-1 gap-x-gutter gap-y-3 lg:grid-cols-12">
-        <div class="lg:col-span-4">
+      <div class="grid grid-cols-1 items-start gap-x-gutter gap-y-10 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-24 lg:col-span-4">
           <p class="label">Community</p>
           <h2 id="community-title" class="h2 mt-4 max-w-[12ch]">Teaching and mentoring.</h2>
+          <ol class="mt-8 border-t border-ink">
+            <li
+              v-for="(item, index) in community"
+              :key="item.name"
+              class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2 border-b border-rule py-4 transition-opacity duration-200"
+              :class="active !== null && active !== index ? 'opacity-45' : ''"
+              @mouseenter="active = index"
+              @mouseleave="active = null"
+            >
+              <span class="label pt-1 text-accent">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span>
+                <span class="h3 block">{{ item.name }}</span>
+                <span class="mt-1.5 block text-ink-2">{{ item.text }}</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Three columns of photographs, each marked with the entry it belongs to -->
+        <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:col-span-8">
+          <div
+            v-for="(column, at) in mosaic"
+            :key="at"
+            class="gap-3"
+            :class="at === 2 ? 'col-span-2 grid grid-cols-2 items-start md:col-span-1 md:flex md:flex-col' : 'flex flex-col'"
+          >
+            <figure
+              v-for="shot in column"
+              :key="shot.file"
+              class="relative m-0 overflow-hidden rounded-lg transition-opacity duration-200"
+              :class="active !== null && active !== shot.entry ? 'opacity-25' : ''"
+              @mouseenter="active = shot.entry"
+              @mouseleave="active = null"
+            >
+              <img class="block h-auto w-full" :src="photo(shot.file)" :width="shot.width" :height="shot.height" loading="lazy" :alt="shot.alt">
+              <span class="absolute top-2 left-2 bg-night px-1.5 py-1 font-mono text-micro leading-none text-bone" aria-hidden="true">{{ String(shot.entry + 1).padStart(2, '0') }}</span>
+              <figcaption v-if="shot.credit" class="absolute right-2 bottom-2 bg-night px-1.5 py-1 text-micro leading-none text-bone">{{ shot.credit }}</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
-      <!-- Four stops, set at different heights like marks along a route -->
-      <ul class="mt-10 grid grid-cols-1 items-start gap-x-gutter gap-y-10 sm:grid-cols-2 lg:mt-4 lg:grid-cols-4">
-        <li v-for="(item, index) in community" :key="item.name" :class="item.drop">
-          <img class="block w-full rounded-lg object-cover" :class="item.shape" :src="photo(item.file)" :width="item.width" :height="item.height" loading="lazy" :alt="item.alt">
-          <p class="label mt-4 text-accent">{{ String(index + 1).padStart(2, '0') }}</p>
-          <h3 class="h3 mt-2">{{ item.name }}</h3>
-          <p class="mt-2 text-ink-2">{{ item.text }}</p>
-          <p v-if="item.credit" class="mt-2 text-small text-muted">{{ item.credit }}</p>
-        </li>
-      </ul>
     </section>
 
     <section id="trajectory" class="wrap pt-section" aria-labelledby="trajectory-title">
