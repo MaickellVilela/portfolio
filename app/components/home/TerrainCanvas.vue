@@ -182,6 +182,10 @@ function drawFlat(context: CanvasRenderingContext2D, time: number) {
   }
 }
 
+// The route takes CLIMB ms to reach the summit; each beacon ring lives PULSE ms.
+const CLIMB = 2600
+const PULSE = 2600
+
 function drawRoute(time: number, now: number) {
   const context = overlay.value?.getContext('2d')
   if (!context) return
@@ -234,7 +238,7 @@ function drawRoute(time: number, now: number) {
   }
 
   if (!started) started = now
-  const progress = reduced ? 1 : Math.min(1, Math.max(0, now - started) / 2600)
+  const progress = reduced ? 1 : Math.min(1, Math.max(0, now - started) / CLIMB)
   const reach = (1 - Math.pow(1 - progress, 3)) * SAMPLES
   const whole = Math.floor(reach)
 
@@ -264,14 +268,37 @@ function drawRoute(time: number, now: number) {
   context.fill()
   if (progress === 1) {
     const [endX, endY] = route[route.length - 1]!
+    if (reduced) {
+      // Still picture: the point and one ring.
+      context.beginPath()
+      context.arc(endX, endY, 3.5, 0, Math.PI * 2)
+      context.fill()
+      context.strokeStyle = 'rgba(255, 122, 47, 0.5)'
+      context.lineWidth = 1
+      context.beginPath()
+      context.arc(endX, endY, 9, 0, Math.PI * 2)
+      context.stroke()
+      return
+    }
+    // A beacon at the summit: the point grows out of the line's end, then
+    // rings leave its centre one after another and fade as they widen.
+    const since = now - started - CLIMB
+    const grow = Math.min(1, since / 520)
+    const overshoot = 1 + 2.4 * Math.pow(grow - 1, 3) + 1.4 * Math.pow(grow - 1, 2)
     context.beginPath()
-    context.arc(endX, endY, 3.5, 0, Math.PI * 2)
+    context.arc(endX, endY, 3.5 * Math.max(0, overshoot), 0, Math.PI * 2)
     context.fill()
-    context.strokeStyle = 'rgba(255, 122, 47, 0.5)'
-    context.lineWidth = 1
-    context.beginPath()
-    context.arc(endX, endY, 9, 0, Math.PI * 2)
-    context.stroke()
+    for (let ring = 0; ring < 2; ring++) {
+      const age = since - 420 - ring * (PULSE / 2)
+      if (age < 0) continue
+      const t = (age % PULSE) / PULSE
+      const spread = 1 - Math.pow(1 - t, 3)
+      context.strokeStyle = `rgba(255, 122, 47, ${(0.62 * Math.pow(1 - t, 1.8)).toFixed(3)})`
+      context.lineWidth = 1.5 - 0.7 * t
+      context.beginPath()
+      context.arc(endX, endY, 3.5 + 22 * spread, 0, Math.PI * 2)
+      context.stroke()
+    }
   }
 }
 
