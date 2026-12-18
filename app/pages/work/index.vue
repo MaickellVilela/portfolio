@@ -28,7 +28,7 @@ usePageSeo({
       <article
         v-for="(item, i) in published"
         :key="item.slug"
-        class="grid grid-cols-1 gap-x-gutter gap-y-8 border-b border-rule py-10 lg:grid-cols-12"
+        class="grid grid-cols-1 gap-x-gutter gap-y-6 border-b border-rule py-10 lg:grid-cols-12 lg:gap-y-8"
       >
         <div class="lg:col-span-5">
           <p class="font-mono text-micro text-muted">{{ String(i + 1).padStart(2, '0') }}</p>
@@ -45,7 +45,7 @@ usePageSeo({
           </dl>
           <NuxtLink class="arrow-link" :to="`/work/${item.slug}`">Read the case study</NuxtLink>
         </div>
-        <NuxtLink class="block self-center lg:col-span-7" :to="`/work/${item.slug}`" tabindex="-1" aria-hidden="true">
+        <NuxtLink class="block self-center max-lg:order-first lg:col-span-7" :to="`/work/${item.slug}`" tabindex="-1" aria-hidden="true">
           <img class="w-full rounded-xl" :src="asset(item.slug, item.cover.file)" :width="item.cover.width" :height="item.cover.height" alt="">
         </NuxtLink>
       </article>
