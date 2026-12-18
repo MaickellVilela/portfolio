@@ -133,7 +133,7 @@ const dimensions = [
             Strategy, human experience, engineering and AI, decided together.
             {{ years.Word }} years in, with my hands still on the work.
           </p>
-          <div class="flex flex-wrap items-center gap-x-7 gap-y-3 max-[25rem]:flex-col max-[25rem]:items-start max-[25rem]:gap-y-4" data-route-clear>
+          <div class="flex flex-wrap items-center gap-x-7 gap-y-3 max-sm:flex-col max-sm:items-start max-sm:gap-y-4" data-route-clear>
             <NuxtLink class="button" to="/work/now">See NOW, the case study</NuxtLink>
             <NuxtLink class="arrow-link" to="/contact">Contact</NuxtLink>
           </div>
