@@ -2,6 +2,7 @@
 import { caseStudies } from '~/data/work'
 
 const study = caseStudies.find((item) => item.slug === 'gates-ventures')!
+const asset = (file: string) => `${useRuntimeConfig().app.baseURL}work/gates-ventures/${file}`
 
 const chapters = [
   { id: 'study', number: '01', title: 'A study that had to be read' },
@@ -62,22 +63,28 @@ usePageSeo({
 
 <template>
   <article class="case">
-    <header id="overview" data-ruler="Overview" class="theme-gv-ink overflow-hidden">
-      <div class="wrap grid grid-cols-1 items-center gap-x-gutter gap-y-10 py-[clamp(2.5rem,2rem+3vw,5rem)] lg:grid-cols-12">
-        <div class="lg:col-span-6">
+    <header id="overview" data-ruler="Overview" class="theme-gv-ink relative isolate overflow-hidden">
+      <div class="wrap relative z-10 flex min-h-[196vw] flex-col pt-[clamp(2.5rem,2rem+3vw,5rem)] pb-10 sm:min-h-0 xl:min-h-[max(34rem,40vw)] xl:justify-center xl:pb-[clamp(2.5rem,2rem+3vw,5rem)]">
+        <div class="xl:max-w-[44%]">
           <p class="label">
             <NuxtLink class="text-inherit" to="/work">Work</NuxtLink> <span aria-hidden="true">/</span> Case study
           </p>
           <h1 class="display mt-[clamp(1.75rem,1.25rem+2.5vw,3.5rem)] max-w-[10ch]">A study built to be read</h1>
           <p class="lead mt-7 max-w-measure">{{ study.deck }}</p>
         </div>
-        <!-- Two templates, overlapped: the chapter in front of the directory -->
-        <div class="relative lg:col-span-6" role="img" aria-label="Two of the site’s page templates drawn as structure: a chapter with a sidebar, in front of a directory of companies.">
-          <GatesWireframe class="ml-auto w-[78%]" kind="companies" />
-          <GatesWireframe class="absolute bottom-[-14%] left-0 w-[66%]" kind="chapter" />
-        </div>
       </div>
-      <div class="h-[clamp(1rem,4vw,3.5rem)]" />
+      <!-- The cover scene through a second camera: behind the text on phones and wide windows, below it in between -->
+      <picture class="absolute inset-0 block sm:static xl:absolute xl:inset-0">
+        <source media="(min-width: 640px)" :srcset="`${asset('hero-1440.webp')} 1440w, ${asset('hero-2400.webp')} 2400w`" sizes="100vw" width="2400" height="1050">
+        <img
+          class="size-full object-cover object-bottom sm:aspect-[16/7] sm:object-right xl:aspect-auto"
+          :src="asset('hero-mobile.webp')"
+          width="800"
+          height="1600"
+          fetchpriority="high"
+          alt="Two of the site’s page templates as wireframes on a stage of dark blocks, each joined by a line of light to a tile of code: a Vue component and the theme’s values."
+        >
+      </picture>
     </header>
 
     <!-- Brief -->
