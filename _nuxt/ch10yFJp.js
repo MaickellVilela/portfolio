@@ -1,0 +1,1 @@
+import{H as e,at as t,nt as n}from"#entry";import{a as r}from"./OHPghFx7.js";var i={};function a(r,i){return n(),e(`ol`,null,[t(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseOl`});export{o as default};

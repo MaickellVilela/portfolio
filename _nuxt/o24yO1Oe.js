@@ -1,0 +1,1 @@
+import{H as e,at as t,nt as n}from"#entry";import{a as r}from"./OHPghFx7.js";var i={};function a(r,i){return n(),e(`table`,null,[t(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseTable`});export{o as default};

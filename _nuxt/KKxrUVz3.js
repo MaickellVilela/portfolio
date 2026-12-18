@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{H as e,I as t,L as n,P as r,Z as i,bt as a,et as o}from"#entry";var s={class:`my-figure`},c={class:`mt-3.5 grid max-w-176 gap-1 border-t border-rule pt-3 text-small text-ink-2`},l={class:`label`},u={key:0,class:`text-muted`},d=Object.assign(e({__name:`CaseFigure`,props:{number:{},caption:{},note:{}},setup(e){return(d,f)=>(i(),n(`figure`,s,[o(d.$slots,`default`),r(`figcaption`,c,[r(`span`,l,`Fig. `+a(e.number),1),r(`span`,null,a(e.caption),1),e.note?(i(),n(`span`,u,a(e.note),1)):t(``,!0)])]))}}),{__name:`CaseFigure`});export{d as t};

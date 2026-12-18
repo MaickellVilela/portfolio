@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{F as e,H as t,Z as n,i as r,t as i}from"#entry";var a=t({__name:`404`,setup(t){return r({title:`Page not found · Maickell Vilela`,robots:`noindex`}),(t,r)=>(n(),e(i))}});export{a as default};
