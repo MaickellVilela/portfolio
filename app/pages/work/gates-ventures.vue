@@ -75,11 +75,11 @@ usePageSeo({
       </div>
       <!-- The cover scene through three more cameras, one per window shape, each leaving soft ground under the text -->
       <picture class="absolute inset-0 block">
-        <source media="(min-width: 1024px)" :srcset="`${asset('hero-1440.webp')} 1440w, ${asset('hero-2400.webp')} 2400w`" sizes="100vw" width="2400" height="1050">
-        <source media="(min-width: 640px)" :srcset="asset('hero-tablet.webp')" width="1400" height="1400">
+        <source media="(min-width: 1024px)" :srcset="`${asset('header-1440.webp')} 1440w, ${asset('header-2400.webp')} 2400w`" sizes="100vw" width="2400" height="1050">
+        <source media="(min-width: 640px)" :srcset="asset('header-tablet.webp')" width="1400" height="1400">
         <img
           class="size-full object-cover object-bottom lg:object-right"
-          :src="asset('hero-mobile.webp')"
+          :src="asset('header-mobile.webp')"
           width="800"
           height="1600"
           fetchpriority="high"
