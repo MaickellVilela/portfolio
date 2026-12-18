@@ -124,16 +124,16 @@ const dimensions = [
         </div>
 
         <div class="flex flex-1 flex-col md:justify-center md:pb-[4svh]">
-        <h1 id="hero-title" class="mega mt-[clamp(1rem,min(1rem+3vw,5svh),4rem)] max-w-[11ch] text-[clamp(2.25rem,min(1.1rem+7vw,13.5svh),9rem)] md:max-w-[15ch] md:text-[clamp(2.5rem,min(1rem+4.4vw,10svh),6rem)] [@media(max-height:40rem)_and_(min-width:48rem)]:max-w-[22ch] [@media(max-height:28rem)_and_(min-width:40rem)]:max-w-[26ch] [@media(max-height:28rem)_and_(min-width:40rem)]:text-[clamp(1.75rem,9.5svh,3rem)]">
-          I turn complex problems into <span class="voice text-lime">coherent</span> products.
+        <h1 id="hero-title" class="mega mt-[clamp(1rem,min(1rem+3vw,5svh),4rem)] max-w-[11ch] text-[clamp(2rem,min(0.9rem+6.2vw,13.5svh),9rem)] md:max-w-[15ch] md:text-[clamp(2.5rem,min(1rem+4.4vw,10svh),6rem)] [@media(max-height:40rem)_and_(min-width:48rem)]:max-w-[22ch] [@media(max-height:28rem)_and_(min-width:40rem)]:max-w-[26ch] [@media(max-height:28rem)_and_(min-width:40rem)]:text-[clamp(1.75rem,9.5svh,3rem)]">
+          I turn complex problems into <span class="voice text-lime">coherent</span> products
         </h1>
 
-        <div class="grid grid-cols-1 gap-y-5 max-md:mt-6 md:mt-[clamp(1.25rem,4svh,2.5rem)] md:gap-y-[clamp(1.25rem,4svh,2.5rem)]">
-          <p class="max-w-[34rem] text-lead text-ink [@media(max-height:28rem)]:text-body">
+        <div class="grid grid-cols-1 gap-y-8 max-md:mt-6 md:mt-[clamp(1.25rem,4svh,2.5rem)] md:gap-y-[clamp(1.25rem,4svh,2.5rem)]">
+          <p class="max-w-[34rem] text-lead text-ink max-sm:max-w-[17.5rem] max-sm:text-[1.0625rem] max-sm:leading-[1.5] [@media(max-height:28rem)]:text-body">
             Strategy, human experience, engineering and AI, decided together.
             {{ years.Word }} years in, with my hands still on the work.
           </p>
-          <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+          <div class="flex flex-wrap items-center gap-x-7 gap-y-3 max-[25rem]:flex-col max-[25rem]:items-start max-[25rem]:gap-y-4" data-route-clear>
             <NuxtLink class="button" to="/work/now">See NOW, the case study</NuxtLink>
             <NuxtLink class="arrow-link" to="/contact">Contact</NuxtLink>
           </div>

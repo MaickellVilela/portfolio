@@ -102,6 +102,8 @@ let visible = true
 let reduced = false
 let width = 0
 let height = 0
+// On phones: the y below which the route may cross the screen (under the buttons).
+let clearY = 0
 let ratio = 1
 let light = 0.7
 let lightTarget = 0.7
@@ -191,8 +193,22 @@ function drawRoute(time: number, now: number) {
   // sampled densely and eased between ridges, so it reads as one line.
   // On a narrow, tall screen a straight climb would be a vertical line, so the
   // route there winds in switchbacks across the open ground at the bottom and
-  // then goes up the right-hand side, clear of the text.
+  // then goes up the right-hand side, clear of the text. It reaches that side
+  // before it is level with the buttons, so it never runs behind them.
   const narrow = width < 640
+  let turn = 0.24
+  if (narrow && clearY > 0) {
+    // how far along the climb the route is still below the buttons
+    for (let step = 1; step <= 60; step++) {
+      const along = step / 60
+      const layer = (1 - along) * (LAYERS - 1)
+      const near = Math.min(LAYERS - 1, Math.ceil(layer))
+      const far = Math.max(0, near - 1)
+      const between = near - layer
+      const y = ridge(near, width * 0.6, time) + (ridge(far, width * 0.6, time) - ridge(near, width * 0.6, time)) * between
+      if (y < clearY) { turn = Math.max(0.1, (step - 1) / 60); break }
+    }
+  }
   const origin = 0.46
   const ease = (t: number) => {
     const x = Math.min(1, Math.max(0, t))
@@ -208,9 +224,10 @@ function drawRoute(time: number, now: number) {
     const between = near - layer
     const eased = between * between * (3 - 2 * between)
     const x = narrow
-      ? width * (0.14 + 0.7 * ease(along / 0.62) - 0.1 * ease((along - 0.74) / 0.26)
-        + 0.12 * Math.sin(along * Math.PI * 3.6) * ease(along / 0.14) * (1 - ease(along / 0.62))
-        + 0.022 * Math.sin(along * 17))
+      ? width * (0.14 + 0.73 * ease(along / turn) - 0.05 * ease((along - 0.78) / 0.22)
+        + 0.05 * Math.sin((along / turn) * Math.PI * 2) * (1 - ease(along / turn))
+        + 0.03 * Math.sin(along * 11 + 0.6) * ease((along - turn) / 0.15)
+        + 0.012 * Math.sin(along * 29))
       : width * (origin + (0.78 - origin) * Math.pow(along, 0.85) + 0.018 * Math.sin(along * 6))
     const y = ridge(near, x, time) + (ridge(far, x, time) - ridge(near, x, time)) * eased
     route.push([x, y - 1])
@@ -301,6 +318,8 @@ function resize() {
   ratio = Math.min(window.devicePixelRatio || 1, 2)
   width = box.width
   height = box.height
+  const row = document.querySelector('[data-route-clear]')?.getBoundingClientRect()
+  clearY = row ? row.bottom - box.top + 14 : 0
   for (const canvas of [element, overlay.value]) {
     if (!canvas) continue
     canvas.width = Math.round(width * ratio)
@@ -324,6 +343,8 @@ onMounted(() => {
   reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   setup()
   resizer = new ResizeObserver(resize)
+  // the buttons move when the webfont arrives; measure them again then
+  document.fonts?.ready.then(resize)
   resizer.observe(overlay.value ?? element)
   observer = new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? true

@@ -92,7 +92,7 @@ const ridges = tracks.map((track) => {
       </div>
 
       <ol class="mt-3 grid">
-        <li v-for="track in ridges" :key="track.name" class="border-b border-ink/15 pt-[clamp(1.125rem,2.3svh,1.75rem)]">
+        <li v-for="track in ridges" :key="track.name" class="border-b border-ink/15 pt-[clamp(1.125rem,2.3svh,1.75rem)] max-sm:pt-3.5">
           <div class="relative">
             <svg
               class="block h-10 w-full md:h-[clamp(2rem,4.6svh,3rem)]"
@@ -104,9 +104,9 @@ const ridges = tracks.map((track) => {
               <path :d="track.mass" :fill="track.colour" fill-opacity="0.2" />
               <path :d="track.crest" fill="none" :stroke="track.colour" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
             </svg>
-            <!-- The name sits on its own line, where the line starts -->
+            <!-- The name sits on its own line, where the line starts; on a phone, under its chart -->
             <p
-              class="absolute left-0 font-mono text-micro leading-none tracking-label text-ink-2 uppercase"
+              class="absolute left-0 font-mono text-micro leading-none tracking-label text-ink-2 uppercase max-sm:static max-sm:pt-2.5 max-sm:pb-3"
               :style="{ bottom: `calc(${track.start}% + 0.45rem)` }"
             >{{ track.name }}</p>
           </div>
