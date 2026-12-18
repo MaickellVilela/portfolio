@@ -91,7 +91,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Frontend Developer, at Thinklogic',
     period: '2023',
     themes: ['Front-end engineering', 'Nuxt 3 and TypeScript', 'Headless CMS', 'Authentication', 'Responsive build', 'Automated tests'],
-    cover: { file: 'cover.webp', width: 1600, height: 900 },
+    cover: { file: 'cover-stage.webp', width: 1600, height: 900 },
     theme: 'theme-gv',
     published: true,
   },
