@@ -20,7 +20,8 @@ const items = computed(() =>
     : navigation,
 )
 
-const path = computed(() => route.path.replace(/\/$/, '') || '/')
+// The page's address without its language, so the current item is marked in both.
+const path = computed(() => barePath(route.path).replace(/\/$/, '') || '/')
 const isCurrent = (to: string) => path.value === to || path.value.startsWith(`${to}/`)
 
 watch(() => route.fullPath, () => { open.value = false })
@@ -31,7 +32,7 @@ watch(() => route.fullPath, () => { open.value = false })
     class="theme-pine sticky top-0 z-50 border-b border-rule print:hidden"
     @keydown.esc="close"
   >
-    <div class="wrap flex min-h-15 flex-wrap items-center justify-between gap-x-6">
+    <div class="wrap flex min-h-15 flex-wrap items-center gap-x-6">
       <NuxtLink
         class="py-2 font-display text-[1.375rem] font-semibold tracking-[-0.03em] no-underline"
         to="/"
@@ -40,20 +41,23 @@ watch(() => route.fullPath, () => { open.value = false })
         {{ site.name }}
       </NuxtLink>
 
-      <button
-        ref="toggle"
-        class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-ink px-4 text-small font-medium md:hidden"
-        type="button"
-        :aria-expanded="open"
-        aria-controls="site-nav"
-        @click="open = !open"
-      >
-        {{ open ? 'Close' : 'Menu' }}
-      </button>
+      <div class="ml-auto flex items-center gap-x-4 md:order-3 md:ml-0">
+        <LanguageSwitch />
+        <button
+          ref="toggle"
+          class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-ink px-4 text-small font-medium md:hidden"
+          type="button"
+          :aria-expanded="open"
+          aria-controls="site-nav"
+          @click="open = !open"
+        >
+          {{ open ? 'Close' : 'Menu' }}
+        </button>
+      </div>
 
       <nav
         id="site-nav"
-        class="basis-full pb-4 md:block md:basis-auto md:pb-0"
+        class="basis-full pb-4 md:order-2 md:ml-auto md:block md:basis-auto md:pb-0"
         :class="open ? 'block' : 'hidden'"
         aria-label="Primary"
       >

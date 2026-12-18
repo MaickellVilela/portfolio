@@ -1,4 +1,5 @@
 import { site } from '~/data/site'
+import type { Locale } from '~/composables/useLocale'
 
 interface PageSeo {
   title: string
@@ -13,17 +14,23 @@ interface PageSeo {
 export function usePageSeo(page: PageSeo) {
   const config = useRuntimeConfig()
   const base = `${config.public.siteUrl}${config.app.baseURL}`.replace(/\/$/, '')
-  const url = `${base}${page.path === '/' ? '/' : `${page.path}/`}`
+  const { $tr } = useNuxtApp()
+  const { locale, isPt } = useLocale()
+  // Each language has its own address and names the other as its alternate.
+  const address = (lang: Locale) => `${base}${pathFor(page.path, lang) === '/' ? '/' : `${pathFor(page.path, lang).replace(/\/$/, '')}/`}`
+  const url = address(locale.value)
   const image = `${base}/${page.image ?? 'og/default.jpg'}`
-  const imageAlt = page.imageAlt ?? `${site.name}. ${site.role}.`
-  const fullTitle = page.path === '/' ? page.title : `${page.title} · ${site.name}`
+  const imageAlt = $tr(page.imageAlt ?? `${site.name}. ${site.role}.`)
+  const title = $tr(page.title)
+  const description = $tr(page.description)
+  const fullTitle = page.path === '/' ? title : `${title} · ${site.name}`
 
   useSeoMeta({
     title: fullTitle,
-    description: page.description,
+    description,
     author: site.name,
     ogTitle: fullTitle,
-    ogDescription: page.description,
+    ogDescription: description,
     ogType: page.type ?? 'website',
     ogUrl: url,
     ogImage: image,
@@ -31,15 +38,23 @@ export function usePageSeo(page: PageSeo) {
     ogImageHeight: 630,
     ogImageAlt: imageAlt,
     ogSiteName: site.name,
-    ogLocale: 'en_US',
+    ogLocale: isPt.value ? 'pt_BR' : 'en_US',
+    ogLocaleAlternate: isPt.value ? 'en_US' : 'pt_BR',
     twitterCard: 'summary_large_image',
     twitterTitle: fullTitle,
-    twitterDescription: page.description,
+    twitterDescription: description,
     twitterImage: image,
     twitterImageAlt: imageAlt,
   })
 
-  useHead({ link: [{ rel: 'canonical', href: url }] })
+  useHead({
+    link: [
+      { rel: 'canonical', href: url },
+      { rel: 'alternate', hreflang: 'en', href: address('en') },
+      { rel: 'alternate', hreflang: 'pt-BR', href: address('pt-BR') },
+      { rel: 'alternate', hreflang: 'x-default', href: address('en') },
+    ],
+  })
 
   return { url, image }
 }

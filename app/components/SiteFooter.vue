@@ -42,6 +42,9 @@ import { navigation, site } from '~/data/site'
             <li>
               <a class="inline-block py-2 font-mono text-micro tracking-label text-ink-2 uppercase no-underline hover:underline" :href="site.github" rel="noopener">GitHub</a>
             </li>
+            <li>
+              <LanguageSwitch up />
+            </li>
           </ul>
         </nav>
         <p class="small md:col-span-4 md:text-right">
