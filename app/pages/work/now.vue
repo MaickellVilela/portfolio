@@ -218,7 +218,7 @@ usePageSeo({
           </div>
           <p class="flex flex-wrap items-center gap-x-8 gap-y-4 print:hidden">
             <a class="inline-flex rounded-lg" :href="appStore" rel="noopener" data-external>
-              <img class="h-12 w-auto" :src="asset('app-store-en.svg')" width="120" height="40" alt="Download NOW on the App Store">
+              <img class="h-12 w-auto" :src="asset('app-store-en.svg')" width="120" height="40" loading="lazy" decoding="async" alt="Download NOW on the App Store">
             </a>
             <a class="arrow-link" href="https://trainwith.now" rel="noopener" data-external>Open NOW on the web</a>
           </p>

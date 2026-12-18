@@ -191,7 +191,7 @@ const dimensions = [
 
         <div class="grid grid-cols-1 gap-x-gutter lg:grid-cols-12">
           <div class="py-[clamp(1.75rem,5svh,3.5rem)] lg:col-span-5 lg:self-center">
-            <img class="w-[min(56%,15rem)]" :src="asset('now-logo-two-tone-dark.svg')" width="873" height="207" alt="NOW">
+            <img class="w-[min(56%,15rem)]" :src="asset('now-logo-two-tone-dark.svg')" width="873" height="207" loading="lazy" decoding="async" alt="NOW">
             <h2 id="featured-title" class="h2 mt-6 text-[clamp(2rem,1.4rem+2vw,3.25rem)] max-w-[16ch]">
               <NuxtLink class="text-ink no-underline hover:text-ink" to="/work/now">Building a connected sports ecosystem</NuxtLink>
             </h2>
